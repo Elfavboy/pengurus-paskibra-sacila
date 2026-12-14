@@ -2261,6 +2261,7 @@ FLOATING PILL TAB BAR NAVIGATION (DESKTOP & MOBILE)
 
 .dock-item {
     display: inline-flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     height: 44px;
@@ -2290,8 +2291,6 @@ FLOATING PILL TAB BAR NAVIGATION (DESKTOP & MOBILE)
 }
 
 .dock-label {
-    max-width: 0;
-    opacity: 0;
     overflow: hidden;
     white-space: nowrap;
     font-size: 0.82rem;
