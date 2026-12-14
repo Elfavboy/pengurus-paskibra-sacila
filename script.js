@@ -1,7 +1,7 @@
 // ============================================================================
 // ADAPTER SERVER (GOOGLE APPS SCRIPT + SIMULASI LOKAL UNTUK PREVIEW)
 // ============================================================================
-const GAS_WEB_APP_URL = 'https://google.com';
+const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycby7CVqcX_A22inWPPLbE6ySrU8qIHHnW_R6kXJj3VuJiifL_rtn8Z3BiKxM81vHaKBnBg/exec';
 const isGasEnvironment = (typeof google !== 'undefined' && google.script && google.script.run);
 
 const mockDatabase = {
