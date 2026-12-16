@@ -348,56 +348,8 @@
             </div>
           </div>
 
-          <!-- 2. SUB-TAB ABSENSI LATIHAN (BUAT SESI & CATAT SESI H, I, S, A) -->
+          <!-- 2. SUB-TAB ABSENSI LATIHAN -->
           <div id="sekre-tab-absensi" class="sekre-tab-content hidden">
-            <!-- Panel Catat Sesi (Khusus mengisi kehadiran H, I, S, A untuk sesi yang dipilih) -->
-            <div id="absensiInputCard" class="card hidden">
-              <div class="card-header">
-                <h3 class="card-title"><i class="ri-edit-box-line"></i> Catat Kehadiran Sesi (H, I, S, A)</h3>
-                <div class="toolbar">
-                  <button type="button" class="btn btn-outline btn-sm" onclick="setAllAbsenHadir()">
-                    <i class="ri-check-double-line"></i> Tandai Semua H
-                  </button>
-                  <button type="button" class="btn btn-outline btn-sm" onclick="toggleAbsensiInputForm(false)">
-                    Tutup
-                  </button>
-                  <button type="button" class="btn btn-primary btn-sm" onclick="submitAbsensiBatch()">
-                    <i class="ri-save-3-line"></i> Simpan Kehadiran
-                  </button>
-                </div>
-              </div>
-
-              <div class="form-group" style="margin-bottom: 16px;">
-                <label for="absenSelectSession">Pilih Sesi Latihan (Data Anggota dari Database)</label>
-                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                  <select id="absenSelectSession" class="form-control" style="flex: 1; min-width: 240px;" onchange="onAbsenSessionSelected()">
-                    <option value="">-- Pilih Sesi Latihan --</option>
-                  </select>
-                  <button type="button" class="btn btn-outline btn-sm" onclick="openCreateSessionModal()">
-                    <i class="ri-calendar-event-line"></i> + Buat Sesi Baru
-                  </button>
-                </div>
-                <small style="color: var(--text-muted); display: block; margin-top: 6px;">
-                  Daftar anggota di bawah otomatis diambil dari database anggota aktif. Pilih kode kehadiran <strong>H</strong>, <strong>I</strong>, <strong>S</strong>, atau <strong>A</strong>.
-                </small>
-              </div>
-
-              <div class="table-responsive">
-                <table>
-                  <thead>
-                    <tr>
-                      <th style="width: 50px;">No</th>
-                      <th>Nama Anggota (Database)</th>
-                      <th>Kelas</th>
-                      <th>Kehadiran (H / I / S / A)</th>
-                      <th>Keterangan</th>
-                    </tr>
-                  </thead>
-                  <tbody id="absenChecklistBody"></tbody>
-                </table>
-              </div>
-            </div>
-
             <!-- Card Utama Matriks Absensi -->
             <div class="card">
               <div class="card-header">
@@ -421,11 +373,8 @@
                   <button class="btn btn-dark btn-sm" onclick="exportTablePDF('absensiTable', 'Matriks Rekapitulasi Absensi Latihan Paskibra')">
                     <i class="ri-file-pdf-line"></i> PDF
                   </button>
-                  <button type="button" class="btn btn-outline btn-sm" onclick="openCreateSessionModal()">
+                  <button type="button" class="btn btn-primary btn-sm" onclick="openCreateSessionModal()">
                     <i class="ri-calendar-event-line"></i> Buat Sesi
-                  </button>
-                  <button type="button" class="btn btn-primary btn-sm" onclick="toggleAbsensiInputForm()">
-                    <i class="ri-checkbox-multiple-line"></i> Catat Sesi
                   </button>
                 </div>
               </div>
@@ -437,7 +386,7 @@
                   <span class="matrix-legend-item"><span class="matrix-pill st-alpa">A</span> Alpa</span>
                   <span class="matrix-legend-item"><span class="matrix-pill st-none">-</span> Belum Diisi</span>
                 </div>
-                <span>Gunakan <strong>Buat Sesi</strong> untuk menambah sesi latihan, dan <strong>Catat Sesi</strong> atau dropdown sel untuk mengisi H, I, S, A</span>
+                <span>Gunakan <strong>Buat Sesi</strong> untuk menambah sesi latihan, dan dropdown sel untuk mengisi H, I, S, A</span>
               </div>
               <div class="table-responsive">
                 <table id="absensiTable" class="matrix-table">
@@ -1195,7 +1144,7 @@
       <form id="createSessionForm" onsubmit="submitCreateSessionForm(event)">
         <div class="modal-body">
           <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
-            Membuat sesi latihan baru di matriks absensi untuk seluruh anggota aktif dari database. Setelah sesi dibuat, Anda dapat mengisi kehadiran (<strong>H, I, S, A</strong>) melalui menu <strong>Catat Sesi</strong> atau dropdown langsung pada tabel.
+            Membuat sesi latihan baru di matriks absensi untuk seluruh anggota aktif dari database. Setelah sesi dibuat, Anda dapat mengisi kehadiran (<strong>H, I, S, A</strong>) melalui dropdown langsung pada tabel.
           </p>
           <div class="form-group">
             <label for="newSessionTanggal">Tanggal Latihan</label>
