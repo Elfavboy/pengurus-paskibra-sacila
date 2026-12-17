@@ -70,6 +70,17 @@ const mockDatabase = {
  * 3. Jika keduanya belum dikonfigurasi -> gunakan mockDatabase untuk preview
  */
 function callServer(fnName, ...args) {
+    return sendRequest(fnName, ...args).then(res => {
+        const expired = res && !res.success && /^Sesi (berakhir|tidak valid)/.test(res.message || '');
+        if (expired && APP_STATE.token) {
+            APP_STATE.token = null;
+            handleLogout();
+        }
+        return res;
+    });
+}
+
+function sendRequest(fnName, ...args) {
     // 1. Prioritas utama: lingkungan native Google Apps Script (HtmlService)
     if (isGasEnvironment) {
         return new Promise((resolve, reject) => {
@@ -378,41 +389,6 @@ function callServer(fnName, ...args) {
                     });
                     return resolve({ success: true, message: `Sesi "${keg}" (${deleted} kolom) dihapus.` });
                 }
-                    });
-                    return resolve({ success: true, message: `Berhasil menyimpan ${p.items.length} data piket bendera.` });
-                }
-                if (fnName === 'savePiketSingle') {
-                    const [, p] = args;
-                    const idx = mockDatabase.piket.findIndex(x =>
-                        (p.id && x.id === p.id) ||
-                        (x.tanggal === p.tanggal && x.kegiatan === p.kegiatan && x.id_anggota === p.id_anggota)
-                    );
-                    if (idx > -1) {
-                        mockDatabase.piket[idx] = { ...mockDatabase.piket[idx], ...p };
-                        return resolve({ success: true, message: 'Status piket bendera diperbarui.', item: mockDatabase.piket[idx] });
-                    } else {
-                        const created = { id: 'PKT-' + Date.now(), ...p };
-                        mockDatabase.piket.unshift(created);
-                        return resolve({ success: true, message: 'Status piket bendera dicatat.', item: created });
-                    }
-                }
-                if (fnName === 'updatePiketSingle') {
-                    const [, p] = args;
-                    const i = mockDatabase.piket.findIndex(x => x.id === p.id);
-                    if (i > -1) mockDatabase.piket[i] = { ...mockDatabase.piket[i], ...p };
-                    return resolve({ success: true, message: 'Catatan piket bendera diperbarui.' });
-                }
-                if (fnName === 'deletePiket') {
-                    mockDatabase.piket = mockDatabase.piket.filter(x => x.id !== args[1]);
-                    return resolve({ success: true, message: 'Catatan piket bendera dihapus.' });
-                }
-                if (fnName === 'deletePiketSession') {
-                    const [, tgl, keg] = args;
-                    const before = mockDatabase.piket.length;
-                    mockDatabase.piket = mockDatabase.piket.filter(x => !(x.tanggal === tgl && x.kegiatan === keg));
-                    const deleted = before - mockDatabase.piket.length;
-                    return resolve({ success: true, message: `Sesi "${keg}" (${deleted} catatan) dihapus.` });
-                }
 
                 if (fnName === 'getKas') return resolve({ success: true, data: [...mockDatabase.kas] });
                 if (fnName === 'saveKas') {
@@ -497,85 +473,6 @@ function callServer(fnName, ...args) {
                         }
                     });
                     return resolve({ success: true, message: `Sesi "${keg || 'Iuran'}" (${tgl}, ${deleted} kolom) dihapus.` });
-                }
-                    return resolve({ success: true, message: 'Nominal iuran tersimpan.' });
-                }
-                if (fnName === 'saveIuranBatch') {
-                    const [, p] = args;
-                    const keg = (p.kegiatan || 'Iuran').trim();
-                    let updated = 0;
-                    p.items.forEach((it, idx) => {
-                        const nom = Number(it.nominal || 0);
-                        const existingIdx = mockDatabase.iuran.findIndex(x =>
-                            (it.id && x.id === it.id) ||
-                            (x.bulan_tahun === p.bulan_tahun && (x.kegiatan || 'Iuran').toLowerCase() === keg.toLowerCase() && x.id_anggota === it.id_anggota)
-                        );
-                        if (existingIdx > -1) {
-                            mockDatabase.iuran[existingIdx] = {
-                                ...mockDatabase.iuran[existingIdx],
-                                kegiatan: keg,
-                                nominal: nom,
-                                status: nom > 0 ? 'Lunas' : 'Belum',
-                                tanggal_bayar: nom > 0 ? p.bulan_tahun : ''
-                            };
-                        } else {
-                            mockDatabase.iuran.unshift({
-                                id: 'IUR-' + (Date.now() + idx),
-                                id_anggota: it.id_anggota,
-                                nama_anggota: it.nama_anggota,
-                                bulan_tahun: p.bulan_tahun,
-                                kegiatan: keg,
-                                nominal: nom,
-                                status: nom > 0 ? 'Lunas' : 'Belum',
-                                tanggal_bayar: nom > 0 ? p.bulan_tahun : '',
-                                link_bukti: ''
-                            });
-                        }
-                        updated++;
-                    });
-                    return resolve({ success: true, message: `Berhasil menyimpan ${updated} data iuran sesi "${keg}".` });
-                }
-                if (fnName === 'generateIuranBulanan') {
-                    const [, tgl, nom, kegiatan] = args;
-                    const keg = (kegiatan || 'Iuran').trim();
-                    let count = 0;
-                    mockDatabase.anggota.filter(a => a.status === 'Aktif').forEach((a, idx) => {
-                        const exists = mockDatabase.iuran.some(iu =>
-                            iu.id_anggota === a.id &&
-                            iu.bulan_tahun === tgl &&
-                            (iu.kegiatan || 'Iuran').toLowerCase() === keg.toLowerCase()
-                        );
-                        if (!exists) {
-                            mockDatabase.iuran.unshift({
-                                id: 'IUR-' + (Date.now() + idx),
-                                id_anggota: a.id,
-                                nama_anggota: a.nama,
-                                bulan_tahun: tgl,
-                                kegiatan: keg,
-                                nominal: Number(nom || 0),
-                                status: Number(nom || 0) > 0 ? 'Lunas' : 'Belum',
-                                tanggal_bayar: Number(nom || 0) > 0 ? tgl : '',
-                                link_bukti: ''
-                            });
-                            count++;
-                        }
-                    });
-                    if (count === 0) return resolve({ success: false, message: `Sesi "${keg}" pada tanggal ${tgl} sudah ada untuk semua anggota aktif.` });
-                    return resolve({ success: true, message: `Sesi "${keg}" (${tgl}) berhasil dibuat untuk ${count} anggota.` });
-                }
-                if (fnName === 'deleteIuran') {
-                    mockDatabase.iuran = mockDatabase.iuran.filter(x => x.id !== args[1]);
-                    return resolve({ success: true, message: 'Data iuran dihapus.' });
-                }
-                if (fnName === 'deleteIuranSession') {
-                    const [, tgl, keg] = args;
-                    const targetKeg = (keg || 'Iuran').toLowerCase();
-                    const before = mockDatabase.iuran.length;
-                    mockDatabase.iuran = mockDatabase.iuran.filter(x =>
-                        !(x.bulan_tahun === tgl && (x.kegiatan || 'Iuran').toLowerCase() === targetKeg)
-                    );
-                    const deleted = before - mockDatabase.iuran.length;
-                    return resolve({ success: true, message: `Sesi "${keg || 'Iuran'}" (${tgl}, ${deleted} catatan) dihapus.` });
                 }
 
                 if (fnName === 'getInventaris') return resolve({ success: true, data: [...mockDatabase.inventaris] });
@@ -773,6 +670,7 @@ document.addEventListener('pointerdown', (event) => {
 });
 
 document.addEventListener('DOMContentLoaded', () => {
+    applyTheme(getPreferredTheme());
     syncSoundToggle();
 
     const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
@@ -783,12 +681,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const newSessionTanggal = document.getElementById('newSessionTanggal');
     if (newSessionTanggal) {
-        newSessionTanggal.valueAsDate = new Date();
+        newSessionTanggal.value = todayLocal();
     }
+
+    ['piketInputTanggal', 'piketInputKegiatan'].forEach(id => {
+        document.getElementById(id)?.addEventListener('change', () => renderPiketChecklist());
+    });
 
     const piketInputTanggal = document.getElementById('piketInputTanggal');
     if (piketInputTanggal) {
-        piketInputTanggal.valueAsDate = new Date();
+        piketInputTanggal.value = todayLocal();
     }
 
     if (APP_STATE.token && APP_STATE.user) {
@@ -825,6 +727,16 @@ function escapeHtml(str) {
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#039;');
+}
+
+function jsArg(value) {
+    return escapeHtml(JSON.stringify(value === undefined ? '' : value));
+}
+
+function todayLocal() {
+    const d = new Date();
+    d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+    return d.toISOString().slice(0, 10);
 }
 
 function showLoading(text = 'Memproses data...') {
@@ -1303,7 +1215,6 @@ function loadDashboard() {
             } else {
                 const msg = (res && res.message) || 'Gagal memuat dashboard.';
                 showToast(msg, 'error');
-                if (msg.includes('Sesi')) handleLogout();
             }
         })
         .catch(err => {
@@ -1572,8 +1483,8 @@ function renderUsersTable(list) {
             <td><span class="badge badge-navy">${escapeHtml(u.role)}</span></td>
             <td><span class="badge ${badgeStatus}">${escapeHtml(u.status)}</span></td>
             <td>
-              <button class="btn btn-outline btn-sm" onclick='openUserModal(${JSON.stringify(u)})'><i class="ri-edit-line"></i> Edit</button>
-              <button class="btn btn-danger btn-sm" onclick="confirmDeleteUser('${u.id}', '${escapeHtml(u.username)}')"><i class="ri-delete-bin-line"></i></button>
+              <button class="btn btn-outline btn-sm" onclick="openUserModal(${jsArg(u)})"><i class="ri-edit-line"></i> Edit</button>
+              <button class="btn btn-danger btn-sm" onclick="confirmDeleteUser(${jsArg(u.id)}, ${jsArg(u.username)})"><i class="ri-delete-bin-line"></i></button>
             </td>
           </tr>`;
     });
@@ -1582,7 +1493,7 @@ function renderUsersTable(list) {
 function filterUsersTable() {
     const q = document.getElementById('searchUser').value.toLowerCase();
     renderUsersTable(APP_STATE.usersList.filter(u =>
-        u.username.toLowerCase().includes(q) || u.nama.toLowerCase().includes(q) || u.role.toLowerCase().includes(q)
+        String(u.username || '').toLowerCase().includes(q) || String(u.nama || '').toLowerCase().includes(q) || String(u.role || '').toLowerCase().includes(q)
     ));
 }
 
@@ -1668,7 +1579,7 @@ function switchSekreTab(tabName, instant = false) {
 function populateKelasDropdowns() {
     const classes = [...new Set(
         APP_STATE.anggotaList
-            .map(a => (a.kelas || '').trim())
+            .map(a => String(a.kelas || '').trim())
             .filter(Boolean)
     )].sort((a, b) => a.localeCompare(b, 'id'));
 
@@ -1710,8 +1621,8 @@ function renderAnggotaTable(list) {
             <td>${escapeHtml(a.no_hp || '-')}</td>
             <td><span class="badge ${badge}">${escapeHtml(a.status)}</span></td>
             <td class="no-export">
-              <button class="btn btn-outline btn-sm" onclick='openAnggotaModal(${JSON.stringify(a)})'><i class="ri-edit-line"></i></button>
-              <button class="btn btn-danger btn-sm" onclick="confirmDeleteAnggota('${a.id}', '${escapeHtml(a.nama)}')"><i class="ri-delete-bin-line"></i></button>
+              <button class="btn btn-outline btn-sm" onclick="openAnggotaModal(${jsArg(a)})"><i class="ri-edit-line"></i></button>
+              <button class="btn btn-danger btn-sm" onclick="confirmDeleteAnggota(${jsArg(a.id)}, ${jsArg(a.nama)})"><i class="ri-delete-bin-line"></i></button>
             </td>
           </tr>`;
     });
@@ -1721,10 +1632,10 @@ function filterAnggotaTable() {
     const q = (document.getElementById('searchAnggota')?.value || '').toLowerCase();
     const kelas = document.getElementById('filterKelasAnggota')?.value || '';
     renderAnggotaTable(APP_STATE.anggotaList.filter(a => {
-        const matchText = (a.nama || '').toLowerCase().includes(q) ||
-            (a.kelas || '').toLowerCase().includes(q) ||
-            (a.jabatan || '').toLowerCase().includes(q);
-        const matchKelas = !kelas || a.kelas === kelas;
+        const matchText = String(a.nama || '').toLowerCase().includes(q) ||
+            String(a.kelas || '').toLowerCase().includes(q) ||
+            String(a.jabatan || '').toLowerCase().includes(q);
+        const matchKelas = !kelas || String(a.kelas) === kelas;
         return matchText && matchKelas;
     }));
 }
@@ -1853,6 +1764,13 @@ function flattenMatrixResponse(rows, defaultKegiatan = 'Sesi') {
     });
     return result;
 }
+function getUniqueAbsensiSessions() {
+    const sessionMap = new Map();
+    APP_STATE.absensiList.forEach(ab => {
+        if (!ab.tanggal) return;
+        const kegiatan = ab.kegiatan || 'Latihan';
+        const key = `${ab.tanggal}__${kegiatan}`;
+        if (!sessionMap.has(key)) sessionMap.set(key, { key, tanggal: ab.tanggal, kegiatan });
     });
     return Array.from(sessionMap.values()).sort((a, b) => {
         const cmpDate = (b.tanggal || '').localeCompare(a.tanggal || '');
@@ -1864,7 +1782,7 @@ function openCreateSessionModal() {
     const form = document.getElementById('createSessionForm');
     if (form) form.reset();
     const tglInput = document.getElementById('newSessionTanggal');
-    if (tglInput) tglInput.valueAsDate = new Date();
+    if (tglInput) tglInput.value = todayLocal();
     document.getElementById('createSessionModal').classList.remove('hidden');
     setTimeout(() => {
         const kegInput = document.getElementById('newSessionKegiatan');
@@ -2144,7 +2062,7 @@ function renderAbsensiMatrix() {
     APP_STATE.absensiList.forEach(ab => {
         if (bulanFilter && !(ab.tanggal || '').startsWith(bulanFilter)) return;
         if (ab.id_anggota && !memberMap.has(ab.id_anggota)) {
-            memberMap.set(ab.id_anggota, { id: ab.id_anggota, nama: ab.nama_anggota, kelas: '-' });
+            memberMap.set(ab.id_anggota, { id: ab.id_anggota, nama: ab.nama_anggota, kelas: ab.kelas || '-' });
         }
     });
 
@@ -2434,8 +2352,8 @@ function renderSuratTable(list) {
             <td>${escapeHtml(s.pihak)}</td>
             <td>${linkHtml}</td>
             <td class="no-export">
-              <button class="btn btn-outline btn-sm" onclick='openSuratModal(${JSON.stringify(s)})'><i class="ri-edit-line"></i></button>
-              <button class="btn btn-danger btn-sm" onclick="confirmDeleteSurat('${s.id}', '${escapeHtml(s.nomor)}')"><i class="ri-delete-bin-line"></i></button>
+              <button class="btn btn-outline btn-sm" onclick="openSuratModal(${jsArg(s)})"><i class="ri-edit-line"></i></button>
+              <button class="btn btn-danger btn-sm" onclick="confirmDeleteSurat(${jsArg(s.id)}, ${jsArg(s.nomor)})"><i class="ri-delete-bin-line"></i></button>
             </td>
           </tr>`;
     });
@@ -2445,7 +2363,7 @@ function filterSuratTable() {
     const q = document.getElementById('searchSurat').value.toLowerCase();
     const jn = document.getElementById('filterJenisSurat').value;
     renderSuratTable(APP_STATE.suratList.filter(s => {
-        const matchText = s.nomor.toLowerCase().includes(q) || s.perihal.toLowerCase().includes(q) || s.pihak.toLowerCase().includes(q);
+        const matchText = String(s.nomor || '').toLowerCase().includes(q) || String(s.perihal || '').toLowerCase().includes(q) || String(s.pihak || '').toLowerCase().includes(q);
         const matchJenis = !jn || s.jenis === jn;
         return matchText && matchJenis;
     }));
@@ -2465,7 +2383,7 @@ function openSuratModal(data = null) {
     } else {
         document.getElementById('suratModalTitle').textContent = 'Catat Agenda Surat';
         document.getElementById('formSuratId').value = '';
-        document.getElementById('formSuratTanggal').valueAsDate = new Date();
+        document.getElementById('formSuratTanggal').value = todayLocal();
     }
     document.getElementById('suratModal').classList.remove('hidden');
 }
@@ -2533,8 +2451,8 @@ function renderNotulenTable(list) {
             <td>${escapeHtml(n.jumlah_hadir)} Org</td>
             <td><small><strong>Isi:</strong> ${escapeHtml(n.isi)}<br><strong>Kesimpulan:</strong> ${escapeHtml(n.kesimpulan)}</small></td>
             <td class="no-export">
-              <button class="btn btn-outline btn-sm" onclick='openNotulenModal(${JSON.stringify(n)})'><i class="ri-edit-line"></i></button>
-              <button class="btn btn-danger btn-sm" onclick="confirmDeleteNotulen('${n.id}', '${escapeHtml(n.agenda)}')"><i class="ri-delete-bin-line"></i></button>
+              <button class="btn btn-outline btn-sm" onclick="openNotulenModal(${jsArg(n)})"><i class="ri-edit-line"></i></button>
+              <button class="btn btn-danger btn-sm" onclick="confirmDeleteNotulen(${jsArg(n.id)}, ${jsArg(n.agenda)})"><i class="ri-delete-bin-line"></i></button>
             </td>
           </tr>`;
     });
@@ -2543,7 +2461,7 @@ function renderNotulenTable(list) {
 function filterNotulenTable() {
     const q = document.getElementById('searchNotulen').value.toLowerCase();
     renderNotulenTable(APP_STATE.notulenList.filter(n =>
-        n.agenda.toLowerCase().includes(q) || n.pimpinan.toLowerCase().includes(q) || n.isi.toLowerCase().includes(q)
+        String(n.agenda || '').toLowerCase().includes(q) || String(n.pimpinan || '').toLowerCase().includes(q) || String(n.isi || '').toLowerCase().includes(q)
     ));
 }
 
@@ -2561,7 +2479,7 @@ function openNotulenModal(data = null) {
     } else {
         document.getElementById('notulenModalTitle').textContent = 'Tambah Notulen Rapat';
         document.getElementById('formNotulenId').value = '';
-        document.getElementById('formNotulenTanggal').valueAsDate = new Date();
+        document.getElementById('formNotulenTanggal').value = todayLocal();
     }
     document.getElementById('notulenModal').classList.remove('hidden');
 }
@@ -2632,7 +2550,7 @@ function togglePiketCreateSessionForm(forceState) {
     if (show) {
         const tglEl = document.getElementById('piketNewSessionTanggal');
         const kegEl = document.getElementById('piketNewSessionKegiatan');
-        if (tglEl && !tglEl.value) tglEl.value = new Date().toISOString().split('T')[0];
+        if (tglEl && !tglEl.value) tglEl.value = todayLocal();
         if (kegEl) kegEl.focus();
     }
 }
@@ -2649,6 +2567,13 @@ async function submitPiketCreateSession() {
     const anggotaAktif = (APP_STATE.anggotaList || []).filter(a => (a.status || 'Aktif').toLowerCase() === 'aktif');
     if (anggotaAktif.length === 0) {
         showToast('Belum ada anggota aktif untuk membuat sesi piket.', 'error');
+        return;
+    }
+
+    const exists = APP_STATE.piketList.some(p => p.tanggal === tanggal &&
+        String(p.kegiatan || '').trim().toLowerCase() === kegiatan.toLowerCase());
+    if (exists) {
+        showToast(`Sesi "${kegiatan}" pada tanggal ${tanggal} sudah ada.`, 'error');
         return;
     }
 
@@ -2685,7 +2610,7 @@ function togglePiketInputForm(forceState) {
     card.classList.toggle('hidden', !show);
     if (show) {
         const tglEl = document.getElementById('piketInputTanggal');
-        if (tglEl && !tglEl.value) tglEl.value = new Date().toISOString().split('T')[0];
+        if (tglEl && !tglEl.value) tglEl.value = todayLocal();
         renderPiketChecklist();
     }
 }
@@ -2693,7 +2618,7 @@ function togglePiketInputForm(forceState) {
 function openPiketNewSession() {
     const tglEl = document.getElementById('piketInputTanggal');
     const kegEl = document.getElementById('piketInputKegiatan');
-    if (tglEl) tglEl.value = new Date().toISOString().split('T')[0];
+    if (tglEl) tglEl.value = todayLocal();
     if (kegEl) kegEl.value = '';
     togglePiketInputForm(true);
     if (kegEl) kegEl.focus();
@@ -2733,23 +2658,34 @@ function renderPiketChecklist(listOverride = null) {
         return;
     }
 
-    tbody.innerHTML = anggotaAktif.map((m, idx) => `
-        <tr data-id-anggota="${escapeHtml(m.id)}" data-nama-anggota="${escapeHtml(m.nama)}" data-record-id="">
+    const tanggal = (document.getElementById('piketInputTanggal')?.value || '').trim();
+    const kegiatan = (document.getElementById('piketInputKegiatan')?.value || '').trim().toLowerCase();
+    const saved = new Map(APP_STATE.piketList
+        .filter(p => p.tanggal === tanggal && String(p.kegiatan || '').trim().toLowerCase() === kegiatan)
+        .map(p => [String(p.id_anggota), p]));
+
+    tbody.innerHTML = anggotaAktif.map((m, idx) => {
+        const rec = saved.get(String(m.id));
+        const code = rec ? normalizePiketCode(rec.status) : '-';
+        const sel = v => code === v ? ' selected' : '';
+        return `
+        <tr data-id-anggota="${escapeHtml(m.id)}" data-nama-anggota="${escapeHtml(m.nama)}" data-record-id="${rec ? escapeHtml(rec.id) : ''}" data-note="${escapeHtml(rec ? rec.keterangan || '' : '')}">
             <td>${idx + 1}</td>
             <td>${escapeHtml(m.nama || '-')}</td>
             <td>${escapeHtml(m.kelas || '-')}</td>
             <td>
                 <select class="form-control piket-status-input">
-                    <option value="-" selected>- · Tdk Dijadwalkan</option>
-                    <option value="J">J · Dijadwalkan</option>
-                    <option value="H">H · Hadir</option>
-                    <option value="I">I · Izin</option>
-                    <option value="S">S · Sakit</option>
-                    <option value="A">A · Alpa</option>
+                    <option value="-"${sel('-')}>- · Tdk Dijadwalkan</option>
+                    <option value="J"${sel('J')}>J · Dijadwalkan</option>
+                    <option value="H"${sel('H')}>H · Hadir</option>
+                    <option value="I"${sel('I')}>I · Izin</option>
+                    <option value="S"${sel('S')}>S · Sakit</option>
+                    <option value="A"${sel('A')}>A · Alpa</option>
                 </select>
             </td>
         </tr>
-    `).join('');
+    `;
+    }).join('');
 }
 
 function setAllPiketDefault() {
@@ -2772,7 +2708,7 @@ async function submitPiketBatch() {
         const nama_anggota = tr.getAttribute('data-nama-anggota') || '';
         const id = tr.getAttribute('data-record-id') || '';
         const status = tr.querySelector('.piket-status-input')?.value || '-';
-        items.push({ id, id_anggota, nama_anggota, status, keterangan: '' });
+        items.push({ id, id_anggota, nama_anggota, status, keterangan: tr.getAttribute('data-note') || '' });
     });
 
     if (items.length === 0) {
@@ -2837,7 +2773,7 @@ function renderPiketMatrix() {
 
     APP_STATE.piketList.forEach(pk => {
         if (bulanFilter && !(pk.tanggal || '').startsWith(bulanFilter)) return;
-        if (pk.id_anggota && !memberMap.has(pk.id_anggota)) memberMap.set(pk.id_anggota, { id: pk.id_anggota, nama: pk.nama_anggota, kelas: '-' });
+        if (pk.id_anggota && !memberMap.has(pk.id_anggota)) memberMap.set(pk.id_anggota, { id: pk.id_anggota, nama: pk.nama_anggota, kelas: pk.kelas || '-' });
     });
 
     const members = Array.from(memberMap.values()).filter(m => {
@@ -3109,7 +3045,7 @@ function switchBendaharaTab(tabName, instant = false) {
     if (tabName === 'kas') loadKas();
     if (tabName === 'iuran') loadIuranTab();
     if (tabName === 'laporan') {
-        const nowMonth = new Date().toISOString().slice(0, 7);
+        const nowMonth = todayLocal().slice(0, 7);
         const inp = document.getElementById('laporanBulanInput');
         if (!inp.value) inp.value = nowMonth;
         loadKas(true);
@@ -3161,8 +3097,8 @@ function renderKasTable(list) {
             <td style="font-weight:700; color:${color};">${tanda} ${formatRupiah(k.nominal)}</td>
             <td>${link}</td>
             <td class="no-export">
-              <button class="btn btn-outline btn-sm" onclick='openKasModal(${JSON.stringify(k)})'><i class="ri-edit-line"></i></button>
-              <button class="btn btn-danger btn-sm" onclick="confirmDeleteKas('${k.id}', '${escapeHtml(k.keterangan)}')"><i class="ri-delete-bin-line"></i></button>
+              <button class="btn btn-outline btn-sm" onclick="openKasModal(${jsArg(k)})"><i class="ri-edit-line"></i></button>
+              <button class="btn btn-danger btn-sm" onclick="confirmDeleteKas(${jsArg(k.id)}, ${jsArg(k.keterangan)})"><i class="ri-delete-bin-line"></i></button>
             </td>
           </tr>`;
     });
@@ -3172,7 +3108,7 @@ function filterKasTable() {
     const q = document.getElementById('searchKas').value.toLowerCase();
     const jn = document.getElementById('filterJenisKas').value;
     renderKasTable(APP_STATE.kasList.filter(k => {
-        const matchText = k.keterangan.toLowerCase().includes(q) || k.kategori.toLowerCase().includes(q);
+        const matchText = String(k.keterangan || '').toLowerCase().includes(q) || String(k.kategori || '').toLowerCase().includes(q);
         const matchJenis = !jn || k.jenis === jn;
         return matchText && matchJenis;
     }));
@@ -3192,7 +3128,7 @@ function openKasModal(data = null) {
     } else {
         document.getElementById('kasModalTitle').textContent = 'Catat Transaksi Kas';
         document.getElementById('formKasId').value = '';
-        document.getElementById('formKasTanggal').valueAsDate = new Date();
+        document.getElementById('formKasTanggal').value = todayLocal();
     }
     document.getElementById('kasModal').classList.remove('hidden');
 }
@@ -3488,7 +3424,7 @@ function renderIuranMatrix() {
         const tgl = iu.bulan_tahun || iu.tanggal || '';
         if (tahunFilter && !tgl.startsWith(tahunFilter)) return;
         if (iu.id_anggota && !memberMap.has(iu.id_anggota)) {
-            memberMap.set(iu.id_anggota, { id: iu.id_anggota, nama: iu.nama_anggota, kelas: '-' });
+            memberMap.set(iu.id_anggota, { id: iu.id_anggota, nama: iu.nama_anggota, kelas: iu.kelas || '-' });
         }
     });
 
@@ -3598,7 +3534,7 @@ function openIuranModal(data = null) {
     } else {
         document.getElementById('iuranModalTitle').textContent = 'Catat Iuran Anggota';
         document.getElementById('formIuranId').value = '';
-        document.getElementById('formIuranBulan').valueAsDate = new Date();
+        document.getElementById('formIuranBulan').value = todayLocal();
         if (delBtn) delBtn.classList.add('hidden');
     }
     document.getElementById('iuranModal').classList.remove('hidden');
@@ -3678,7 +3614,7 @@ function confirmDeleteIuranSession(tgl, kegiatan = 'Iuran') {
 function openGenerateIuranModal() {
     const tglInput = document.getElementById('genIuranTanggal');
     const kegInput = document.getElementById('genIuranKegiatan');
-    if (tglInput) tglInput.valueAsDate = new Date();
+    if (tglInput) tglInput.value = todayLocal();
     if (kegInput) kegInput.value = '';
     document.getElementById('genIuranModal').classList.remove('hidden');
     setTimeout(() => {
@@ -3806,8 +3742,8 @@ function renderInvTable(list) {
             <td><span class="badge ${badge}">${escapeHtml(b.kondisi)}</span></td>
             <td>${escapeHtml(b.lokasi)}</td>
             <td class="no-export">
-              <button class="btn btn-outline btn-sm" onclick='openInvModal(${JSON.stringify(b)})'><i class="ri-edit-line"></i></button>
-              <button class="btn btn-danger btn-sm" onclick="confirmDeleteInv('${b.id}', '${escapeHtml(b.nama)}')"><i class="ri-delete-bin-line"></i></button>
+              <button class="btn btn-outline btn-sm" onclick="openInvModal(${jsArg(b)})"><i class="ri-edit-line"></i></button>
+              <button class="btn btn-danger btn-sm" onclick="confirmDeleteInv(${jsArg(b.id)}, ${jsArg(b.nama)})"><i class="ri-delete-bin-line"></i></button>
             </td>
           </tr>`;
     });
@@ -3817,7 +3753,7 @@ function filterInvTable() {
     const q = document.getElementById('searchInv').value.toLowerCase();
     const knd = document.getElementById('filterKondisiInv').value;
     renderInvTable(APP_STATE.inventarisList.filter(b => {
-        const matchText = b.nama.toLowerCase().includes(q) || b.lokasi.toLowerCase().includes(q);
+        const matchText = String(b.nama || '').toLowerCase().includes(q) || String(b.lokasi || '').toLowerCase().includes(q);
         const matchKondisi = !knd || b.kondisi === knd;
         return matchText && matchKondisi;
     }));
@@ -3907,7 +3843,7 @@ function renderPinjamTable(list) {
     list.forEach((p, i) => {
         const isDipinjam = p.status === 'Dipinjam';
         const badge = isDipinjam ? 'badge-warning' : 'badge-success';
-        const returnBtn = isDipinjam ? `<button class="btn btn-success btn-sm" onclick="handleKembalikan('${p.id}', '${escapeHtml(p.nama_barang)}')"><i class="ri-arrow-go-back-line"></i> Kembalikan</button>` : '';
+        const returnBtn = isDipinjam ? `<button class="btn btn-success btn-sm" onclick="handleKembalikan(${jsArg(p.id)}, ${jsArg(p.nama_barang)})"><i class="ri-arrow-go-back-line"></i> Kembalikan</button>` : '';
         tbody.innerHTML += `
           <tr>
             <td>${i + 1}</td>
@@ -3920,7 +3856,7 @@ function renderPinjamTable(list) {
             <td><span class="badge ${badge}">${escapeHtml(p.status)}</span></td>
             <td class="no-export">
               ${returnBtn}
-              <button class="btn btn-danger btn-sm" onclick="confirmDeletePinjam('${p.id}', '${escapeHtml(p.nama_barang)}')"><i class="ri-delete-bin-line"></i></button>
+              <button class="btn btn-danger btn-sm" onclick="confirmDeletePinjam(${jsArg(p.id)}, ${jsArg(p.nama_barang)})"><i class="ri-delete-bin-line"></i></button>
             </td>
           </tr>`;
     });
@@ -3930,7 +3866,7 @@ function filterPinjamTable() {
     const q = document.getElementById('searchPinjam').value.toLowerCase();
     const st = document.getElementById('filterStatusPinjam').value;
     renderPinjamTable(APP_STATE.peminjamanList.filter(p => {
-        const matchText = p.nama_barang.toLowerCase().includes(q) || p.peminjam.toLowerCase().includes(q);
+        const matchText = String(p.nama_barang || '').toLowerCase().includes(q) || String(p.peminjam || '').toLowerCase().includes(q);
         const matchStatus = !st || p.status === st;
         return matchText && matchStatus;
     }));
@@ -3938,7 +3874,7 @@ function filterPinjamTable() {
 
 function openPinjamModal() {
     document.getElementById('pinjamForm').reset();
-    document.getElementById('formPinjamTanggal').valueAsDate = new Date();
+    document.getElementById('formPinjamTanggal').value = todayLocal();
     document.getElementById('pinjamModal').classList.remove('hidden');
 }
 
@@ -4029,8 +3965,8 @@ function renderRusakTable(list) {
             <td>${escapeHtml(r.deskripsi)}</td>
             <td><span class="badge ${badge}">${escapeHtml(r.tindak_lanjut)}</span></td>
             <td class="no-export">
-              <button class="btn btn-outline btn-sm" onclick='openRusakModal(${JSON.stringify(r)})'><i class="ri-edit-line"></i></button>
-              <button class="btn btn-danger btn-sm" onclick="confirmDeleteRusak('${r.id}', '${escapeHtml(r.nama_barang)}')"><i class="ri-delete-bin-line"></i></button>
+              <button class="btn btn-outline btn-sm" onclick="openRusakModal(${jsArg(r)})"><i class="ri-edit-line"></i></button>
+              <button class="btn btn-danger btn-sm" onclick="confirmDeleteRusak(${jsArg(r.id)}, ${jsArg(r.nama_barang)})"><i class="ri-delete-bin-line"></i></button>
             </td>
           </tr>`;
     });
@@ -4040,7 +3976,7 @@ function filterRusakTable() {
     const q = document.getElementById('searchRusak').value.toLowerCase();
     const st = document.getElementById('filterStatusRusak').value;
     renderRusakTable(APP_STATE.kerusakanList.filter(r => {
-        const matchText = r.nama_barang.toLowerCase().includes(q) || r.deskripsi.toLowerCase().includes(q);
+        const matchText = String(r.nama_barang || '').toLowerCase().includes(q) || String(r.deskripsi || '').toLowerCase().includes(q);
         const matchStatus = !st || r.tindak_lanjut === st;
         return matchText && matchStatus;
     }));
@@ -4059,7 +3995,7 @@ function openRusakModal(data = null) {
     } else {
         document.getElementById('rusakModalTitle').textContent = 'Lapor Kerusakan Peralatan';
         document.getElementById('formRusakId').value = '';
-        document.getElementById('formRusakTanggal').valueAsDate = new Date();
+        document.getElementById('formRusakTanggal').value = todayLocal();
     }
     document.getElementById('rusakModal').classList.remove('hidden');
 }
