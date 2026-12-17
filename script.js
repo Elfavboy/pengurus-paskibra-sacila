@@ -1,5 +1,5 @@
 // ============================================================================
-// ADAPTER SERVER (GOOGLE APPS SCRIPT + SIMULASI LOKAL UNTUK PREVIEW)
+// ADAPTER SERVER (GOOGLE APPS SCRIPT + FETCH WEB APP + SIMULASI LOKAL)
 // ============================================================================
 const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycby7CVqcX_A22inWPPLbE6ySrU8qIHHnW_R6kXJj3VuJiifL_rtn8Z3BiKxM81vHaKBnBg/exec';
 const isGasEnvironment = (typeof google !== 'undefined' && google.script && google.script.run);
@@ -19,21 +19,11 @@ const mockDatabase = {
         { id: 'ANG-5', nama: 'Nadia Putri', kelas: 'X-3', jabatan: 'Anggota', no_hp: '085611223344', status: 'Aktif' }
     ],
     absensi: [
-        { id: 'ABS-1', tanggal: '2026-11-20', kegiatan: 'Latihan PBB Dasar', id_anggota: 'ANG-1', nama_anggota: 'Ahmad Fauzi', status: 'Hadir', keterangan: '' },
-        { id: 'ABS-2', tanggal: '2026-11-20', kegiatan: 'Latihan PBB Dasar', id_anggota: 'ANG-2', nama_anggota: 'Siti Nurhaliza', status: 'Hadir', keterangan: '' },
-        { id: 'ABS-3', tanggal: '2026-11-20', kegiatan: 'Latihan PBB Dasar', id_anggota: 'ANG-3', nama_anggota: 'Rizky Pratama', status: 'Hadir', keterangan: '' },
-        { id: 'ABS-4', tanggal: '2026-11-20', kegiatan: 'Latihan PBB Dasar', id_anggota: 'ANG-4', nama_anggota: 'Bagas Saputra', status: 'Sakit', keterangan: 'Demam' },
-        { id: 'ABS-5', tanggal: '2026-11-20', kegiatan: 'Latihan PBB Dasar', id_anggota: 'ANG-5', nama_anggota: 'Nadia Putri', status: 'Hadir', keterangan: '' },
-        { id: 'ABS-6', tanggal: '2026-11-27', kegiatan: 'Formasi Pengibaran', id_anggota: 'ANG-1', nama_anggota: 'Ahmad Fauzi', status: 'Hadir', keterangan: '' },
-        { id: 'ABS-7', tanggal: '2026-11-27', kegiatan: 'Formasi Pengibaran', id_anggota: 'ANG-2', nama_anggota: 'Siti Nurhaliza', status: 'Izin', keterangan: 'Lomba karya ilmiah' },
-        { id: 'ABS-8', tanggal: '2026-11-27', kegiatan: 'Formasi Pengibaran', id_anggota: 'ANG-3', nama_anggota: 'Rizky Pratama', status: 'Hadir', keterangan: '' },
-        { id: 'ABS-9', tanggal: '2026-11-27', kegiatan: 'Formasi Pengibaran', id_anggota: 'ANG-4', nama_anggota: 'Bagas Saputra', status: 'Hadir', keterangan: '' },
-        { id: 'ABS-10', tanggal: '2026-11-27', kegiatan: 'Formasi Pengibaran', id_anggota: 'ANG-5', nama_anggota: 'Nadia Putri', status: 'Alpa', keterangan: '' },
-        { id: 'ABS-11', tanggal: '2026-12-04', kegiatan: 'Latihan Rutin PBB', id_anggota: 'ANG-1', nama_anggota: 'Ahmad Fauzi', status: 'Hadir', keterangan: '' },
-        { id: 'ABS-12', tanggal: '2026-12-04', kegiatan: 'Latihan Rutin PBB', id_anggota: 'ANG-2', nama_anggota: 'Siti Nurhaliza', status: 'Hadir', keterangan: '' },
-        { id: 'ABS-13', tanggal: '2026-12-04', kegiatan: 'Latihan Rutin PBB', id_anggota: 'ANG-3', nama_anggota: 'Rizky Pratama', status: 'Izin', keterangan: 'Acara keluarga' },
-        { id: 'ABS-14', tanggal: '2026-12-04', kegiatan: 'Latihan Rutin PBB', id_anggota: 'ANG-4', nama_anggota: 'Bagas Saputra', status: 'Hadir', keterangan: '' },
-        { id: 'ABS-15', tanggal: '2026-12-04', kegiatan: 'Latihan Rutin PBB', id_anggota: 'ANG-5', nama_anggota: 'Nadia Putri', status: 'Hadir', keterangan: '' }
+        { nama: 'Ahmad Fauzi', kelas: 'XI MIPA 1', '2026-11-20 - Latihan PBB Dasar': 'H', '2026-11-27 - Formasi Pengibaran': 'H', '2026-12-04 - Latihan Rutin PBB': 'H' },
+        { nama: 'Siti Nurhaliza', kelas: 'XI MIPA 2', '2026-11-20 - Latihan PBB Dasar': 'H', '2026-11-27 - Formasi Pengibaran': 'I', '2026-12-04 - Latihan Rutin PBB': 'H' },
+        { nama: 'Rizky Pratama', kelas: 'X-3', '2026-11-20 - Latihan PBB Dasar': 'H', '2026-11-27 - Formasi Pengibaran': 'H', '2026-12-04 - Latihan Rutin PBB': 'I' },
+        { nama: 'Bagas Saputra', kelas: 'XI MIPA 1', '2026-11-20 - Latihan PBB Dasar': 'S', '2026-11-27 - Formasi Pengibaran': 'H', '2026-12-04 - Latihan Rutin PBB': 'H' },
+        { nama: 'Nadia Putri', kelas: 'X-3', '2026-11-20 - Latihan PBB Dasar': 'H', '2026-11-27 - Formasi Pengibaran': 'A', '2026-12-04 - Latihan Rutin PBB': 'H' }
     ],
     surat: [
         { id: 'SRT-1', jenis: 'Masuk', nomor: '045/OSIS-SMAN1C/XI/2026', tanggal: '2026-11-28', perihal: 'Undangan Rapat Koordinasi Classmeeting', pihak: 'OSIS SMAN 1 Cilamaya', link: 'https://drive.google.com' },
@@ -43,32 +33,22 @@ const mockDatabase = {
         { id: 'NOT-1', tanggal: '2026-12-02', agenda: 'Evaluasi Latihan & Persiapan Lomba LKBB', pimpinan: 'Ahmad Fauzi', jumlah_hadir: 28, isi: 'Membahas jadwal latihan tambahan hari Kamis dan pengecekan kelengkapan atribut.', kesimpulan: 'Latihan tambahan dimulai pukul 15.30 WIB.' }
     ],
     piket: [
-        { id: 'PKT-1', tanggal: '2026-11-23', kegiatan: 'Upacara Bendera Senin', id_anggota: 'ANG-1', nama_anggota: 'Ahmad Fauzi', status: 'H', keterangan: 'Komandan Upacara' },
-        { id: 'PKT-2', tanggal: '2026-11-23', kegiatan: 'Upacara Bendera Senin', id_anggota: 'ANG-2', nama_anggota: 'Siti Nurhaliza', status: 'H', keterangan: 'Pembawa Baki' },
-        { id: 'PKT-3', tanggal: '2026-11-23', kegiatan: 'Upacara Bendera Senin', id_anggota: 'ANG-3', nama_anggota: 'Rizky Pratama', status: 'H', keterangan: 'Pengibar 1' },
-        { id: 'PKT-4', tanggal: '2026-11-23', kegiatan: 'Upacara Bendera Senin', id_anggota: 'ANG-4', nama_anggota: 'Bagas Saputra', status: 'I', keterangan: 'Izin sakit perut' },
-        { id: 'PKT-5', tanggal: '2026-11-23', kegiatan: 'Upacara Bendera Senin', id_anggota: 'ANG-5', nama_anggota: 'Nadia Putri', status: '-', keterangan: '' },
-        { id: 'PKT-6', tanggal: '2026-12-07', kegiatan: 'Upacara Bendera Senin', id_anggota: 'ANG-1', nama_anggota: 'Ahmad Fauzi', status: 'J', keterangan: 'Komandan Upacara' },
-        { id: 'PKT-7', tanggal: '2026-12-07', kegiatan: 'Upacara Bendera Senin', id_anggota: 'ANG-2', nama_anggota: 'Siti Nurhaliza', status: 'J', keterangan: 'Pembawa Baki' },
-        { id: 'PKT-8', tanggal: '2026-12-07', kegiatan: 'Upacara Bendera Senin', id_anggota: 'ANG-3', nama_anggota: 'Rizky Pratama', status: 'J', keterangan: 'Pengibar 1' },
-        { id: 'PKT-9', tanggal: '2026-12-07', kegiatan: 'Upacara Bendera Senin', id_anggota: 'ANG-4', nama_anggota: 'Bagas Saputra', status: 'J', keterangan: 'Pengibar 2' },
-        { id: 'PKT-10', tanggal: '2026-12-07', kegiatan: 'Upacara Bendera Senin', id_anggota: 'ANG-5', nama_anggota: 'Nadia Putri', status: '-', keterangan: '' }
+        { nama: 'Ahmad Fauzi', kelas: 'XI MIPA 1', '2026-11-23 - Upacara Bendera Senin': 'H', '2026-12-07 - Upacara Bendera Senin': 'J' },
+        { nama: 'Siti Nurhaliza', kelas: 'XI MIPA 2', '2026-11-23 - Upacara Bendera Senin': 'H', '2026-12-07 - Upacara Bendera Senin': 'J' },
+        { nama: 'Rizky Pratama', kelas: 'X-3', '2026-11-23 - Upacara Bendera Senin': 'H', '2026-12-07 - Upacara Bendera Senin': 'J' },
+        { nama: 'Bagas Saputra', kelas: 'XI MIPA 1', '2026-11-23 - Upacara Bendera Senin': 'I', '2026-12-07 - Upacara Bendera Senin': 'J' },
+        { nama: 'Nadia Putri', kelas: 'X-3', '2026-11-23 - Upacara Bendera Senin': '-', '2026-12-07 - Upacara Bendera Senin': '-' }
     ],
     kas: [
         { id: 'KAS-1', tanggal: '2026-12-01', jenis: 'Pemasukan', kategori: 'Iuran Kas', keterangan: 'Iuran rutin anggota bulan Desember', nominal: 450000, link_bukti: 'https://drive.google.com', dicatat_oleh: 'Bendahara' },
         { id: 'KAS-2', tanggal: '2026-12-03', jenis: 'Pengeluaran', kategori: 'Perlengkapan', keterangan: 'Pembelian sarung tangan putih 1 lusin', nominal: 120000, link_bukti: '', dicatat_oleh: 'Bendahara' }
     ],
     iuran: [
-        { id: 'IUR-101', id_anggota: 'ANG-1', nama_anggota: 'Ahmad Fauzi', bulan_tahun: '2026-11-20', kegiatan: 'Iuran Rutin', nominal: 10000, status: 'Lunas', tanggal_bayar: '2026-11-20', link_bukti: '' },
-        { id: 'IUR-102', id_anggota: 'ANG-2', nama_anggota: 'Siti Nurhaliza', bulan_tahun: '2026-11-20', kegiatan: 'Iuran Rutin', nominal: 10000, status: 'Lunas', tanggal_bayar: '2026-11-20', link_bukti: '' },
-        { id: 'IUR-103', id_anggota: 'ANG-3', nama_anggota: 'Rizky Pratama', bulan_tahun: '2026-11-20', kegiatan: 'Iuran Rutin', nominal: 0, status: 'Belum', tanggal_bayar: '', link_bukti: '' },
-        { id: 'IUR-104', id_anggota: 'ANG-4', nama_anggota: 'Bagas Saputra', bulan_tahun: '2026-11-20', kegiatan: 'Iuran Rutin', nominal: 10000, status: 'Lunas', tanggal_bayar: '2026-11-20', link_bukti: '' },
-        { id: 'IUR-105', id_anggota: 'ANG-5', nama_anggota: 'Nadia Putri', bulan_tahun: '2026-11-20', kegiatan: 'Iuran Rutin', nominal: 5000, status: 'Lunas', tanggal_bayar: '2026-11-20', link_bukti: '' },
-        { id: 'IUR-201', id_anggota: 'ANG-1', nama_anggota: 'Ahmad Fauzi', bulan_tahun: '2026-12-04', kegiatan: 'Kas Latihan', nominal: 15000, status: 'Lunas', tanggal_bayar: '2026-12-04', link_bukti: '' },
-        { id: 'IUR-202', id_anggota: 'ANG-2', nama_anggota: 'Siti Nurhaliza', bulan_tahun: '2026-12-04', kegiatan: 'Kas Latihan', nominal: 15000, status: 'Lunas', tanggal_bayar: '2026-12-04', link_bukti: '' },
-        { id: 'IUR-203', id_anggota: 'ANG-3', nama_anggota: 'Rizky Pratama', bulan_tahun: '2026-12-04', kegiatan: 'Kas Latihan', nominal: 10000, status: 'Lunas', tanggal_bayar: '2026-12-04', link_bukti: '' },
-        { id: 'IUR-204', id_anggota: 'ANG-4', nama_anggota: 'Bagas Saputra', bulan_tahun: '2026-12-04', kegiatan: 'Kas Latihan', nominal: 0, status: 'Belum', tanggal_bayar: '', link_bukti: '' },
-        { id: 'IUR-205', id_anggota: 'ANG-5', nama_anggota: 'Nadia Putri', bulan_tahun: '2026-12-04', kegiatan: 'Kas Latihan', nominal: 15000, status: 'Lunas', tanggal_bayar: '2026-12-04', link_bukti: '' }
+        { nama: 'Ahmad Fauzi', kelas: 'XI MIPA 1', '2026-11-20 - Iuran Rutin': 10000, '2026-12-04 - Kas Latihan': 15000 },
+        { nama: 'Siti Nurhaliza', kelas: 'XI MIPA 2', '2026-11-20 - Iuran Rutin': 10000, '2026-12-04 - Kas Latihan': 15000 },
+        { nama: 'Rizky Pratama', kelas: 'X-3', '2026-11-20 - Iuran Rutin': 0, '2026-12-04 - Kas Latihan': 10000 },
+        { nama: 'Bagas Saputra', kelas: 'XI MIPA 1', '2026-11-20 - Iuran Rutin': 10000, '2026-12-04 - Kas Latihan': 0 },
+        { nama: 'Nadia Putri', kelas: 'X-3', '2026-11-20 - Iuran Rutin': 5000, '2026-12-04 - Kas Latihan': 15000 }
     ],
     inventaris: [
         { id: 'INV-1', nama: 'Bendera Merah Putih Latihan', kategori: 'Bendera', total: 4, tersedia: 3, kondisi: 'Baik', lokasi: 'Lemari Logistik A' },
@@ -83,8 +63,29 @@ const mockDatabase = {
     ]
 };
 
+/**
+ * Memanggil fungsi backend di code.gs:
+ * 1. Jika dijalankan di dalam Web App Google Apps Script -> gunakan google.script.run
+ * 2. Jika dijalankan dari hosting eksternal (GitHub Pages / Lokal) -> gunakan fetch POST ke GAS_WEB_APP_URL
+ * 3. Jika keduanya belum dikonfigurasi -> gunakan mockDatabase untuk preview
+ */
 function callServer(fnName, ...args) {
-     if (GAS_WEB_APP_URL && !GAS_WEB_APP_URL.includes('PASTE_ID')) {
+    // 1. Prioritas utama: lingkungan native Google Apps Script (HtmlService)
+    if (isGasEnvironment) {
+        return new Promise((resolve, reject) => {
+            try {
+                google.script.run
+                    .withSuccessHandler(res => resolve(res))
+                    .withFailureHandler(err => reject(new Error(err && err.message ? err.message : String(err))))
+                    [fnName](...args);
+            } catch (err) {
+                reject(err);
+            }
+        });
+    }
+
+    // 2. Hosting eksternal: kirim HTTP POST ke endpoint doPost(e) di code.gs
+    if (GAS_WEB_APP_URL && GAS_WEB_APP_URL.startsWith('https://script.google.com/') && !GAS_WEB_APP_URL.includes('PASTE_ID')) {
         return fetch(GAS_WEB_APP_URL, {
             method: 'POST',
             headers: {
@@ -95,412 +96,552 @@ function callServer(fnName, ...args) {
                 args: args
             })
         })
-        .then(response => {
-            if (!response.ok) throw new Error('HTTP Error: ' + response.status);
-            return response.json();
+        .then(async response => {
+            if (!response.ok) {
+                throw new Error('HTTP Error: ' + response.status);
+            }
+            const text = await response.text();
+            try {
+                return JSON.parse(text);
+            } catch (parseErr) {
+                throw new Error('Respons server bukan JSON yang valid.');
+            }
         });
     }
+
+    // 3. Fallback: simulasi lokal (mockDatabase) untuk preview tanpa backend
     return new Promise((resolve, reject) => {
-        if (isGasEnvironment) {
-            google.script.run
-                .withSuccessHandler(resolve)
-                .withFailureHandler(reject)[fnName](...args);
-        } else {
-            setTimeout(() => {
-                try {
-                    if (fnName === 'loginUser') {
-                        const [u, p] = args;
-                        const found = mockDatabase.users.find(x => x.username.toLowerCase() === u.trim().toLowerCase());
-                        if (!found) return resolve({ success: false, message: 'Username tidak ditemukan. (Preview: coba admin / admin123)' });
-                        if (found.status !== 'Aktif') return resolve({ success: false, message: 'Akun dinonaktifkan.' });
-                        if (found.password !== p) return resolve({ success: false, message: 'Password salah. (Preview: admin123)' });
-                        return resolve({ success: true, message: 'Login berhasil!', token: 'MOCK-' + found.id, user: { id: found.id, username: found.username, nama: found.nama, role: found.role } });
+        setTimeout(() => {
+            try {
+                if (fnName === 'loginUser') {
+                    const [u, p] = args;
+                    const found = mockDatabase.users.find(x => x.username.toLowerCase() === String(u).trim().toLowerCase());
+                    if (!found) return resolve({ success: false, message: 'Username tidak ditemukan. (Preview: coba admin / admin123)' });
+                    if (found.status !== 'Aktif') return resolve({ success: false, message: 'Akun dinonaktifkan.' });
+                    if (found.password !== p) return resolve({ success: false, message: 'Password salah. (Preview: admin123)' });
+                    return resolve({ success: true, message: 'Login berhasil!', token: 'MOCK-' + found.id, user: { id: found.id, username: found.username, nama: found.nama, role: found.role } });
+                }
+                if (fnName === 'logoutUser') return resolve({ success: true });
+                if (fnName === 'getDashboardSummary') {
+                    const masuk = mockDatabase.kas.filter(k => k.jenis === 'Pemasukan').reduce((s, k) => s + Number(k.nominal), 0);
+                    const keluar = mockDatabase.kas.filter(k => k.jenis === 'Pengeluaran').reduce((s, k) => s + Number(k.nominal), 0);
+                    const baik = mockDatabase.inventaris.filter(b => b.kondisi === 'Baik').reduce((s, b) => s + Number(b.total), 0);
+                    const rusak = mockDatabase.inventaris.filter(b => b.kondisi !== 'Baik').reduce((s, b) => s + Number(b.total), 0);
+                    const validAbsen = mockDatabase.absensi.filter(a => a.status && a.status !== '-');
+                    const totalAbsen = validAbsen.length;
+                    const hadirCount = validAbsen.filter(a => a.status === 'Hadir' || a.status === 'H').length;
+                    const persenHadir = totalAbsen > 0 ? Math.round((hadirCount / totalAbsen) * 100) : 0;
+                    return resolve({
+                        success: true,
+                        data: { totalAnggotaAktif: mockDatabase.anggota.filter(a => a.status === 'Aktif').length, persenHadir, totalMasuk: masuk, totalKeluar: keluar, saldoKas: masuk - keluar, barangBaik: baik, barangRusak: rusak }
+                    });
+                }
+                if (fnName === 'getUsers') return resolve({ success: true, data: mockDatabase.users.map(({ password, ...r }) => r) });
+                if (fnName === 'saveUser') {
+                    const [, p] = args;
+                    if (!p.id) mockDatabase.users.push({ id: 'USR-' + Date.now(), ...p });
+                    else {
+                        const i = mockDatabase.users.findIndex(x => x.id === p.id);
+                        if (i > -1) mockDatabase.users[i] = { ...mockDatabase.users[i], ...p, password: p.password || mockDatabase.users[i].password };
                     }
-                    if (fnName === 'logoutUser') return resolve({ success: true });
-                    if (fnName === 'getDashboardSummary') {
-                        const masuk = mockDatabase.kas.filter(k => k.jenis === 'Pemasukan').reduce((s, k) => s + Number(k.nominal), 0);
-                        const keluar = mockDatabase.kas.filter(k => k.jenis === 'Pengeluaran').reduce((s, k) => s + Number(k.nominal), 0);
-                        const baik = mockDatabase.inventaris.filter(b => b.kondisi === 'Baik').reduce((s, b) => s + Number(b.total), 0);
-                        const rusak = mockDatabase.inventaris.filter(b => b.kondisi !== 'Baik').reduce((s, b) => s + Number(b.total), 0);
-                        const validAbsen = mockDatabase.absensi.filter(a => a.status && a.status !== '-');
-                        const totalAbsen = validAbsen.length;
-                        const hadirCount = validAbsen.filter(a => a.status === 'Hadir' || a.status === 'H').length;
-                        const persenHadir = totalAbsen > 0 ? Math.round((hadirCount / totalAbsen) * 100) : 0;
-                        return resolve({
-                            success: true,
-                            data: { totalAnggotaAktif: mockDatabase.anggota.filter(a => a.status === 'Aktif').length, persenHadir, totalMasuk: masuk, totalKeluar: keluar, saldoKas: masuk - keluar, barangBaik: baik, barangRusak: rusak }
-                        });
-                    }
-                    if (fnName === 'getUsers') return resolve({ success: true, data: mockDatabase.users.map(({ password, ...r }) => r) });
-                    if (fnName === 'saveUser') {
-                        const [, p] = args;
-                        if (!p.id) mockDatabase.users.push({ id: 'USR-' + Date.now(), ...p });
-                        else {
-                            const i = mockDatabase.users.findIndex(x => x.id === p.id);
-                            if (i > -1) mockDatabase.users[i] = { ...mockDatabase.users[i], ...p, password: p.password || mockDatabase.users[i].password };
-                        }
-                        return resolve({ success: true, message: 'Akun disimpan.' });
-                    }
-                    if (fnName === 'deleteUser') {
-                        mockDatabase.users = mockDatabase.users.filter(x => x.id !== args[1]);
-                        return resolve({ success: true, message: 'Akun dihapus.' });
-                    }
+                    return resolve({ success: true, message: 'Akun disimpan.' });
+                }
+                if (fnName === 'deleteUser') {
+                    mockDatabase.users = mockDatabase.users.filter(x => x.id !== args[1]);
+                    return resolve({ success: true, message: 'Akun dihapus.' });
+                }
 
-                    // Sekretaris Mock API
-                    if (fnName === 'getAnggota') return resolve({ success: true, data: [...mockDatabase.anggota] });
-                    if (fnName === 'saveAnggota') {
-                        const [, p] = args;
-                        if (!p.id) mockDatabase.anggota.push({ ...p, id: 'ANG-' + Date.now() });
-                        else {
-                            const i = mockDatabase.anggota.findIndex(x => x.id === p.id);
-                            if (i > -1) mockDatabase.anggota[i] = p;
-                        }
-                        return resolve({ success: true, message: 'Data anggota tersimpan.' });
+                // Sekretaris Mock API
+                if (fnName === 'getAnggota') return resolve({ success: true, data: [...mockDatabase.anggota] });
+                if (fnName === 'saveAnggota') {
+                    const [, p] = args;
+                    if (!p.id) mockDatabase.anggota.push({ ...p, id: 'ANG-' + Date.now() });
+                    else {
+                        const i = mockDatabase.anggota.findIndex(x => x.id === p.id);
+                        if (i > -1) mockDatabase.anggota[i] = p;
                     }
-                    if (fnName === 'deleteAnggota') {
-                        mockDatabase.anggota = mockDatabase.anggota.filter(x => x.id !== args[1]);
-                        return resolve({ success: true, message: 'Data anggota dihapus.' });
-                    }
+                    return resolve({ success: true, message: 'Data anggota tersimpan.' });
+                }
+                if (fnName === 'deleteAnggota') {
+                    mockDatabase.anggota = mockDatabase.anggota.filter(x => x.id !== args[1]);
+                    return resolve({ success: true, message: 'Data anggota dihapus.' });
+                }
 
-                    if (fnName === 'getAbsensi') return resolve({ success: true, data: [...mockDatabase.absensi] });
-                    if (fnName === 'createAbsensiSession') {
-                        const [, p] = args;
-                        const sudahAda = mockDatabase.absensi.some(x => x.tanggal === p.tanggal && x.kegiatan.toLowerCase() === p.kegiatan.toLowerCase());
-                        if (sudahAda) return resolve({ success: false, message: `Sesi "${p.kegiatan}" pada tanggal ${p.tanggal} sudah ada.` });
-                        const aktif = mockDatabase.anggota.filter(a => a.status === 'Aktif');
-                        if (aktif.length === 0) return resolve({ success: false, message: 'Tidak ada anggota aktif di database.' });
-                        aktif.forEach((a, idx) => {
+                if (fnName === 'getAbsensi') return resolve({ success: true, data: [...mockDatabase.absensi] });
+                if (fnName === 'createAbsensiSession') {
+                    const [, p] = args;
+                    const sessionKey = `${p.tanggal} - ${p.kegiatan}`;
+                    const sudahAda = mockDatabase.absensi.some(row => Object.prototype.hasOwnProperty.call(row, sessionKey));
+                    if (sudahAda) return resolve({ success: false, message: `Sesi "${p.kegiatan}" pada tanggal ${p.tanggal} sudah ada.` });
+                    const aktif = mockDatabase.anggota.filter(a => a.status === 'Aktif');
+                    if (aktif.length === 0) return resolve({ success: false, message: 'Tidak ada anggota aktif di database.' });
+                    aktif.forEach(a => {
+                        let row = mockDatabase.absensi.find(r => r.nama === a.nama);
+                        if (!row) {
+                            row = { nama: a.nama, kelas: a.kelas || '-' };
+                            mockDatabase.absensi.push(row);
+                        }
+                        row[sessionKey] = '-';
+                    });
+                    return resolve({ success: true, message: `Sesi "${p.kegiatan}" berhasil dibuat untuk ${aktif.length} anggota.` });
+                }
+                if (fnName === 'saveAbsensiBatch') {
+                    const [, p] = args;
+                    const sessionKey = `${p.tanggal} - ${p.kegiatan}`;
+                    let updated = 0;
+                    p.items.forEach(it => {
+                        const nama = it.nama_anggota || (mockDatabase.anggota.find(a => a.id === it.id_anggota) || {}).nama || '';
+                        const kelas = (mockDatabase.anggota.find(a => a.id === it.id_anggota || a.nama === nama) || {}).kelas || '-';
+                        let row = mockDatabase.absensi.find(r => r.nama === nama);
+                        if (!row) {
+                            row = { nama, kelas };
+                            mockDatabase.absensi.push(row);
+                        }
+                        row[sessionKey] = it.status === '-' ? '-' : normalizeAbsenCode(it.status);
+                        updated++;
+                    });
+                    return resolve({ success: true, message: `Berhasil menyimpan ${updated} data kehadiran sesi.` });
+                }
+                if (fnName === 'saveAbsensiSingle') {
+                    const [, p] = args;
+                    const sessionKey = `${p.tanggal} - ${p.kegiatan}`;
+                    const nama = p.nama_anggota || (mockDatabase.anggota.find(a => a.id === p.id_anggota) || {}).nama || '';
+                    const kelas = (mockDatabase.anggota.find(a => a.id === p.id_anggota || a.nama === nama) || {}).kelas || '-';
+                    let row = mockDatabase.absensi.find(r => r.nama === nama);
+                    if (!row) {
+                        row = { nama, kelas };
+                        mockDatabase.absensi.push(row);
+                    }
+                    const code = p.status === '-' ? '-' : normalizeAbsenCode(p.status);
+                    row[sessionKey] = code;
+                    return resolve({ success: true, message: 'Status absensi diperbarui.', item: { id: `${p.id_anggota}__${p.tanggal}__${p.kegiatan}`, id_anggota: p.id_anggota, nama_anggota: nama, kelas, tanggal: p.tanggal, kegiatan: p.kegiatan, status: code, keterangan: p.keterangan || '' } });
+                }
+                if (fnName === 'updateAbsensiSingle') {
+                    const [, p] = args;
+                    const sessionKey = `${p.tanggal} - ${p.kegiatan}`;
+                    const row = mockDatabase.absensi.find(r => r.nama === p.nama_anggota);
+                    if (row) row[sessionKey] = p.status === '-' ? '-' : normalizeAbsenCode(p.status);
+                    return resolve({ success: true, message: 'Data absensi diperbarui.' });
+                }
+                if (fnName === 'deleteAbsensi') {
+                    return resolve({ success: true, message: 'Catatan absensi dihapus.' });
+                }
+                if (fnName === 'deleteAbsensiSession') {
+                    const [, tgl, keg] = args;
+                    const sessionKey = `${tgl} - ${keg}`;
+                    let deleted = 0;
+                    mockDatabase.absensi.forEach(row => {
+                        if (Object.prototype.hasOwnProperty.call(row, sessionKey)) {
+                            delete row[sessionKey];
+                            deleted++;
+                        }
+                    });
+                    return resolve({ success: true, message: `Sesi "${keg}" (${deleted} kolom) dihapus.` });
+                }
+                if (fnName === 'saveAbsensiBatch') {
+                    const [, p] = args;
+                    let updated = 0;
+                    p.items.forEach((it, idx) => {
+                        const existingIdx = mockDatabase.absensi.findIndex(x =>
+                            (it.id && x.id === it.id) ||
+                            (x.tanggal === p.tanggal && x.kegiatan === p.kegiatan && x.id_anggota === it.id_anggota)
+                        );
+                        if (existingIdx > -1) {
+                            mockDatabase.absensi[existingIdx] = {
+                                ...mockDatabase.absensi[existingIdx],
+                                status: it.status,
+                                keterangan: it.keterangan || ''
+                            };
+                        } else {
                             mockDatabase.absensi.unshift({
                                 id: 'ABS-' + (Date.now() + idx),
                                 tanggal: p.tanggal,
                                 kegiatan: p.kegiatan,
+                                ...it
+                            });
+                        }
+                        updated++;
+                    });
+                    return resolve({ success: true, message: `Berhasil menyimpan ${updated} data kehadiran sesi.` });
+                }
+                if (fnName === 'saveAbsensiSingle') {
+                    const [, p] = args;
+                    const idx = mockDatabase.absensi.findIndex(x =>
+                        (p.id && x.id === p.id) ||
+                        (x.tanggal === p.tanggal && x.kegiatan === p.kegiatan && x.id_anggota === p.id_anggota)
+                    );
+                    if (idx > -1) {
+                        mockDatabase.absensi[idx] = { ...mockDatabase.absensi[idx], ...p };
+                        return resolve({ success: true, message: 'Status absensi diperbarui.', item: mockDatabase.absensi[idx] });
+                    } else {
+                        const created = { id: 'ABS-' + Date.now(), ...p };
+                        mockDatabase.absensi.unshift(created);
+                        return resolve({ success: true, message: 'Status absensi dicatat.', item: created });
+                    }
+                }
+                if (fnName === 'updateAbsensiSingle') {
+                    const [, p] = args;
+                    const i = mockDatabase.absensi.findIndex(x => x.id === p.id);
+                    if (i > -1) mockDatabase.absensi[i] = { ...mockDatabase.absensi[i], ...p };
+                    return resolve({ success: true, message: 'Data absensi diperbarui.' });
+                }
+                if (fnName === 'deleteAbsensi') {
+                    mockDatabase.absensi = mockDatabase.absensi.filter(x => x.id !== args[1]);
+                    return resolve({ success: true, message: 'Catatan absensi dihapus.' });
+                }
+                if (fnName === 'deleteAbsensiSession') {
+                    const [, tgl, keg] = args;
+                    const before = mockDatabase.absensi.length;
+                    mockDatabase.absensi = mockDatabase.absensi.filter(x => !(x.tanggal === tgl && x.kegiatan === keg));
+                    const deleted = before - mockDatabase.absensi.length;
+                    return resolve({ success: true, message: `Sesi "${keg}" (${deleted} catatan) dihapus.` });
+                }
+
+                if (fnName === 'getSurat') return resolve({ success: true, data: [...mockDatabase.surat] });
+                if (fnName === 'saveSurat') {
+                    const [, p] = args;
+                    if (!p.id) mockDatabase.surat.unshift({ ...p, id: 'SRT-' + Date.now() });
+                    else {
+                        const i = mockDatabase.surat.findIndex(x => x.id === p.id);
+                        if (i > -1) mockDatabase.surat[i] = p;
+                    }
+                    return resolve({ success: true, message: 'Data surat disimpan.' });
+                }
+                if (fnName === 'deleteSurat') {
+                    mockDatabase.surat = mockDatabase.surat.filter(x => x.id !== args[1]);
+                    return resolve({ success: true, message: 'Data surat dihapus.' });
+                }
+
+                if (fnName === 'getNotulen') return resolve({ success: true, data: [...mockDatabase.notulen] });
+                if (fnName === 'saveNotulen') {
+                    const [, p] = args;
+                    if (!p.id) mockDatabase.notulen.unshift({ ...p, id: 'NOT-' + Date.now() });
+                    else {
+                        const i = mockDatabase.notulen.findIndex(x => x.id === p.id);
+                        if (i > -1) mockDatabase.notulen[i] = p;
+                    }
+                    return resolve({ success: true, message: 'Notulen disimpan.' });
+                }
+                if (fnName === 'deleteNotulen') {
+                    mockDatabase.notulen = mockDatabase.notulen.filter(x => x.id !== args[1]);
+                    return resolve({ success: true, message: 'Notulen dihapus.' });
+                }
+
+                if (fnName === 'getPiket') return resolve({ success: true, data: [...mockDatabase.piket] });
+                if (fnName === 'savePiketBatch') {
+                    const [, p] = args;
+                    const sessionKey = `${p.tanggal} - ${p.kegiatan}`;
+                    p.items.forEach(it => {
+                        const nama = it.nama_anggota || (mockDatabase.anggota.find(a => a.id === it.id_anggota) || {}).nama || '';
+                        const kelas = (mockDatabase.anggota.find(a => a.id === it.id_anggota || a.nama === nama) || {}).kelas || '-';
+                        let row = mockDatabase.piket.find(r => r.nama === nama);
+                        if (!row) {
+                            row = { nama, kelas };
+                            mockDatabase.piket.push(row);
+                        }
+                        row[sessionKey] = it.status || '-';
+                    });
+                    return resolve({ success: true, message: `Berhasil menyimpan ${p.items.length} data piket bendera.` });
+                }
+                if (fnName === 'savePiketSingle') {
+                    const [, p] = args;
+                    const sessionKey = `${p.tanggal} - ${p.kegiatan}`;
+                    const nama = p.nama_anggota || (mockDatabase.anggota.find(a => a.id === p.id_anggota) || {}).nama || '';
+                    const kelas = (mockDatabase.anggota.find(a => a.id === p.id_anggota || a.nama === nama) || {}).kelas || '-';
+                    let row = mockDatabase.piket.find(r => r.nama === nama);
+                    if (!row) {
+                        row = { nama, kelas };
+                        mockDatabase.piket.push(row);
+                    }
+                    row[sessionKey] = p.status || '-';
+                    return resolve({ success: true, message: 'Status piket bendera diperbarui.', item: { id: `${p.id_anggota}__${p.tanggal}__${p.kegiatan}`, id_anggota: p.id_anggota, nama_anggota: nama, kelas, tanggal: p.tanggal, kegiatan: p.kegiatan, status: p.status || '-', keterangan: p.keterangan || '' } });
+                }
+                if (fnName === 'updatePiketSingle') {
+                    const [, p] = args;
+                    const sessionKey = `${p.tanggal} - ${p.kegiatan}`;
+                    const row = mockDatabase.piket.find(r => r.nama === p.nama_anggota);
+                    if (row) row[sessionKey] = p.status || '-';
+                    return resolve({ success: true, message: 'Catatan piket bendera diperbarui.' });
+                }
+                if (fnName === 'deletePiket') {
+                    return resolve({ success: true, message: 'Catatan piket bendera dihapus.' });
+                }
+                if (fnName === 'deletePiketSession') {
+                    const [, tgl, keg] = args;
+                    const sessionKey = `${tgl} - ${keg}`;
+                    let deleted = 0;
+                    mockDatabase.piket.forEach(row => {
+                        if (Object.prototype.hasOwnProperty.call(row, sessionKey)) {
+                            delete row[sessionKey];
+                            deleted++;
+                        }
+                    });
+                    return resolve({ success: true, message: `Sesi "${keg}" (${deleted} kolom) dihapus.` });
+                }
+                    });
+                    return resolve({ success: true, message: `Berhasil menyimpan ${p.items.length} data piket bendera.` });
+                }
+                if (fnName === 'savePiketSingle') {
+                    const [, p] = args;
+                    const idx = mockDatabase.piket.findIndex(x =>
+                        (p.id && x.id === p.id) ||
+                        (x.tanggal === p.tanggal && x.kegiatan === p.kegiatan && x.id_anggota === p.id_anggota)
+                    );
+                    if (idx > -1) {
+                        mockDatabase.piket[idx] = { ...mockDatabase.piket[idx], ...p };
+                        return resolve({ success: true, message: 'Status piket bendera diperbarui.', item: mockDatabase.piket[idx] });
+                    } else {
+                        const created = { id: 'PKT-' + Date.now(), ...p };
+                        mockDatabase.piket.unshift(created);
+                        return resolve({ success: true, message: 'Status piket bendera dicatat.', item: created });
+                    }
+                }
+                if (fnName === 'updatePiketSingle') {
+                    const [, p] = args;
+                    const i = mockDatabase.piket.findIndex(x => x.id === p.id);
+                    if (i > -1) mockDatabase.piket[i] = { ...mockDatabase.piket[i], ...p };
+                    return resolve({ success: true, message: 'Catatan piket bendera diperbarui.' });
+                }
+                if (fnName === 'deletePiket') {
+                    mockDatabase.piket = mockDatabase.piket.filter(x => x.id !== args[1]);
+                    return resolve({ success: true, message: 'Catatan piket bendera dihapus.' });
+                }
+                if (fnName === 'deletePiketSession') {
+                    const [, tgl, keg] = args;
+                    const before = mockDatabase.piket.length;
+                    mockDatabase.piket = mockDatabase.piket.filter(x => !(x.tanggal === tgl && x.kegiatan === keg));
+                    const deleted = before - mockDatabase.piket.length;
+                    return resolve({ success: true, message: `Sesi "${keg}" (${deleted} catatan) dihapus.` });
+                }
+
+                if (fnName === 'getKas') return resolve({ success: true, data: [...mockDatabase.kas] });
+                if (fnName === 'saveKas') {
+                    const [, p] = args;
+                    if (!p.id) mockDatabase.kas.unshift({ ...p, id: 'KAS-' + Date.now(), nominal: Number(p.nominal) });
+                    else {
+                        const i = mockDatabase.kas.findIndex(x => x.id === p.id);
+                        if (i > -1) mockDatabase.kas[i] = { ...mockDatabase.kas[i], ...p, nominal: Number(p.nominal) };
+                    }
+                    return resolve({ success: true, message: 'Transaksi kas tersimpan.' });
+                }
+                if (fnName === 'deleteKas') {
+                    mockDatabase.kas = mockDatabase.kas.filter(x => x.id !== args[1]);
+                    return resolve({ success: true, message: 'Transaksi kas dihapus.' });
+                }
+
+                if (fnName === 'getIuran') return resolve({ success: true, data: [...mockDatabase.iuran] });
+                if (fnName === 'saveIuran') {
+                    const [, p] = args;
+                    const nom = Number(p.nominal || 0);
+                    const keg = (p.kegiatan || 'Iuran').trim();
+                    const sessionKey = `${p.bulan_tahun} - ${keg}`;
+                    const nama = p.nama_anggota || (mockDatabase.anggota.find(a => a.id === p.id_anggota) || {}).nama || '';
+                    const kelas = (mockDatabase.anggota.find(a => a.id === p.id_anggota || a.nama === nama) || {}).kelas || '-';
+                    let row = mockDatabase.iuran.find(r => r.nama === nama);
+                    if (!row) {
+                        row = { nama, kelas };
+                        mockDatabase.iuran.push(row);
+                    }
+                    row[sessionKey] = nom;
+                    return resolve({ success: true, message: 'Nominal iuran tersimpan.' });
+                }
+                if (fnName === 'saveIuranBatch') {
+                    const [, p] = args;
+                    const keg = (p.kegiatan || 'Iuran').trim();
+                    const sessionKey = `${p.bulan_tahun} - ${keg}`;
+                    let updated = 0;
+                    p.items.forEach(it => {
+                        const nom = Number(it.nominal || 0);
+                        const nama = it.nama_anggota || (mockDatabase.anggota.find(a => a.id === it.id_anggota) || {}).nama || '';
+                        const kelas = (mockDatabase.anggota.find(a => a.id === it.id_anggota || a.nama === nama) || {}).kelas || '-';
+                        let row = mockDatabase.iuran.find(r => r.nama === nama);
+                        if (!row) {
+                            row = { nama, kelas };
+                            mockDatabase.iuran.push(row);
+                        }
+                        row[sessionKey] = nom;
+                        updated++;
+                    });
+                    return resolve({ success: true, message: `Berhasil menyimpan ${updated} data iuran sesi "${keg}".` });
+                }
+                if (fnName === 'generateIuranBulanan') {
+                    const [, tgl, nom, kegiatan] = args;
+                    const keg = (kegiatan || 'Iuran').trim();
+                    const sessionKey = `${tgl} - ${keg}`;
+                    let count = 0;
+                    mockDatabase.anggota.filter(a => a.status === 'Aktif').forEach(a => {
+                        let row = mockDatabase.iuran.find(r => r.nama === a.nama);
+                        if (!row) {
+                            row = { nama: a.nama, kelas: a.kelas || '-' };
+                            mockDatabase.iuran.push(row);
+                        }
+                        if (!Object.prototype.hasOwnProperty.call(row, sessionKey)) {
+                            row[sessionKey] = Number(nom || 0);
+                            count++;
+                        }
+                    });
+                    if (count === 0) return resolve({ success: false, message: `Sesi "${keg}" pada tanggal ${tgl} sudah ada untuk semua anggota aktif.` });
+                    return resolve({ success: true, message: `Sesi "${keg}" (${tgl}) berhasil dibuat untuk ${count} anggota.` });
+                }
+                if (fnName === 'deleteIuran') {
+                    return resolve({ success: true, message: 'Data iuran dihapus.' });
+                }
+                if (fnName === 'deleteIuranSession') {
+                    const [, tgl, keg] = args;
+                    const sessionKey = `${tgl} - ${keg || 'Iuran'}`;
+                    let deleted = 0;
+                    mockDatabase.iuran.forEach(row => {
+                        if (Object.prototype.hasOwnProperty.call(row, sessionKey)) {
+                            delete row[sessionKey];
+                            deleted++;
+                        }
+                    });
+                    return resolve({ success: true, message: `Sesi "${keg || 'Iuran'}" (${tgl}, ${deleted} kolom) dihapus.` });
+                }
+                    return resolve({ success: true, message: 'Nominal iuran tersimpan.' });
+                }
+                if (fnName === 'saveIuranBatch') {
+                    const [, p] = args;
+                    const keg = (p.kegiatan || 'Iuran').trim();
+                    let updated = 0;
+                    p.items.forEach((it, idx) => {
+                        const nom = Number(it.nominal || 0);
+                        const existingIdx = mockDatabase.iuran.findIndex(x =>
+                            (it.id && x.id === it.id) ||
+                            (x.bulan_tahun === p.bulan_tahun && (x.kegiatan || 'Iuran').toLowerCase() === keg.toLowerCase() && x.id_anggota === it.id_anggota)
+                        );
+                        if (existingIdx > -1) {
+                            mockDatabase.iuran[existingIdx] = {
+                                ...mockDatabase.iuran[existingIdx],
+                                kegiatan: keg,
+                                nominal: nom,
+                                status: nom > 0 ? 'Lunas' : 'Belum',
+                                tanggal_bayar: nom > 0 ? p.bulan_tahun : ''
+                            };
+                        } else {
+                            mockDatabase.iuran.unshift({
+                                id: 'IUR-' + (Date.now() + idx),
+                                id_anggota: it.id_anggota,
+                                nama_anggota: it.nama_anggota,
+                                bulan_tahun: p.bulan_tahun,
+                                kegiatan: keg,
+                                nominal: nom,
+                                status: nom > 0 ? 'Lunas' : 'Belum',
+                                tanggal_bayar: nom > 0 ? p.bulan_tahun : '',
+                                link_bukti: ''
+                            });
+                        }
+                        updated++;
+                    });
+                    return resolve({ success: true, message: `Berhasil menyimpan ${updated} data iuran sesi "${keg}".` });
+                }
+                if (fnName === 'generateIuranBulanan') {
+                    const [, tgl, nom, kegiatan] = args;
+                    const keg = (kegiatan || 'Iuran').trim();
+                    let count = 0;
+                    mockDatabase.anggota.filter(a => a.status === 'Aktif').forEach((a, idx) => {
+                        const exists = mockDatabase.iuran.some(iu =>
+                            iu.id_anggota === a.id &&
+                            iu.bulan_tahun === tgl &&
+                            (iu.kegiatan || 'Iuran').toLowerCase() === keg.toLowerCase()
+                        );
+                        if (!exists) {
+                            mockDatabase.iuran.unshift({
+                                id: 'IUR-' + (Date.now() + idx),
                                 id_anggota: a.id,
                                 nama_anggota: a.nama,
-                                status: '-',
-                                keterangan: ''
+                                bulan_tahun: tgl,
+                                kegiatan: keg,
+                                nominal: Number(nom || 0),
+                                status: Number(nom || 0) > 0 ? 'Lunas' : 'Belum',
+                                tanggal_bayar: Number(nom || 0) > 0 ? tgl : '',
+                                link_bukti: ''
                             });
-                        });
-                        return resolve({ success: true, message: `Sesi "${p.kegiatan}" berhasil dibuat untuk ${aktif.length} anggota.` });
-                    }
-                    if (fnName === 'saveAbsensiBatch') {
-                        const [, p] = args;
-                        let updated = 0;
-                        p.items.forEach((it, idx) => {
-                            const existingIdx = mockDatabase.absensi.findIndex(x =>
-                                (it.id && x.id === it.id) ||
-                                (x.tanggal === p.tanggal && x.kegiatan === p.kegiatan && x.id_anggota === it.id_anggota)
-                            );
-                            if (existingIdx > -1) {
-                                mockDatabase.absensi[existingIdx] = {
-                                    ...mockDatabase.absensi[existingIdx],
-                                    status: it.status,
-                                    keterangan: it.keterangan || ''
-                                };
-                            } else {
-                                mockDatabase.absensi.unshift({
-                                    id: 'ABS-' + (Date.now() + idx),
-                                    tanggal: p.tanggal,
-                                    kegiatan: p.kegiatan,
-                                    ...it
-                                });
-                            }
-                            updated++;
-                        });
-                        return resolve({ success: true, message: `Berhasil menyimpan ${updated} data kehadiran sesi.` });
-                    }
-                    if (fnName === 'saveAbsensiSingle') {
-                        const [, p] = args;
-                        const idx = mockDatabase.absensi.findIndex(x =>
-                            (p.id && x.id === p.id) ||
-                            (x.tanggal === p.tanggal && x.kegiatan === p.kegiatan && x.id_anggota === p.id_anggota)
-                        );
-                        if (idx > -1) {
-                            mockDatabase.absensi[idx] = { ...mockDatabase.absensi[idx], ...p };
-                            return resolve({ success: true, message: 'Status absensi diperbarui.', item: mockDatabase.absensi[idx] });
-                        } else {
-                            const created = { id: 'ABS-' + Date.now(), ...p };
-                            mockDatabase.absensi.unshift(created);
-                            return resolve({ success: true, message: 'Status absensi dicatat.', item: created });
+                            count++;
                         }
-                    }
-                    if (fnName === 'updateAbsensiSingle') {
-                        const [, p] = args;
-                        const i = mockDatabase.absensi.findIndex(x => x.id === p.id);
-                        if (i > -1) mockDatabase.absensi[i] = { ...mockDatabase.absensi[i], ...p };
-                        return resolve({ success: true, message: 'Data absensi diperbarui.' });
-                    }
-                    if (fnName === 'deleteAbsensi') {
-                        mockDatabase.absensi = mockDatabase.absensi.filter(x => x.id !== args[1]);
-                        return resolve({ success: true, message: 'Catatan absensi dihapus.' });
-                    }
-                    if (fnName === 'deleteAbsensiSession') {
-                        const [, tgl, keg] = args;
-                        const before = mockDatabase.absensi.length;
-                        mockDatabase.absensi = mockDatabase.absensi.filter(x => !(x.tanggal === tgl && x.kegiatan === keg));
-                        const deleted = before - mockDatabase.absensi.length;
-                        return resolve({ success: true, message: `Sesi "${keg}" (${deleted} catatan) dihapus.` });
-                    }
-
-                    if (fnName === 'getSurat') return resolve({ success: true, data: [...mockDatabase.surat] });
-                    if (fnName === 'saveSurat') {
-                        const [, p] = args;
-                        if (!p.id) mockDatabase.surat.unshift({ ...p, id: 'SRT-' + Date.now() });
-                        else {
-                            const i = mockDatabase.surat.findIndex(x => x.id === p.id);
-                            if (i > -1) mockDatabase.surat[i] = p;
-                        }
-                        return resolve({ success: true, message: 'Data surat disimpan.' });
-                    }
-                    if (fnName === 'deleteSurat') {
-                        mockDatabase.surat = mockDatabase.surat.filter(x => x.id !== args[1]);
-                        return resolve({ success: true, message: 'Data surat dihapus.' });
-                    }
-
-                    if (fnName === 'getNotulen') return resolve({ success: true, data: [...mockDatabase.notulen] });
-                    if (fnName === 'saveNotulen') {
-                        const [, p] = args;
-                        if (!p.id) mockDatabase.notulen.unshift({ ...p, id: 'NOT-' + Date.now() });
-                        else {
-                            const i = mockDatabase.notulen.findIndex(x => x.id === p.id);
-                            if (i > -1) mockDatabase.notulen[i] = p;
-                        }
-                        return resolve({ success: true, message: 'Notulen disimpan.' });
-                    }
-                    if (fnName === 'deleteNotulen') {
-                        mockDatabase.notulen = mockDatabase.notulen.filter(x => x.id !== args[1]);
-                        return resolve({ success: true, message: 'Notulen dihapus.' });
-                    }
-
-                    // Piket Bendera Mock API (Selaras dengan Absensi)
-                    if (fnName === 'getPiket') return resolve({ success: true, data: [...mockDatabase.piket] });
-                    if (fnName === 'savePiketBatch') {
-                        const [, p] = args;
-                        p.items.forEach((it, idx) => {
-                            const existingIdx = mockDatabase.piket.findIndex(x =>
-                                (it.id && x.id === it.id) ||
-                                (x.tanggal === p.tanggal && x.kegiatan === p.kegiatan && x.id_anggota === it.id_anggota)
-                            );
-                            if (existingIdx > -1) {
-                                mockDatabase.piket[existingIdx] = {
-                                    ...mockDatabase.piket[existingIdx],
-                                    status: it.status || '-',
-                                    keterangan: it.keterangan !== undefined ? it.keterangan : mockDatabase.piket[existingIdx].keterangan
-                                };
-                            } else {
-                                mockDatabase.piket.unshift({ id: 'PKT-' + (Date.now() + idx), tanggal: p.tanggal, kegiatan: p.kegiatan, ...it });
-                            }
-                        });
-                        return resolve({ success: true, message: `Berhasil menyimpan ${p.items.length} data piket bendera.` });
-                    }
-                    if (fnName === 'savePiketSingle') {
-                        const [, p] = args;
-                        const idx = mockDatabase.piket.findIndex(x =>
-                            (p.id && x.id === p.id) ||
-                            (x.tanggal === p.tanggal && x.kegiatan === p.kegiatan && x.id_anggota === p.id_anggota)
-                        );
-                        if (idx > -1) {
-                            mockDatabase.piket[idx] = { ...mockDatabase.piket[idx], ...p };
-                            return resolve({ success: true, message: 'Status piket bendera diperbarui.', item: mockDatabase.piket[idx] });
-                        } else {
-                            const created = { id: 'PKT-' + Date.now(), ...p };
-                            mockDatabase.piket.unshift(created);
-                            return resolve({ success: true, message: 'Status piket bendera dicatat.', item: created });
-                        }
-                    }
-                    if (fnName === 'updatePiketSingle') {
-                        const [, p] = args;
-                        const i = mockDatabase.piket.findIndex(x => x.id === p.id);
-                        if (i > -1) mockDatabase.piket[i] = { ...mockDatabase.piket[i], ...p };
-                        return resolve({ success: true, message: 'Catatan piket bendera diperbarui.' });
-                    }
-                    if (fnName === 'deletePiket') {
-                        mockDatabase.piket = mockDatabase.piket.filter(x => x.id !== args[1]);
-                        return resolve({ success: true, message: 'Catatan piket bendera dihapus.' });
-                    }
-                    if (fnName === 'deletePiketSession') {
-                        const [, tgl, keg] = args;
-                        const before = mockDatabase.piket.length;
-                        mockDatabase.piket = mockDatabase.piket.filter(x => !(x.tanggal === tgl && x.kegiatan === keg));
-                        const deleted = before - mockDatabase.piket.length;
-                        return resolve({ success: true, message: `Sesi "${keg}" (${deleted} catatan) dihapus.` });
-                    }
-
-                    // Bendahara Mock API
-                    if (fnName === 'getKas') return resolve({ success: true, data: [...mockDatabase.kas] });
-                    if (fnName === 'saveKas') {
-                        const [, p] = args;
-                        if (!p.id) mockDatabase.kas.unshift({ ...p, id: 'KAS-' + Date.now(), nominal: Number(p.nominal) });
-                        else {
-                            const i = mockDatabase.kas.findIndex(x => x.id === p.id);
-                            if (i > -1) mockDatabase.kas[i] = { ...mockDatabase.kas[i], ...p, nominal: Number(p.nominal) };
-                        }
-                        return resolve({ success: true, message: 'Transaksi kas tersimpan.' });
-                    }
-                    if (fnName === 'deleteKas') {
-                        mockDatabase.kas = mockDatabase.kas.filter(x => x.id !== args[1]);
-                        return resolve({ success: true, message: 'Transaksi kas dihapus.' });
-                    }
-
-                    if (fnName === 'getIuran') return resolve({ success: true, data: [...mockDatabase.iuran] });
-                    if (fnName === 'saveIuran') {
-                        const [, p] = args;
-                        const nom = Number(p.nominal || 0);
-                        const keg = (p.kegiatan || 'Iuran').trim();
-                        const saved = { ...p, kegiatan: keg, nominal: nom, status: nom > 0 ? 'Lunas' : 'Belum', tanggal_bayar: nom > 0 ? p.bulan_tahun : '' };
-                        if (!saved.id) {
-                            const existingIdx = mockDatabase.iuran.findIndex(x => x.id_anggota === saved.id_anggota && x.bulan_tahun === saved.bulan_tahun && (x.kegiatan || 'Iuran') === keg);
-                            if (existingIdx > -1) mockDatabase.iuran[existingIdx] = { ...mockDatabase.iuran[existingIdx], ...saved };
-                            else mockDatabase.iuran.unshift({ ...saved, id: 'IUR-' + Date.now() });
-                        } else {
-                            const i = mockDatabase.iuran.findIndex(x => x.id === saved.id);
-                            if (i > -1) mockDatabase.iuran[i] = { ...mockDatabase.iuran[i], ...saved };
-                        }
-                        return resolve({ success: true, message: 'Nominal iuran tersimpan.' });
-                    }
-                    if (fnName === 'saveIuranBatch') {
-                        const [, p] = args;
-                        const keg = (p.kegiatan || 'Iuran').trim();
-                        let updated = 0;
-                        p.items.forEach((it, idx) => {
-                            const nom = Number(it.nominal || 0);
-                            const existingIdx = mockDatabase.iuran.findIndex(x =>
-                                (it.id && x.id === it.id) ||
-                                (x.bulan_tahun === p.bulan_tahun && (x.kegiatan || 'Iuran').toLowerCase() === keg.toLowerCase() && x.id_anggota === it.id_anggota)
-                            );
-                            if (existingIdx > -1) {
-                                mockDatabase.iuran[existingIdx] = {
-                                    ...mockDatabase.iuran[existingIdx],
-                                    kegiatan: keg,
-                                    nominal: nom,
-                                    status: nom > 0 ? 'Lunas' : 'Belum',
-                                    tanggal_bayar: nom > 0 ? p.bulan_tahun : ''
-                                };
-                            } else {
-                                mockDatabase.iuran.unshift({
-                                    id: 'IUR-' + (Date.now() + idx),
-                                    id_anggota: it.id_anggota,
-                                    nama_anggota: it.nama_anggota,
-                                    bulan_tahun: p.bulan_tahun,
-                                    kegiatan: keg,
-                                    nominal: nom,
-                                    status: nom > 0 ? 'Lunas' : 'Belum',
-                                    tanggal_bayar: nom > 0 ? p.bulan_tahun : '',
-                                    link_bukti: ''
-                                });
-                            }
-                            updated++;
-                        });
-                        return resolve({ success: true, message: `Berhasil menyimpan ${updated} data iuran sesi "${keg}".` });
-                    }
-                    if (fnName === 'generateIuranBulanan') {
-                        const [, tgl, nom, kegiatan] = args;
-                        const keg = (kegiatan || 'Iuran').trim();
-                        let count = 0;
-                        mockDatabase.anggota.filter(a => a.status === 'Aktif').forEach((a, idx) => {
-                            const exists = mockDatabase.iuran.some(iu =>
-                                iu.id_anggota === a.id &&
-                                iu.bulan_tahun === tgl &&
-                                (iu.kegiatan || 'Iuran').toLowerCase() === keg.toLowerCase()
-                            );
-                            if (!exists) {
-                                mockDatabase.iuran.unshift({
-                                    id: 'IUR-' + (Date.now() + idx),
-                                    id_anggota: a.id,
-                                    nama_anggota: a.nama,
-                                    bulan_tahun: tgl,
-                                    kegiatan: keg,
-                                    nominal: Number(nom || 0),
-                                    status: Number(nom || 0) > 0 ? 'Lunas' : 'Belum',
-                                    tanggal_bayar: Number(nom || 0) > 0 ? tgl : '',
-                                    link_bukti: ''
-                                });
-                                count++;
-                            }
-                        });
-                        if (count === 0) return resolve({ success: false, message: `Sesi "${keg}" pada tanggal ${tgl} sudah ada untuk semua anggota aktif.` });
-                        return resolve({ success: true, message: `Sesi "${keg}" (${tgl}) berhasil dibuat untuk ${count} anggota.` });
-                    }
-                    if (fnName === 'deleteIuran') {
-                        mockDatabase.iuran = mockDatabase.iuran.filter(x => x.id !== args[1]);
-                        return resolve({ success: true, message: 'Data iuran dihapus.' });
-                    }
-                    if (fnName === 'deleteIuranSession') {
-                        const [, tgl, keg] = args;
-                        const targetKeg = (keg || 'Iuran').toLowerCase();
-                        const before = mockDatabase.iuran.length;
-                        mockDatabase.iuran = mockDatabase.iuran.filter(x =>
-                            !(x.bulan_tahun === tgl && (x.kegiatan || 'Iuran').toLowerCase() === targetKeg)
-                        );
-                        const deleted = before - mockDatabase.iuran.length;
-                        return resolve({ success: true, message: `Sesi "${keg || 'Iuran'}" (${tgl}, ${deleted} catatan) dihapus.` });
-                    }
-
-                    // Peralatan Mock API
-                    if (fnName === 'getInventaris') return resolve({ success: true, data: [...mockDatabase.inventaris] });
-                    if (fnName === 'saveInventaris') {
-                        const [, p] = args;
-                        const tot = Number(p.total);
-                        const ters = p.tersedia !== '' ? Number(p.tersedia) : tot;
-                        if (!p.id) mockDatabase.inventaris.push({ ...p, id: 'INV-' + Date.now(), total: tot, tersedia: ters });
-                        else {
-                            const i = mockDatabase.inventaris.findIndex(x => x.id === p.id);
-                            if (i > -1) mockDatabase.inventaris[i] = { ...p, total: tot, tersedia: ters };
-                        }
-                        return resolve({ success: true, message: 'Inventaris tersimpan.' });
-                    }
-                    if (fnName === 'deleteInventaris') {
-                        mockDatabase.inventaris = mockDatabase.inventaris.filter(x => x.id !== args[1]);
-                        return resolve({ success: true, message: 'Barang dihapus.' });
-                    }
-
-                    if (fnName === 'getPeminjaman') return resolve({ success: true, data: [...mockDatabase.peminjaman] });
-                    if (fnName === 'savePeminjaman') {
-                        const [, p] = args;
-                        const inv = mockDatabase.inventaris.find(b => b.id === p.id_barang);
-                        if (!inv || Number(p.jumlah) > inv.tersedia) return resolve({ success: false, message: 'Stok tersedia tidak mencukupi!' });
-                        inv.tersedia -= Number(p.jumlah);
-                        mockDatabase.peminjaman.unshift({ ...p, id: 'PJM-' + Date.now(), jumlah: Number(p.jumlah), tgl_kembali: '', status: 'Dipinjam' });
-                        return resolve({ success: true, message: 'Peminjaman dicatat & stok dikurangi.' });
-                    }
-                    if (fnName === 'kembalikanBarang') {
-                        const pjm = mockDatabase.peminjaman.find(x => x.id === args[1]);
-                        if (pjm && pjm.status === 'Dipinjam') {
-                            pjm.status = 'Dikembalikan';
-                            pjm.tgl_kembali = new Date().toISOString().slice(0, 10);
-                            const inv = mockDatabase.inventaris.find(b => b.id === pjm.id_barang);
-                            if (inv) inv.tersedia = Math.min(inv.total, inv.tersedia + pjm.jumlah);
-                        }
-                        return resolve({ success: true, message: 'Barang berhasil dikembalikan.' });
-                    }
-                    if (fnName === 'deletePeminjaman') {
-                        const pjm = mockDatabase.peminjaman.find(x => x.id === args[1]);
-                        if (pjm && pjm.status === 'Dipinjam') {
-                            const inv = mockDatabase.inventaris.find(b => b.id === pjm.id_barang);
-                            if (inv) inv.tersedia += pjm.jumlah;
-                        }
-                        mockDatabase.peminjaman = mockDatabase.peminjaman.filter(x => x.id !== args[1]);
-                        return resolve({ success: true, message: 'Data peminjaman dihapus.' });
-                    }
-
-                    if (fnName === 'getKerusakan') return resolve({ success: true, data: [...mockDatabase.kerusakan] });
-                    if (fnName === 'saveKerusakan') {
-                        const [, p] = args;
-                        if (!p.id) mockDatabase.kerusakan.unshift({ ...p, id: 'RSK-' + Date.now(), jumlah: Number(p.jumlah) });
-                        else {
-                            const i = mockDatabase.kerusakan.findIndex(x => x.id === p.id);
-                            if (i > -1) mockDatabase.kerusakan[i] = { ...p, jumlah: Number(p.jumlah) };
-                        }
-                        return resolve({ success: true, message: 'Laporan kerusakan tersimpan.' });
-                    }
-                    if (fnName === 'deleteKerusakan') {
-                        mockDatabase.kerusakan = mockDatabase.kerusakan.filter(x => x.id !== args[1]);
-                        return resolve({ success: true, message: 'Laporan kerusakan dihapus.' });
-                    }
-                } catch (e) {
-                    reject(e);
+                    });
+                    if (count === 0) return resolve({ success: false, message: `Sesi "${keg}" pada tanggal ${tgl} sudah ada untuk semua anggota aktif.` });
+                    return resolve({ success: true, message: `Sesi "${keg}" (${tgl}) berhasil dibuat untuk ${count} anggota.` });
                 }
-            }, 220);
-        }
+                if (fnName === 'deleteIuran') {
+                    mockDatabase.iuran = mockDatabase.iuran.filter(x => x.id !== args[1]);
+                    return resolve({ success: true, message: 'Data iuran dihapus.' });
+                }
+                if (fnName === 'deleteIuranSession') {
+                    const [, tgl, keg] = args;
+                    const targetKeg = (keg || 'Iuran').toLowerCase();
+                    const before = mockDatabase.iuran.length;
+                    mockDatabase.iuran = mockDatabase.iuran.filter(x =>
+                        !(x.bulan_tahun === tgl && (x.kegiatan || 'Iuran').toLowerCase() === targetKeg)
+                    );
+                    const deleted = before - mockDatabase.iuran.length;
+                    return resolve({ success: true, message: `Sesi "${keg || 'Iuran'}" (${tgl}, ${deleted} catatan) dihapus.` });
+                }
+
+                if (fnName === 'getInventaris') return resolve({ success: true, data: [...mockDatabase.inventaris] });
+                if (fnName === 'saveInventaris') {
+                    const [, p] = args;
+                    const tot = Number(p.total);
+                    const ters = p.tersedia !== '' ? Number(p.tersedia) : tot;
+                    if (!p.id) mockDatabase.inventaris.push({ ...p, id: 'INV-' + Date.now(), total: tot, tersedia: ters });
+                    else {
+                        const i = mockDatabase.inventaris.findIndex(x => x.id === p.id);
+                        if (i > -1) mockDatabase.inventaris[i] = { ...p, total: tot, tersedia: ters };
+                    }
+                    return resolve({ success: true, message: 'Inventaris tersimpan.' });
+                }
+                if (fnName === 'deleteInventaris') {
+                    mockDatabase.inventaris = mockDatabase.inventaris.filter(x => x.id !== args[1]);
+                    return resolve({ success: true, message: 'Barang dihapus.' });
+                }
+
+                if (fnName === 'getPeminjaman') return resolve({ success: true, data: [...mockDatabase.peminjaman] });
+                if (fnName === 'savePeminjaman') {
+                    const [, p] = args;
+                    const inv = mockDatabase.inventaris.find(b => b.id === p.id_barang);
+                    if (!inv || Number(p.jumlah) > inv.tersedia) return resolve({ success: false, message: 'Stok tersedia tidak mencukupi!' });
+                    inv.tersedia -= Number(p.jumlah);
+                    mockDatabase.peminjaman.unshift({ ...p, id: 'PJM-' + Date.now(), jumlah: Number(p.jumlah), tgl_kembali: '', status: 'Dipinjam' });
+                    return resolve({ success: true, message: 'Peminjaman dicatat & stok dikurangi.' });
+                }
+                if (fnName === 'kembalikanBarang') {
+                    const pjm = mockDatabase.peminjaman.find(x => x.id === args[1]);
+                    if (pjm && pjm.status === 'Dipinjam') {
+                        pjm.status = 'Dikembalikan';
+                        pjm.tgl_kembali = new Date().toISOString().slice(0, 10);
+                        const inv = mockDatabase.inventaris.find(b => b.id === pjm.id_barang);
+                        if (inv) inv.tersedia = Math.min(inv.total, inv.tersedia + pjm.jumlah);
+                    }
+                    return resolve({ success: true, message: 'Barang berhasil dikembalikan.' });
+                }
+                if (fnName === 'deletePeminjaman') {
+                    const pjm = mockDatabase.peminjaman.find(x => x.id === args[1]);
+                    if (pjm && pjm.status === 'Dipinjam') {
+                        const inv = mockDatabase.inventaris.find(b => b.id === pjm.id_barang);
+                        if (inv) inv.tersedia += pjm.jumlah;
+                    }
+                    mockDatabase.peminjaman = mockDatabase.peminjaman.filter(x => x.id !== args[1]);
+                    return resolve({ success: true, message: 'Data peminjaman dihapus.' });
+                }
+
+                if (fnName === 'getKerusakan') return resolve({ success: true, data: [...mockDatabase.kerusakan] });
+                if (fnName === 'saveKerusakan') {
+                    const [, p] = args;
+                    if (!p.id) mockDatabase.kerusakan.unshift({ ...p, id: 'RSK-' + Date.now(), jumlah: Number(p.jumlah) });
+                    else {
+                        const i = mockDatabase.kerusakan.findIndex(x => x.id === p.id);
+                        if (i > -1) mockDatabase.kerusakan[i] = { ...p, jumlah: Number(p.jumlah) };
+                    }
+                    return resolve({ success: true, message: 'Laporan kerusakan tersimpan.' });
+                }
+                if (fnName === 'deleteKerusakan') {
+                    mockDatabase.kerusakan = mockDatabase.kerusakan.filter(x => x.id !== args[1]);
+                    return resolve({ success: true, message: 'Laporan kerusakan dihapus.' });
+                }
+            } catch (e) {
+                reject(e);
+            }
+        }, 220);
     });
 }
 
@@ -623,17 +764,14 @@ function toggleNotificationSound() {
     if (!enabled) playNotificationSound('success');
 }
 
-// Terapkan tema secepat mungkin sebelum konten pertama kali digambar.
 applyTheme(getPreferredTheme());
 
 document.addEventListener('pointerdown', (event) => {
     const button = event.target.closest('.btn, .nav-item, .dock-item, .dock-center, .dock-popover-action, .sub-tab-btn, .theme-toggle, .sound-toggle, .modal-close, .mobile-toggle');
     if (!button || button.disabled) return;
-
     playNotificationSound('click');
 });
 
-// Inisialisasi saat halaman dimuat
 document.addEventListener('DOMContentLoaded', () => {
     syncSoundToggle();
 
@@ -679,7 +817,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-// Helper UI & Keamanan XSS
 function escapeHtml(str) {
     if (str === null || str === undefined) return '';
     return String(str)
@@ -714,7 +851,6 @@ function closeModal(modalId) {
     document.getElementById(modalId).classList.add('hidden');
 }
 
-// Modal Konfirmasi Hapus Universal
 let pendingDeleteCallback = null;
 function openConfirmDelete(message, onConfirm) {
     document.getElementById('confirmMessage').textContent = message;
@@ -844,7 +980,7 @@ function handleLogin(e) {
     callServer('loginUser', username, password)
         .then(res => {
             hideLoading();
-            if (res.success) {
+            if (res && res.success) {
                 APP_STATE.token = res.token;
                 APP_STATE.user = res.user;
                 sessionStorage.setItem('paskibra_token', res.token);
@@ -852,7 +988,7 @@ function handleLogin(e) {
                 showToast(res.message, 'success');
                 initAppSession();
             } else {
-                showToast(res.message, 'error');
+                showToast((res && res.message) || 'Login gagal.', 'error');
             }
         })
         .catch(err => {
@@ -1154,7 +1290,7 @@ function loadDashboard() {
     callServer('getDashboardSummary', APP_STATE.token)
         .then(res => {
             hideLoading();
-            if (res.success) {
+            if (res && res.success) {
                 const d = res.data;
                 animateMetricValue(document.getElementById('statAnggota'), d.totalAnggotaAktif, v => v + ' Anggota');
                 animateMetricValue(document.getElementById('statHadir'), d.persenHadir, v => v + '%');
@@ -1165,8 +1301,9 @@ function loadDashboard() {
                 lastDashboardData = d;
                 renderDashboardCharts(d);
             } else {
-                showToast(res.message, 'error');
-                if (res.message.includes('Sesi')) handleLogout();
+                const msg = (res && res.message) || 'Gagal memuat dashboard.';
+                showToast(msg, 'error');
+                if (msg.includes('Sesi')) handleLogout();
             }
         })
         .catch(err => {
@@ -1412,10 +1549,13 @@ function renderDashboardCharts(d) {
 function loadUsers() {
     callServer('getUsers', APP_STATE.token).then(res => {
         hideLoading();
-        if (res.success) {
+        if (res && res.success) {
             APP_STATE.usersList = res.data;
             renderUsersTable(APP_STATE.usersList);
-        } else showToast(res.message, 'error');
+        } else showToast((res && res.message) || 'Gagal memuat data akun.', 'error');
+    }).catch(err => {
+        hideLoading();
+        showToast('Error: ' + err.message, 'error');
     });
 }
 
@@ -1481,8 +1621,11 @@ function submitUserForm(e) {
     showLoading('Menyimpan data akun...');
     callServer('saveUser', APP_STATE.token, payload).then(res => {
         hideLoading();
-        if (res.success) { closeUserModal(); showToast(res.message); loadUsers(); }
-        else showToast(res.message, 'error');
+        if (res && res.success) { closeUserModal(); showToast(res.message); loadUsers(); }
+        else showToast((res && res.message) || 'Gagal menyimpan akun.', 'error');
+    }).catch(err => {
+        hideLoading();
+        showToast('Error: ' + err.message, 'error');
     });
 }
 
@@ -1491,8 +1634,11 @@ function confirmDeleteUser(id, username) {
         showLoading('Menghapus akun...');
         callServer('deleteUser', APP_STATE.token, id).then(res => {
             hideLoading();
-            if (res.success) { showToast(res.message); loadUsers(); }
-            else showToast(res.message, 'error');
+            if (res && res.success) { showToast(res.message); loadUsers(); }
+            else showToast((res && res.message) || 'Gagal menghapus akun.', 'error');
+        }).catch(err => {
+            hideLoading();
+            showToast('Error: ' + err.message, 'error');
         });
     });
 }
@@ -1539,11 +1685,14 @@ function populateKelasDropdowns() {
 function loadAnggota() {
     callServer('getAnggota', APP_STATE.token).then(res => {
         hideLoading();
-        if (res.success) {
+        if (res && res.success) {
             APP_STATE.anggotaList = res.data;
             populateKelasDropdowns();
             filterAnggotaTable();
-        } else showToast(res.message, 'error');
+        } else showToast((res && res.message) || 'Gagal memuat anggota.', 'error');
+    }).catch(err => {
+        hideLoading();
+        showToast('Error: ' + err.message, 'error');
     });
 }
 
@@ -1610,8 +1759,11 @@ function submitAnggotaForm(e) {
     showLoading('Menyimpan data anggota...');
     callServer('saveAnggota', APP_STATE.token, payload).then(res => {
         hideLoading();
-        if (res.success) { closeModal('anggotaModal'); showToast(res.message); loadAnggota(); }
-        else showToast(res.message, 'error');
+        if (res && res.success) { closeModal('anggotaModal'); showToast(res.message); loadAnggota(); }
+        else showToast((res && res.message) || 'Gagal menyimpan anggota.', 'error');
+    }).catch(err => {
+        hideLoading();
+        showToast('Error: ' + err.message, 'error');
     });
 }
 
@@ -1620,13 +1772,16 @@ function confirmDeleteAnggota(id, nama) {
         showLoading('Menghapus data...');
         callServer('deleteAnggota', APP_STATE.token, id).then(res => {
             hideLoading();
-            if (res.success) { showToast(res.message); loadAnggota(); }
-            else showToast(res.message, 'error');
+            if (res && res.success) { showToast(res.message); loadAnggota(); }
+            else showToast((res && res.message) || 'Gagal menghapus anggota.', 'error');
+        }).catch(err => {
+            hideLoading();
+            showToast('Error: ' + err.message, 'error');
         });
     });
 }
 
-// --- 2. ABSENSI LATIHAN (BUAT SESI & CATAT SESI H, I, S, A DARI DATABASE) ---
+// --- 2. ABSENSI LATIHAN ---
 function normalizeAbsenCode(status) {
     const s = (status || '').toString().trim().toUpperCase();
     if (s === '-' || s === '') return '-';
@@ -1642,14 +1797,62 @@ function absenCodeToFull(code) {
     return map[code] || 'Hadir';
 }
 
-function getUniqueAbsensiSessions() {
-    const sessionMap = new Map();
-    APP_STATE.absensiList.forEach(ab => {
-        if (!ab.tanggal || !ab.kegiatan) return;
-        const key = `${ab.tanggal}__${ab.kegiatan}`;
-        if (!sessionMap.has(key)) {
-            sessionMap.set(key, { key, tanggal: ab.tanggal, kegiatan: ab.kegiatan });
-        }
+/**
+ * Mengubah format data spreadsheet horizontal (nama | kelas | sesi1 | sesi2 | ...)
+ * menjadi array catatan standar agar kompatibel dengan UI matriks & backend.
+ */
+function parseSessionHeader(headerText) {
+    const raw = String(headerText || '').trim();
+    // Format umum: "2026-12-04 - Latihan PBB" atau "2026-12-04__Latihan PBB" atau "2026-12-04 Latihan"
+    const sepMatch = raw.match(/^(\d{4}-\d{2}-\d{2})(?:\s*(?:—|--|__|-|\|)\s*|\s+)(.+)$/);
+    if (sepMatch) {
+        return { tanggal: sepMatch[1], kegiatan: sepMatch[2].trim() };
+    }
+    const dateOnly = raw.match(/^(\d{4}-\d{2}-\d{2})$/);
+    if (dateOnly) {
+        return { tanggal: dateOnly[1], kegiatan: 'Sesi' };
+    }
+    return { tanggal: '', kegiatan: raw };
+}
+
+function flattenMatrixResponse(rows, defaultKegiatan = 'Sesi') {
+    if (!Array.isArray(rows) || rows.length === 0) return [];
+    const sample = rows[0];
+    // Deteksi apakah data sudah berbentuk matriks (punya kolom nama & kelas, tanpa id_anggota/tanggal)
+    const isMatrixShape = sample && (
+        ('nama' in sample || 'Nama' in sample) &&
+        ('kelas' in sample || 'Kelas' in sample) &&
+        !('id_anggota' in sample) &&
+        !('tanggal' in sample) &&
+        !('bulan_tahun' in sample)
+    );
+    if (!isMatrixShape) return rows;
+
+    const fixedKeys = new Set(['id', 'id_anggota', 'nama', 'Nama', 'kelas', 'Kelas', 'nama_anggota']);
+    const result = [];
+    rows.forEach((row, rIdx) => {
+        const nama = row.nama || row.Nama || row.nama_anggota || '';
+        const kelas = row.kelas || row.Kelas || '-';
+        const idAnggota = row.id_anggota || row.id || ('ANG-ROW-' + (rIdx + 1));
+        Object.keys(row).forEach(key => {
+            if (fixedKeys.has(key)) return;
+            const parsed = parseSessionHeader(key);
+            result.push({
+                id: `${idAnggota}__${parsed.tanggal || key}__${parsed.kegiatan || defaultKegiatan}`,
+                id_anggota: idAnggota,
+                nama_anggota: nama,
+                kelas: kelas,
+                tanggal: parsed.tanggal || key,
+                bulan_tahun: parsed.tanggal || key,
+                kegiatan: parsed.kegiatan || defaultKegiatan,
+                status: row[key] === '' || row[key] === null || row[key] === undefined ? '-' : row[key],
+                nominal: Number(row[key]) || 0,
+                keterangan: ''
+            });
+        });
+    });
+    return result;
+}
     });
     return Array.from(sessionMap.values()).sort((a, b) => {
         const cmpDate = (b.tanggal || '').localeCompare(a.tanggal || '');
@@ -1686,13 +1889,13 @@ function submitCreateSessionForm(e) {
     callServer('createAbsensiSession', APP_STATE.token, { tanggal, kegiatan })
         .then(res => {
             hideLoading();
-            if (res.success) {
+            if (res && res.success) {
                 closeModal('createSessionModal');
                 showToast(res.message, 'success');
                 const sessionKey = `${tanggal}__${kegiatan}`;
                 loadAbsensiTab(sessionKey, false);
             } else {
-                showToast(res.message, 'error');
+                showToast((res && res.message) || 'Gagal membuat sesi.', 'error');
             }
         })
         .catch(err => {
@@ -1750,12 +1953,12 @@ function loadAbsensiTab(preselectSessionKey = null, openCatatForm = false) {
         callServer('getAbsensi', APP_STATE.token)
     ]).then(([resAng, resAbs]) => {
         hideLoading();
-        if (resAng.success) {
+        if (resAng && resAng.success) {
             APP_STATE.anggotaList = resAng.data;
             populateKelasDropdowns();
         }
-        if (resAbs.success) {
-            APP_STATE.absensiList = resAbs.data;
+        if (resAbs && resAbs.success) {
+            APP_STATE.absensiList = flattenMatrixResponse(resAbs.data, 'Latihan');
         }
 
         renderAbsensiMatrix();
@@ -1769,6 +1972,9 @@ function loadAbsensiTab(preselectSessionKey = null, openCatatForm = false) {
                 onAbsenSessionSelected();
             }
         }
+    }).catch(err => {
+        hideLoading();
+        showToast('Gagal memuat absensi: ' + err.message, 'error');
     });
 }
 
@@ -1872,11 +2078,14 @@ function submitAbsensiBatch() {
     showLoading('Menyimpan kehadiran sesi...');
     callServer('saveAbsensiBatch', APP_STATE.token, { tanggal, kegiatan, items }).then(res => {
         hideLoading();
-        if (res.success) {
+        if (res && res.success) {
             showToast(res.message);
             toggleAbsensiInputForm(false);
             loadAbsensiTab();
-        } else showToast(res.message, 'error');
+        } else showToast((res && res.message) || 'Gagal menyimpan absensi.', 'error');
+    }).catch(err => {
+        hideLoading();
+        showToast('Error: ' + err.message, 'error');
     });
 }
 
@@ -2097,7 +2306,7 @@ function handleAbsensiSelectChange(selectEl) {
     callServer('saveAbsensiSingle', APP_STATE.token, payload)
         .then(res => {
             selectEl.disabled = false;
-            if (res.success) {
+            if (res && res.success) {
                 if (res.item) {
                     const idx = APP_STATE.absensiList.findIndex(x => x.id === res.item.id);
                     if (idx > -1) APP_STATE.absensiList[idx] = res.item;
@@ -2108,7 +2317,7 @@ function handleAbsensiSelectChange(selectEl) {
                 renderAbsensiMatrix();
                 showToast(`${payload.nama_anggota}: ${code === '-' ? 'Belum diisi' : `${code} (${fullStatus})`}`);
             } else {
-                showToast(res.message, 'error');
+                showToast((res && res.message) || 'Gagal menyimpan status.', 'error');
                 renderAbsensiMatrix();
             }
         })
@@ -2151,8 +2360,11 @@ function submitEditAbsensi(e) {
     showLoading('Memperbarui absensi...');
     callServer('updateAbsensiSingle', APP_STATE.token, payload).then(res => {
         hideLoading();
-        if (res.success) { closeModal('absensiEditModal'); showToast(res.message); loadAbsensiTab(); }
-        else showToast(res.message, 'error');
+        if (res && res.success) { closeModal('absensiEditModal'); showToast(res.message); loadAbsensiTab(); }
+        else showToast((res && res.message) || 'Gagal memperbarui absensi.', 'error');
+    }).catch(err => {
+        hideLoading();
+        showToast('Error: ' + err.message, 'error');
     });
 }
 
@@ -2169,8 +2381,11 @@ function confirmDeleteAbsensi(id, nama) {
         showLoading('Menghapus catatan...');
         callServer('deleteAbsensi', APP_STATE.token, id).then(res => {
             hideLoading();
-            if (res.success) { showToast(res.message); loadAbsensiTab(); }
-            else showToast(res.message, 'error');
+            if (res && res.success) { showToast(res.message); loadAbsensiTab(); }
+            else showToast((res && res.message) || 'Gagal menghapus catatan.', 'error');
+        }).catch(err => {
+            hideLoading();
+            showToast('Error: ' + err.message, 'error');
         });
     });
 }
@@ -2180,8 +2395,11 @@ function confirmDeleteAbsensiSession(tanggal, kegiatan) {
         showLoading('Menghapus sesi absensi...');
         callServer('deleteAbsensiSession', APP_STATE.token, tanggal, kegiatan).then(res => {
             hideLoading();
-            if (res.success) { showToast(res.message); loadAbsensiTab(); }
-            else showToast(res.message, 'error');
+            if (res && res.success) { showToast(res.message); loadAbsensiTab(); }
+            else showToast((res && res.message) || 'Gagal menghapus sesi.', 'error');
+        }).catch(err => {
+            hideLoading();
+            showToast('Error: ' + err.message, 'error');
         });
     });
 }
@@ -2190,10 +2408,13 @@ function confirmDeleteAbsensiSession(tanggal, kegiatan) {
 function loadSurat() {
     callServer('getSurat', APP_STATE.token).then(res => {
         hideLoading();
-        if (res.success) {
+        if (res && res.success) {
             APP_STATE.suratList = res.data;
             renderSuratTable(APP_STATE.suratList);
-        } else showToast(res.message, 'error');
+        } else showToast((res && res.message) || 'Gagal memuat surat.', 'error');
+    }).catch(err => {
+        hideLoading();
+        showToast('Error: ' + err.message, 'error');
     });
 }
 
@@ -2263,8 +2484,11 @@ function submitSuratForm(e) {
     showLoading('Menyimpan surat...');
     callServer('saveSurat', APP_STATE.token, payload).then(res => {
         hideLoading();
-        if (res.success) { closeModal('suratModal'); showToast(res.message); loadSurat(); }
-        else showToast(res.message, 'error');
+        if (res && res.success) { closeModal('suratModal'); showToast(res.message); loadSurat(); }
+        else showToast((res && res.message) || 'Gagal menyimpan surat.', 'error');
+    }).catch(err => {
+        hideLoading();
+        showToast('Error: ' + err.message, 'error');
     });
 }
 
@@ -2273,8 +2497,11 @@ function confirmDeleteSurat(id, nomor) {
         showLoading('Menghapus surat...');
         callServer('deleteSurat', APP_STATE.token, id).then(res => {
             hideLoading();
-            if (res.success) { showToast(res.message); loadSurat(); }
-            else showToast(res.message, 'error');
+            if (res && res.success) { showToast(res.message); loadSurat(); }
+            else showToast((res && res.message) || 'Gagal menghapus surat.', 'error');
+        }).catch(err => {
+            hideLoading();
+            showToast('Error: ' + err.message, 'error');
         });
     });
 }
@@ -2283,10 +2510,13 @@ function confirmDeleteSurat(id, nomor) {
 function loadNotulen() {
     callServer('getNotulen', APP_STATE.token).then(res => {
         hideLoading();
-        if (res.success) {
+        if (res && res.success) {
             APP_STATE.notulenList = res.data;
             renderNotulenTable(APP_STATE.notulenList);
-        } else showToast(res.message, 'error');
+        } else showToast((res && res.message) || 'Gagal memuat notulen.', 'error');
+    }).catch(err => {
+        hideLoading();
+        showToast('Error: ' + err.message, 'error');
     });
 }
 
@@ -2350,8 +2580,11 @@ function submitNotulenForm(e) {
     showLoading('Menyimpan notulen...');
     callServer('saveNotulen', APP_STATE.token, payload).then(res => {
         hideLoading();
-        if (res.success) { closeModal('notulenModal'); showToast(res.message); loadNotulen(); }
-        else showToast(res.message, 'error');
+        if (res && res.success) { closeModal('notulenModal'); showToast(res.message); loadNotulen(); }
+        else showToast((res && res.message) || 'Gagal menyimpan notulen.', 'error');
+    }).catch(err => {
+        hideLoading();
+        showToast('Error: ' + err.message, 'error');
     });
 }
 
@@ -2360,8 +2593,11 @@ function confirmDeleteNotulen(id, agenda) {
         showLoading('Menghapus notulen...');
         callServer('deleteNotulen', APP_STATE.token, id).then(res => {
             hideLoading();
-            if (res.success) { showToast(res.message); loadNotulen(); }
-            else showToast(res.message, 'error');
+            if (res && res.success) { showToast(res.message); loadNotulen(); }
+            else showToast((res && res.message) || 'Gagal menghapus notulen.', 'error');
+        }).catch(err => {
+            hideLoading();
+            showToast('Error: ' + err.message, 'error');
         });
     });
 }
@@ -2469,15 +2705,18 @@ function loadPiketTab() {
         callServer('getPiket', APP_STATE.token)
     ]).then(([resAng, resPkt]) => {
         hideLoading();
-        if (resAng.success) {
+        if (resAng && resAng.success) {
             APP_STATE.anggotaList = resAng.data;
             populateKelasDropdowns();
             renderPiketChecklist(APP_STATE.anggotaList.filter(a => a.status === 'Aktif'));
         }
-        if (resPkt.success) {
-            APP_STATE.piketList = resPkt.data;
+        if (resPkt && resPkt.success) {
+            APP_STATE.piketList = flattenMatrixResponse(resPkt.data, 'Upacara Bendera');
             renderPiketMatrix();
-        } else showToast(resPkt.message, 'error');
+        } else showToast((resPkt && resPkt.message) || 'Gagal memuat piket.', 'error');
+    }).catch(err => {
+        hideLoading();
+        showToast('Gagal memuat piket: ' + err.message, 'error');
     });
 }
 
@@ -2758,7 +2997,7 @@ function handlePiketSelectChange(selectEl) {
     callServer('savePiketSingle', APP_STATE.token, payload)
         .then(res => {
             selectEl.disabled = false;
-            if (res.success) {
+            if (res && res.success) {
                 if (res.item) {
                     const idx = APP_STATE.piketList.findIndex(x => x.id === res.item.id);
                     if (idx > -1) APP_STATE.piketList[idx] = res.item;
@@ -2769,7 +3008,7 @@ function handlePiketSelectChange(selectEl) {
                 renderPiketMatrix();
                 showToast(`${payload.nama_anggota}: ${code} (${piketCodeLabel(code)})`);
             } else {
-                showToast(res.message, 'error');
+                showToast((res && res.message) || 'Gagal menyimpan piket.', 'error');
                 renderPiketMatrix();
             }
         })
@@ -2809,8 +3048,11 @@ function submitEditPiket(e) {
     showLoading('Memperbarui catatan piket bendera...');
     callServer('updatePiketSingle', APP_STATE.token, payload).then(res => {
         hideLoading();
-        if (res.success) { closeModal('piketEditModal'); showToast(res.message); loadPiketTab(); }
-        else showToast(res.message, 'error');
+        if (res && res.success) { closeModal('piketEditModal'); showToast(res.message); loadPiketTab(); }
+        else showToast((res && res.message) || 'Gagal memperbarui piket.', 'error');
+    }).catch(err => {
+        hideLoading();
+        showToast('Error: ' + err.message, 'error');
     });
 }
 
@@ -2827,8 +3069,11 @@ function confirmDeletePiket(id, nama) {
         showLoading('Menghapus catatan...');
         callServer('deletePiket', APP_STATE.token, id).then(res => {
             hideLoading();
-            if (res.success) { showToast(res.message); loadPiketTab(); }
-            else showToast(res.message, 'error');
+            if (res && res.success) { showToast(res.message); loadPiketTab(); }
+            else showToast((res && res.message) || 'Gagal menghapus catatan.', 'error');
+        }).catch(err => {
+            hideLoading();
+            showToast('Error: ' + err.message, 'error');
         });
     });
 }
@@ -2838,8 +3083,11 @@ function confirmDeletePiketSession(tanggal, kegiatan) {
         showLoading('Menghapus sesi piket bendera...');
         callServer('deletePiketSession', APP_STATE.token, tanggal, kegiatan).then(res => {
             hideLoading();
-            if (res.success) { showToast(res.message); loadPiketTab(); }
-            else showToast(res.message, 'error');
+            if (res && res.success) { showToast(res.message); loadPiketTab(); }
+            else showToast((res && res.message) || 'Gagal menghapus sesi piket.', 'error');
+        }).catch(err => {
+            hideLoading();
+            showToast('Error: ' + err.message, 'error');
         });
     });
 }
@@ -2872,12 +3120,15 @@ function switchBendaharaTab(tabName, instant = false) {
 function loadKas(renderLaporanAfter = false) {
     callServer('getKas', APP_STATE.token).then(res => {
         hideLoading();
-        if (res.success) {
+        if (res && res.success) {
             APP_STATE.kasList = res.data;
             updateKasSummaryCards(APP_STATE.kasList);
             renderKasTable(APP_STATE.kasList);
             if (renderLaporanAfter) renderLaporanBulanan();
-        } else showToast(res.message, 'error');
+        } else showToast((res && res.message) || 'Gagal memuat kas.', 'error');
+    }).catch(err => {
+        hideLoading();
+        showToast('Error: ' + err.message, 'error');
     });
 }
 
@@ -2960,8 +3211,11 @@ function submitKasForm(e) {
     showLoading('Menyimpan transaksi...');
     callServer('saveKas', APP_STATE.token, payload).then(res => {
         hideLoading();
-        if (res.success) { closeModal('kasModal'); showToast(res.message); loadKas(); }
-        else showToast(res.message, 'error');
+        if (res && res.success) { closeModal('kasModal'); showToast(res.message); loadKas(); }
+        else showToast((res && res.message) || 'Gagal menyimpan transaksi.', 'error');
+    }).catch(err => {
+        hideLoading();
+        showToast('Error: ' + err.message, 'error');
     });
 }
 
@@ -2970,13 +3224,16 @@ function confirmDeleteKas(id, ket) {
         showLoading('Menghapus transaksi...');
         callServer('deleteKas', APP_STATE.token, id).then(res => {
             hideLoading();
-            if (res.success) { showToast(res.message); loadKas(); }
-            else showToast(res.message, 'error');
+            if (res && res.success) { showToast(res.message); loadKas(); }
+            else showToast((res && res.message) || 'Gagal menghapus transaksi.', 'error');
+        }).catch(err => {
+            hideLoading();
+            showToast('Error: ' + err.message, 'error');
         });
     });
 }
 
-// --- 2. IURAN PER ANGGOTA (OPTIMASI CACHE INSTAN & FIX HAPUS SESI) ---
+// --- 2. IURAN PER ANGGOTA ---
 function getUniqueIuranSessions() {
     const sessionMap = new Map();
     APP_STATE.iuranList.forEach(iu => {
@@ -2999,7 +3256,6 @@ function getUniqueIuranSessions() {
 }
 
 function loadIuranTab(preselectSessionKey = null, openCatatForm = false) {
-    // 1. Render instan dari cache jika data sudah pernah dimuat
     if (APP_STATE.anggotaList.length > 0 && APP_STATE.iuranList.length > 0) {
         populateKelasDropdowns();
         populateIuranYearFilter();
@@ -3008,7 +3264,6 @@ function loadIuranTab(preselectSessionKey = null, openCatatForm = false) {
         if (openCatatForm) toggleIuranInputForm(true, preselectSessionKey);
     }
 
-    // 2. Sinkronisasi background dari server (tanpa memblokir UI jika cache sudah ada)
     const fetchTasks = [
         callServer('getAnggota', APP_STATE.token),
         callServer('getIuran', APP_STATE.token)
@@ -3027,7 +3282,7 @@ function loadIuranTab(preselectSessionKey = null, openCatatForm = false) {
             }
         }
         if (resIur && resIur.success) {
-            APP_STATE.iuranList = resIur.data;
+            APP_STATE.iuranList = flattenMatrixResponse(resIur.data, 'Iuran');
             populateIuranYearFilter();
             renderIuranMatrix();
             populateIuranSessionDropdown(preselectSessionKey);
@@ -3162,12 +3417,12 @@ function submitIuranBatch() {
     showLoading('Menyimpan nominal iuran sesi...');
     callServer('saveIuranBatch', APP_STATE.token, { bulan_tahun, kegiatan, items }).then(res => {
         hideLoading();
-        if (res.success) {
+        if (res && res.success) {
             showToast(res.message);
             toggleIuranInputForm(false);
             loadIuranTab(sessionKey, false);
         } else {
-            showToast(res.message, 'error');
+            showToast((res && res.message) || 'Gagal menyimpan iuran sesi.', 'error');
         }
     }).catch(err => {
         hideLoading();
@@ -3223,7 +3478,6 @@ function renderIuranMatrix() {
         if (!recordMap.has(key)) recordMap.set(key, { ...iu, kegiatan: keg });
     });
 
-    // Mengikuti urutan asli database spreadsheet (tanpa sort A-Z)
     const memberMap = new Map();
     APP_STATE.anggotaList.forEach(a => {
         if (a.status === 'Aktif') memberMap.set(a.id, { id: a.id, nama: a.nama, kelas: a.kelas || '-' });
@@ -3370,8 +3624,11 @@ function submitIuranForm(e) {
     showLoading('Menyimpan data iuran...');
     callServer('saveIuran', APP_STATE.token, payload).then(res => {
         hideLoading();
-        if (res.success) { closeModal('iuranModal'); showToast(res.message); loadIuranTab(); }
-        else showToast(res.message, 'error');
+        if (res && res.success) { closeModal('iuranModal'); showToast(res.message); loadIuranTab(); }
+        else showToast((res && res.message) || 'Gagal menyimpan iuran.', 'error');
+    }).catch(err => {
+        hideLoading();
+        showToast('Error: ' + err.message, 'error');
     });
 }
 
@@ -3384,17 +3641,12 @@ function confirmDeleteIuranFromModal() {
     confirmDeleteIuran(id, nama);
 }
 
-/**
- * FIX: Hapus Sesi Iuran dengan Optimistic UI Update (langsung hilang dari tabel seketika)
- * dan sinkronisasi penghapusan ke Google Sheets.
- */
 function confirmDeleteIuranSession(tgl, kegiatan = 'Iuran') {
     const targetKeg = (kegiatan || 'Iuran').trim();
     openConfirmDelete(`Hapus seluruh data iuran untuk sesi "${targetKeg}" (${formatShortDate(tgl)})?`, () => {
         showLoading('Menghapus sesi iuran...');
         const backupIuran = [...APP_STATE.iuranList];
 
-        // Optimistic update: langsung hapus dari UI agar terasa instan
         APP_STATE.iuranList = APP_STATE.iuranList.filter(x => {
             const rowTgl = String(x.bulan_tahun || x.tanggal || '').trim();
             const rowKeg = String(x.kegiatan || 'Iuran').trim().toLowerCase();
@@ -3409,7 +3661,6 @@ function confirmDeleteIuranSession(tgl, kegiatan = 'Iuran') {
                 if (res && res.success) {
                     showToast(res.message, 'success');
                 } else {
-                    // Rollback jika gagal di server
                     APP_STATE.iuranList = backupIuran;
                     renderIuranMatrix();
                     showToast((res && res.message) || 'Gagal menghapus sesi iuran.', 'error');
@@ -3444,12 +3695,12 @@ function submitGenerateIuran(e) {
     showLoading('Membuat sesi iuran baru...');
     callServer('generateIuranBulanan', APP_STATE.token, tgl, 0, keg).then(res => {
         hideLoading();
-        if (res.success) {
+        if (res && res.success) {
             closeModal('genIuranModal');
             showToast(res.message);
             loadIuranTab(`${tgl}__${keg}`, false);
         } else {
-            showToast(res.message, 'error');
+            showToast((res && res.message) || 'Gagal membuat sesi iuran.', 'error');
         }
     }).catch(err => {
         hideLoading();
@@ -3462,8 +3713,11 @@ function confirmDeleteIuran(id, nama) {
         showLoading('Menghapus...');
         callServer('deleteIuran', APP_STATE.token, id).then(res => {
             hideLoading();
-            if (res.success) { showToast(res.message); loadIuranTab(); }
-            else showToast(res.message, 'error');
+            if (res && res.success) { showToast(res.message); loadIuranTab(); }
+            else showToast((res && res.message) || 'Gagal menghapus.', 'error');
+        }).catch(err => {
+            hideLoading();
+            showToast('Error: ' + err.message, 'error');
         });
     });
 }
@@ -3527,10 +3781,13 @@ function switchPeralatanTab(tabName, instant = false) {
 function loadInventaris() {
     callServer('getInventaris', APP_STATE.token).then(res => {
         hideLoading();
-        if (res.success) {
+        if (res && res.success) {
             APP_STATE.inventarisList = res.data;
             renderInvTable(APP_STATE.inventarisList);
-        } else showToast(res.message, 'error');
+        } else showToast((res && res.message) || 'Gagal memuat inventaris.', 'error');
+    }).catch(err => {
+        hideLoading();
+        showToast('Error: ' + err.message, 'error');
     });
 }
 
@@ -3598,8 +3855,11 @@ function submitInvForm(e) {
     showLoading('Menyimpan barang...');
     callServer('saveInventaris', APP_STATE.token, payload).then(res => {
         hideLoading();
-        if (res.success) { closeModal('invModal'); showToast(res.message); loadInventaris(); }
-        else showToast(res.message, 'error');
+        if (res && res.success) { closeModal('invModal'); showToast(res.message); loadInventaris(); }
+        else showToast((res && res.message) || 'Gagal menyimpan barang.', 'error');
+    }).catch(err => {
+        hideLoading();
+        showToast('Error: ' + err.message, 'error');
     });
 }
 
@@ -3608,8 +3868,11 @@ function confirmDeleteInv(id, nama) {
         showLoading('Menghapus barang...');
         callServer('deleteInventaris', APP_STATE.token, id).then(res => {
             hideLoading();
-            if (res.success) { showToast(res.message); loadInventaris(); }
-            else showToast(res.message, 'error');
+            if (res && res.success) { showToast(res.message); loadInventaris(); }
+            else showToast((res && res.message) || 'Gagal menghapus barang.', 'error');
+        }).catch(err => {
+            hideLoading();
+            showToast('Error: ' + err.message, 'error');
         });
     });
 }
@@ -3621,17 +3884,20 @@ function loadPeminjamanTab() {
         callServer('getPeminjaman', APP_STATE.token)
     ]).then(([resInv, resPjm]) => {
         hideLoading();
-        if (resInv.success) {
+        if (resInv && resInv.success) {
             APP_STATE.inventarisList = resInv.data;
             const sel = document.getElementById('formPinjamBarang');
             sel.innerHTML = APP_STATE.inventarisList.map(b =>
                 `<option value="${b.id}" data-nama="${escapeHtml(b.nama)}">${escapeHtml(b.nama)} (Tersedia: ${b.tersedia})</option>`
             ).join('');
         }
-        if (resPjm.success) {
+        if (resPjm && resPjm.success) {
             APP_STATE.peminjamanList = resPjm.data;
             renderPinjamTable(APP_STATE.peminjamanList);
         }
+    }).catch(err => {
+        hideLoading();
+        showToast('Error: ' + err.message, 'error');
     });
 }
 
@@ -3691,8 +3957,11 @@ function submitPinjamForm(e) {
     showLoading('Mencatat peminjaman...');
     callServer('savePeminjaman', APP_STATE.token, payload).then(res => {
         hideLoading();
-        if (res.success) { closeModal('pinjamModal'); showToast(res.message); loadPeminjamanTab(); }
-        else showToast(res.message, 'error');
+        if (res && res.success) { closeModal('pinjamModal'); showToast(res.message); loadPeminjamanTab(); }
+        else showToast((res && res.message) || 'Gagal mencatat peminjaman.', 'error');
+    }).catch(err => {
+        hideLoading();
+        showToast('Error: ' + err.message, 'error');
     });
 }
 
@@ -3700,8 +3969,11 @@ function handleKembalikan(id, nama) {
     showLoading('Memproses pengembalian...');
     callServer('kembalikanBarang', APP_STATE.token, id).then(res => {
         hideLoading();
-        if (res.success) { showToast(res.message); loadPeminjamanTab(); }
-        else showToast(res.message, 'error');
+        if (res && res.success) { showToast(res.message); loadPeminjamanTab(); }
+        else showToast((res && res.message) || 'Gagal memproses pengembalian.', 'error');
+    }).catch(err => {
+        hideLoading();
+        showToast('Error: ' + err.message, 'error');
     });
 }
 
@@ -3710,8 +3982,11 @@ function confirmDeletePinjam(id, nama) {
         showLoading('Menghapus...');
         callServer('deletePeminjaman', APP_STATE.token, id).then(res => {
             hideLoading();
-            if (res.success) { showToast(res.message); loadPeminjamanTab(); }
-            else showToast(res.message, 'error');
+            if (res && res.success) { showToast(res.message); loadPeminjamanTab(); }
+            else showToast((res && res.message) || 'Gagal menghapus.', 'error');
+        }).catch(err => {
+            hideLoading();
+            showToast('Error: ' + err.message, 'error');
         });
     });
 }
@@ -3723,17 +3998,20 @@ function loadKerusakanTab() {
         callServer('getKerusakan', APP_STATE.token)
     ]).then(([resInv, resRsk]) => {
         hideLoading();
-        if (resInv.success) {
+        if (resInv && resInv.success) {
             APP_STATE.inventarisList = resInv.data;
             const sel = document.getElementById('formRusakBarang');
             sel.innerHTML = APP_STATE.inventarisList.map(b =>
                 `<option value="${b.id}" data-nama="${escapeHtml(b.nama)}">${escapeHtml(b.nama)}</option>`
             ).join('');
         }
-        if (resRsk.success) {
+        if (resRsk && resRsk.success) {
             APP_STATE.kerusakanList = resRsk.data;
             renderRusakTable(APP_STATE.kerusakanList);
         }
+    }).catch(err => {
+        hideLoading();
+        showToast('Error: ' + err.message, 'error');
     });
 }
 
@@ -3802,8 +4080,11 @@ function submitRusakForm(e) {
     showLoading('Menyimpan laporan kerusakan...');
     callServer('saveKerusakan', APP_STATE.token, payload).then(res => {
         hideLoading();
-        if (res.success) { closeModal('rusakModal'); showToast(res.message); loadKerusakanTab(); }
-        else showToast(res.message, 'error');
+        if (res && res.success) { closeModal('rusakModal'); showToast(res.message); loadKerusakanTab(); }
+        else showToast((res && res.message) || 'Gagal menyimpan laporan.', 'error');
+    }).catch(err => {
+        hideLoading();
+        showToast('Error: ' + err.message, 'error');
     });
 }
 
@@ -3812,8 +4093,11 @@ function confirmDeleteRusak(id, nama) {
         showLoading('Menghapus...');
         callServer('deleteKerusakan', APP_STATE.token, id).then(res => {
             hideLoading();
-            if (res.success) { showToast(res.message); loadKerusakanTab(); }
-            else showToast(res.message, 'error');
+            if (res && res.success) { showToast(res.message); loadKerusakanTab(); }
+            else showToast((res && res.message) || 'Gagal menghapus.', 'error');
+        }).catch(err => {
+            hideLoading();
+            showToast('Error: ' + err.message, 'error');
         });
     });
 }
