@@ -339,6 +339,23 @@ function sendRequest(fnName, ...args) {
                 }
 
                 if (fnName === 'getPiket') return resolve({ success: true, data: [...mockDatabase.piket] });
+                if (fnName === 'createPiketSession') {
+                    const [, p] = args;
+                    const sessionKey = `${p.tanggal} - ${p.kegiatan}`;
+                    const sudahAda = mockDatabase.piket.some(row => Object.prototype.hasOwnProperty.call(row, sessionKey));
+                    if (sudahAda) return resolve({ success: false, message: `Sesi "${p.kegiatan}" pada tanggal ${p.tanggal} sudah ada.` });
+                    const aktif = mockDatabase.anggota.filter(a => a.status === 'Aktif');
+                    if (aktif.length === 0) return resolve({ success: false, message: 'Tidak ada anggota aktif di database.' });
+                    aktif.forEach(a => {
+                        let row = mockDatabase.piket.find(r => r.nama === a.nama);
+                        if (!row) {
+                            row = { nama: a.nama, kelas: a.kelas || '-' };
+                            mockDatabase.piket.push(row);
+                        }
+                        row[sessionKey] = '-';
+                    });
+                    return resolve({ success: true, message: `Sesi "${p.kegiatan}" berhasil dibuat untuk ${aktif.length} anggota.` });
+                }
                 if (fnName === 'savePiketBatch') {
                     const [, p] = args;
                     const sessionKey = `${p.tanggal} - ${p.kegiatan}`;
@@ -2577,11 +2594,9 @@ async function submitPiketCreateSession() {
         return;
     }
 
-    const items = anggotaAktif.map(m => ({ id: '', id_anggota: m.id, nama_anggota: m.nama, status: '-', keterangan: '' }));
-    const payload = { tanggal, kegiatan, items };
     showLoading('Membuat sesi piket baru...');
     try {
-        const res = await callServer('savePiketBatch', APP_STATE.token, payload);
+        const res = await callServer('createPiketSession', APP_STATE.token, { tanggal, kegiatan });
         hideLoading();
         if (res && res.success) {
             showToast(`Sesi "${kegiatan}" berhasil dibuat.`, 'success');
