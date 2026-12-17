@@ -59,26 +59,21 @@ const mockDatabase = {
         { id: 'KAS-2', tanggal: '2026-12-03', jenis: 'Pengeluaran', kategori: 'Perlengkapan', keterangan: 'Pembelian sarung tangan putih 1 lusin', nominal: 120000, link_bukti: '', dicatat_oleh: 'Bendahara' }
     ],
     iuran: [
-        { id: 'IUR-101', id_anggota: 'ANG-1', nama_anggota: 'Ahmad Fauzi', bulan_tahun: '2026-10', nominal: 15000, status: 'Lunas', tanggal_bayar: '2026-10-05', link_bukti: '' },
-        { id: 'IUR-102', id_anggota: 'ANG-2', nama_anggota: 'Siti Nurhaliza', bulan_tahun: '2026-10', nominal: 15000, status: 'Lunas', tanggal_bayar: '2026-10-06', link_bukti: '' },
-        { id: 'IUR-103', id_anggota: 'ANG-3', nama_anggota: 'Rizky Pratama', bulan_tahun: '2026-10', nominal: 15000, status: 'Lunas', tanggal_bayar: '2026-10-08', link_bukti: '' },
-        { id: 'IUR-104', id_anggota: 'ANG-4', nama_anggota: 'Bagas Saputra', bulan_tahun: '2026-10', nominal: 15000, status: 'Lunas', tanggal_bayar: '2026-10-10', link_bukti: '' },
-        { id: 'IUR-105', id_anggota: 'ANG-5', nama_anggota: 'Nadia Putri', bulan_tahun: '2026-10', nominal: 15000, status: 'Lunas', tanggal_bayar: '2026-10-10', link_bukti: '' },
-        { id: 'IUR-201', id_anggota: 'ANG-1', nama_anggota: 'Ahmad Fauzi', bulan_tahun: '2026-11', nominal: 15000, status: 'Lunas', tanggal_bayar: '2026-11-04', link_bukti: '' },
-        { id: 'IUR-202', id_anggota: 'ANG-2', nama_anggota: 'Siti Nurhaliza', bulan_tahun: '2026-11', nominal: 15000, status: 'Lunas', tanggal_bayar: '2026-11-05', link_bukti: '' },
-        { id: 'IUR-203', id_anggota: 'ANG-3', nama_anggota: 'Rizky Pratama', bulan_tahun: '2026-11', nominal: 15000, status: 'Belum', tanggal_bayar: '', link_bukti: '' },
-        { id: 'IUR-204', id_anggota: 'ANG-4', nama_anggota: 'Bagas Saputra', bulan_tahun: '2026-11', nominal: 15000, status: 'Lunas', tanggal_bayar: '2026-11-08', link_bukti: '' },
-        { id: 'IUR-205', id_anggota: 'ANG-5', nama_anggota: 'Nadia Putri', bulan_tahun: '2026-11', nominal: 15000, status: 'Lunas', tanggal_bayar: '2026-11-09', link_bukti: '' },
-        { id: 'IUR-1', id_anggota: 'ANG-1', nama_anggota: 'Ahmad Fauzi', bulan_tahun: '2026-12', nominal: 15000, status: 'Lunas', tanggal_bayar: '2026-12-02', link_bukti: 'https://drive.google.com' },
-        { id: 'IUR-2', id_anggota: 'ANG-2', nama_anggota: 'Siti Nurhaliza', bulan_tahun: '2026-12', nominal: 15000, status: 'Lunas', tanggal_bayar: '2026-12-02', link_bukti: '' },
-        { id: 'IUR-3', id_anggota: 'ANG-3', nama_anggota: 'Rizky Pratama', bulan_tahun: '2026-12', nominal: 15000, status: 'Belum', tanggal_bayar: '', link_bukti: '' },
-        { id: 'IUR-4', id_anggota: 'ANG-4', nama_anggota: 'Bagas Saputra', bulan_tahun: '2026-12', nominal: 15000, status: 'Lunas', tanggal_bayar: '2026-12-03', link_bukti: '' },
-        { id: 'IUR-5', id_anggota: 'ANG-5', nama_anggota: 'Nadia Putri', bulan_tahun: '2026-12', nominal: 15000, status: 'Belum', tanggal_bayar: '', link_bukti: '' }
+        { id: 'IUR-101', id_anggota: 'ANG-1', nama_anggota: 'Ahmad Fauzi', bulan_tahun: '2026-11-20', kegiatan: 'Iuran Rutin', nominal: 10000, status: 'Lunas', tanggal_bayar: '2026-11-20', link_bukti: '' },
+        { id: 'IUR-102', id_anggota: 'ANG-2', nama_anggota: 'Siti Nurhaliza', bulan_tahun: '2026-11-20', kegiatan: 'Iuran Rutin', nominal: 10000, status: 'Lunas', tanggal_bayar: '2026-11-20', link_bukti: '' },
+        { id: 'IUR-103', id_anggota: 'ANG-3', nama_anggota: 'Rizky Pratama', bulan_tahun: '2026-11-20', kegiatan: 'Iuran Rutin', nominal: 0, status: 'Belum', tanggal_bayar: '', link_bukti: '' },
+        { id: 'IUR-104', id_anggota: 'ANG-4', nama_anggota: 'Bagas Saputra', bulan_tahun: '2026-11-20', kegiatan: 'Iuran Rutin', nominal: 10000, status: 'Lunas', tanggal_bayar: '2026-11-20', link_bukti: '' },
+        { id: 'IUR-105', id_anggota: 'ANG-5', nama_anggota: 'Nadia Putri', bulan_tahun: '2026-11-20', kegiatan: 'Iuran Rutin', nominal: 5000, status: 'Lunas', tanggal_bayar: '2026-11-20', link_bukti: '' },
+        { id: 'IUR-201', id_anggota: 'ANG-1', nama_anggota: 'Ahmad Fauzi', bulan_tahun: '2026-12-04', kegiatan: 'Kas Latihan', nominal: 15000, status: 'Lunas', tanggal_bayar: '2026-12-04', link_bukti: '' },
+        { id: 'IUR-202', id_anggota: 'ANG-2', nama_anggota: 'Siti Nurhaliza', bulan_tahun: '2026-12-04', kegiatan: 'Kas Latihan', nominal: 15000, status: 'Lunas', tanggal_bayar: '2026-12-04', link_bukti: '' },
+        { id: 'IUR-203', id_anggota: 'ANG-3', nama_anggota: 'Rizky Pratama', bulan_tahun: '2026-12-04', kegiatan: 'Kas Latihan', nominal: 10000, status: 'Lunas', tanggal_bayar: '2026-12-04', link_bukti: '' },
+        { id: 'IUR-204', id_anggota: 'ANG-4', nama_anggota: 'Bagas Saputra', bulan_tahun: '2026-12-04', kegiatan: 'Kas Latihan', nominal: 0, status: 'Belum', tanggal_bayar: '', link_bukti: '' },
+        { id: 'IUR-205', id_anggota: 'ANG-5', nama_anggota: 'Nadia Putri', bulan_tahun: '2026-12-04', kegiatan: 'Kas Latihan', nominal: 15000, status: 'Lunas', tanggal_bayar: '2026-12-04', link_bukti: '' }
     ],
     inventaris: [
-        { id: 'INV-1', kode: 'BRG-001', nama: 'Bendera Merah Putih Latihan', kategori: 'Bendera', total: 4, tersedia: 3, kondisi: 'Baik', lokasi: 'Lemari Logistik A' },
-        { id: 'INV-2', kode: 'BRG-002', nama: 'Seragam PDU Lengkap', kategori: 'Seragam', total: 18, tersedia: 18, kondisi: 'Baik', lokasi: 'Lemari Gantung 1' },
-        { id: 'INV-3', kode: 'BRG-003', nama: 'Tongkat Komando', kategori: 'Atribut', total: 2, tersedia: 2, kondisi: 'Rusak Ringan', lokasi: 'Rak Peralatan' }
+        { id: 'INV-1', nama: 'Bendera Merah Putih Latihan', kategori: 'Bendera', total: 4, tersedia: 3, kondisi: 'Baik', lokasi: 'Lemari Logistik A' },
+        { id: 'INV-2', nama: 'Seragam PDU Lengkap', kategori: 'Seragam', total: 18, tersedia: 18, kondisi: 'Baik', lokasi: 'Lemari Gantung 1' },
+        { id: 'INV-3', nama: 'Tongkat Komando', kategori: 'Atribut', total: 2, tersedia: 2, kondisi: 'Rusak Ringan', lokasi: 'Rak Peralatan' }
     ],
     peminjaman: [
         { id: 'PJM-1', id_barang: 'INV-1', nama_barang: 'Bendera Merah Putih Latihan', jumlah: 1, peminjam: 'OSIS SMAN 1 Cilamaya', keperluan: 'Latihan Upacara Pembukaan', tgl_pinjam: '2026-12-04', tgl_kembali: '', status: 'Dipinjam' }
@@ -281,7 +276,19 @@ function callServer(fnName, ...args) {
                     if (fnName === 'savePiketBatch') {
                         const [, p] = args;
                         p.items.forEach((it, idx) => {
-                            mockDatabase.piket.unshift({ id: 'PKT-' + (Date.now() + idx), tanggal: p.tanggal, kegiatan: p.kegiatan, ...it });
+                            const existingIdx = mockDatabase.piket.findIndex(x =>
+                                (it.id && x.id === it.id) ||
+                                (x.tanggal === p.tanggal && x.kegiatan === p.kegiatan && x.id_anggota === it.id_anggota)
+                            );
+                            if (existingIdx > -1) {
+                                mockDatabase.piket[existingIdx] = {
+                                    ...mockDatabase.piket[existingIdx],
+                                    status: it.status || '-',
+                                    keterangan: it.keterangan !== undefined ? it.keterangan : mockDatabase.piket[existingIdx].keterangan
+                                };
+                            } else {
+                                mockDatabase.piket.unshift({ id: 'PKT-' + (Date.now() + idx), tanggal: p.tanggal, kegiatan: p.kegiatan, ...it });
+                            }
                         });
                         return resolve({ success: true, message: `Berhasil menyimpan ${p.items.length} data piket bendera.` });
                     }
@@ -337,36 +344,95 @@ function callServer(fnName, ...args) {
                     if (fnName === 'getIuran') return resolve({ success: true, data: [...mockDatabase.iuran] });
                     if (fnName === 'saveIuran') {
                         const [, p] = args;
-                        if (!p.id) mockDatabase.iuran.unshift({ ...p, id: 'IUR-' + Date.now(), nominal: Number(p.nominal) });
-                        else {
-                            const i = mockDatabase.iuran.findIndex(x => x.id === p.id);
-                            if (i > -1) mockDatabase.iuran[i] = { ...mockDatabase.iuran[i], ...p, nominal: Number(p.nominal) };
+                        const nom = Number(p.nominal || 0);
+                        const keg = (p.kegiatan || 'Iuran').trim();
+                        const saved = { ...p, kegiatan: keg, nominal: nom, status: nom > 0 ? 'Lunas' : 'Belum', tanggal_bayar: nom > 0 ? p.bulan_tahun : '' };
+                        if (!saved.id) {
+                            const existingIdx = mockDatabase.iuran.findIndex(x => x.id_anggota === saved.id_anggota && x.bulan_tahun === saved.bulan_tahun && (x.kegiatan || 'Iuran') === keg);
+                            if (existingIdx > -1) mockDatabase.iuran[existingIdx] = { ...mockDatabase.iuran[existingIdx], ...saved };
+                            else mockDatabase.iuran.unshift({ ...saved, id: 'IUR-' + Date.now() });
+                        } else {
+                            const i = mockDatabase.iuran.findIndex(x => x.id === saved.id);
+                            if (i > -1) mockDatabase.iuran[i] = { ...mockDatabase.iuran[i], ...saved };
                         }
-                        return resolve({ success: true, message: 'Data iuran tersimpan.' });
+                        return resolve({ success: true, message: 'Nominal iuran tersimpan.' });
+                    }
+                    if (fnName === 'saveIuranBatch') {
+                        const [, p] = args;
+                        const keg = (p.kegiatan || 'Iuran').trim();
+                        let updated = 0;
+                        p.items.forEach((it, idx) => {
+                            const nom = Number(it.nominal || 0);
+                            const existingIdx = mockDatabase.iuran.findIndex(x =>
+                                (it.id && x.id === it.id) ||
+                                (x.bulan_tahun === p.bulan_tahun && (x.kegiatan || 'Iuran').toLowerCase() === keg.toLowerCase() && x.id_anggota === it.id_anggota)
+                            );
+                            if (existingIdx > -1) {
+                                mockDatabase.iuran[existingIdx] = {
+                                    ...mockDatabase.iuran[existingIdx],
+                                    kegiatan: keg,
+                                    nominal: nom,
+                                    status: nom > 0 ? 'Lunas' : 'Belum',
+                                    tanggal_bayar: nom > 0 ? p.bulan_tahun : ''
+                                };
+                            } else {
+                                mockDatabase.iuran.unshift({
+                                    id: 'IUR-' + (Date.now() + idx),
+                                    id_anggota: it.id_anggota,
+                                    nama_anggota: it.nama_anggota,
+                                    bulan_tahun: p.bulan_tahun,
+                                    kegiatan: keg,
+                                    nominal: nom,
+                                    status: nom > 0 ? 'Lunas' : 'Belum',
+                                    tanggal_bayar: nom > 0 ? p.bulan_tahun : '',
+                                    link_bukti: ''
+                                });
+                            }
+                            updated++;
+                        });
+                        return resolve({ success: true, message: `Berhasil menyimpan ${updated} data iuran sesi "${keg}".` });
                     }
                     if (fnName === 'generateIuranBulanan') {
-                        const [, bln, nom] = args;
+                        const [, tgl, nom, kegiatan] = args;
+                        const keg = (kegiatan || 'Iuran').trim();
                         let count = 0;
                         mockDatabase.anggota.filter(a => a.status === 'Aktif').forEach((a, idx) => {
-                            const exists = mockDatabase.iuran.some(iu => iu.id_anggota === a.id && iu.bulan_tahun === bln);
+                            const exists = mockDatabase.iuran.some(iu =>
+                                iu.id_anggota === a.id &&
+                                iu.bulan_tahun === tgl &&
+                                (iu.kegiatan || 'Iuran').toLowerCase() === keg.toLowerCase()
+                            );
                             if (!exists) {
-                                mockDatabase.iuran.unshift({ id: 'IUR-' + (Date.now() + idx), id_anggota: a.id, nama_anggota: a.nama, bulan_tahun: bln, nominal: Number(nom), status: 'Belum', tanggal_bayar: '', link_bukti: '' });
+                                mockDatabase.iuran.unshift({
+                                    id: 'IUR-' + (Date.now() + idx),
+                                    id_anggota: a.id,
+                                    nama_anggota: a.nama,
+                                    bulan_tahun: tgl,
+                                    kegiatan: keg,
+                                    nominal: Number(nom || 0),
+                                    status: Number(nom || 0) > 0 ? 'Lunas' : 'Belum',
+                                    tanggal_bayar: Number(nom || 0) > 0 ? tgl : '',
+                                    link_bukti: ''
+                                });
                                 count++;
                             }
                         });
-                        if (count === 0) return resolve({ success: false, message: 'Semua anggota aktif sudah memiliki tagihan bulan ' + bln });
-                        return resolve({ success: true, message: `Tagihan bulan ${bln} dibuat untuk ${count} anggota.` });
+                        if (count === 0) return resolve({ success: false, message: `Sesi "${keg}" pada tanggal ${tgl} sudah ada untuk semua anggota aktif.` });
+                        return resolve({ success: true, message: `Sesi "${keg}" (${tgl}) berhasil dibuat untuk ${count} anggota.` });
                     }
                     if (fnName === 'deleteIuran') {
                         mockDatabase.iuran = mockDatabase.iuran.filter(x => x.id !== args[1]);
                         return resolve({ success: true, message: 'Data iuran dihapus.' });
                     }
                     if (fnName === 'deleteIuranSession') {
-                        const [, bln] = args;
+                        const [, tgl, keg] = args;
+                        const targetKeg = (keg || 'Iuran').toLowerCase();
                         const before = mockDatabase.iuran.length;
-                        mockDatabase.iuran = mockDatabase.iuran.filter(x => x.bulan_tahun !== bln);
+                        mockDatabase.iuran = mockDatabase.iuran.filter(x =>
+                            !(x.bulan_tahun === tgl && (x.kegiatan || 'Iuran').toLowerCase() === targetKeg)
+                        );
                         const deleted = before - mockDatabase.iuran.length;
-                        return resolve({ success: true, message: `Tagihan iuran bulan ${bln} (${deleted} catatan) dihapus.` });
+                        return resolve({ success: true, message: `Sesi "${keg || 'Iuran'}" (${tgl}, ${deleted} catatan) dihapus.` });
                     }
 
                     // Peralatan Mock API
@@ -671,7 +737,6 @@ function exportTableExcel(tableId, filename) {
     const clone = table.cloneNode(true);
     clone.querySelectorAll('.no-export').forEach(el => el.remove());
 
-    // Ubah elemen <select> menjadi teks nilai terpilih agar bersih di Excel
     clone.querySelectorAll('select').forEach(sel => {
         const origSel = Array.from(table.querySelectorAll('select')).find(s =>
             s.dataset.anggotaId === sel.dataset.anggotaId &&
@@ -681,6 +746,12 @@ function exportTableExcel(tableId, filename) {
         const span = document.createElement('span');
         span.textContent = val;
         sel.parentNode.replaceChild(span, sel);
+    });
+
+    clone.querySelectorAll('input').forEach(inp => {
+        const span = document.createElement('span');
+        span.textContent = inp.value !== '' ? inp.value : '0';
+        inp.parentNode.replaceChild(span, inp);
     });
 
     const html = `
@@ -706,7 +777,6 @@ function exportTablePDF(tableId, reportTitle) {
     const clone = table.cloneNode(true);
     clone.querySelectorAll('.no-export').forEach(el => el.remove());
 
-    // Ubah elemen <select> menjadi teks nilai terpilih agar rapi saat cetak PDF
     clone.querySelectorAll('select').forEach(sel => {
         const origSel = Array.from(table.querySelectorAll('select')).find(s =>
             s.dataset.anggotaId === sel.dataset.anggotaId &&
@@ -717,6 +787,12 @@ function exportTablePDF(tableId, reportTitle) {
         span.style.fontWeight = 'bold';
         span.textContent = val;
         sel.parentNode.replaceChild(span, sel);
+    });
+
+    clone.querySelectorAll('input').forEach(inp => {
+        const span = document.createElement('span');
+        span.textContent = inp.value !== '' ? formatRupiah(inp.value) : '-';
+        inp.parentNode.replaceChild(span, inp);
     });
 
     const printWin = window.open('', '_blank');
@@ -1204,9 +1280,7 @@ function renderDashboardCharts(d) {
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                layout: {
-                    padding: { top: 24, right: 6, left: 6 }
-                },
+                layout: { padding: { top: 24, right: 6, left: 6 } },
                 animation: {
                     duration: 850,
                     easing: 'easeOutQuart',
@@ -1223,20 +1297,14 @@ function renderDashboardCharts(d) {
                         cornerRadius: 10,
                         padding: 12,
                         displayColors: true,
-                        callbacks: {
-                            label: (ctx) => ' ' + formatRupiah(ctx.parsed.y)
-                        }
+                        callbacks: { label: (ctx) => ' ' + formatRupiah(ctx.parsed.y) }
                     }
                 },
                 scales: {
                     y: {
                         beginAtZero: true,
                         border: { display: false },
-                        ticks: {
-                            color: tickColor,
-                            font: { size: 11, weight: '500' },
-                            callback: (val) => formatCompactRp(val)
-                        },
+                        ticks: { color: tickColor, font: { size: 11, weight: '500' }, callback: (val) => formatCompactRp(val) },
                         grid: { color: gridColor, tickLength: 0 }
                     },
                     x: {
@@ -1303,12 +1371,7 @@ function renderDashboardCharts(d) {
                 responsive: true,
                 maintainAspectRatio: false,
                 cutout: '72%',
-                animation: {
-                    animateRotate: true,
-                    animateScale: true,
-                    duration: 900,
-                    easing: 'easeOutQuart'
-                },
+                animation: { animateRotate: true, animateScale: true, duration: 900, easing: 'easeOutQuart' },
                 plugins: {
                     legend: {
                         position: 'bottom',
@@ -1594,7 +1657,6 @@ function getUniqueAbsensiSessions() {
     });
 }
 
-// Fungsi Buat Sesi
 function openCreateSessionModal() {
     const form = document.getElementById('createSessionForm');
     if (form) form.reset();
@@ -1628,7 +1690,7 @@ function submitCreateSessionForm(e) {
                 closeModal('createSessionModal');
                 showToast(res.message, 'success');
                 const sessionKey = `${tanggal}__${kegiatan}`;
-                loadAbsensiTab(sessionKey, true);
+                loadAbsensiTab(sessionKey, false);
             } else {
                 showToast(res.message, 'error');
             }
@@ -1639,7 +1701,6 @@ function submitCreateSessionForm(e) {
         });
 }
 
-// Fungsi Catat Sesi (Hanya untuk mengisi kehadiran H, I, S, A berdasarkan data anggota database)
 function toggleAbsensiInputForm(forceState = null, preselectSessionKey = null) {
     const card = document.getElementById('absensiInputCard');
     if (!card) return;
@@ -1679,10 +1740,7 @@ function populateAbsensiSessionDropdown(preferredKey = null) {
 function onAbsenSessionSelected() {
     const sel = document.getElementById('absenSelectSession');
     const sessionKey = sel ? sel.value : '';
-    const aktifList = APP_STATE.anggotaList
-        .filter(a => a.status === 'Aktif')
-        .sort((a, b) => (a.nama || '').localeCompare(b.nama || '', 'id'));
-
+    const aktifList = APP_STATE.anggotaList.filter(a => a.status === 'Aktif');
     renderAbsenChecklist(aktifList, sessionKey);
 }
 
@@ -1719,7 +1777,7 @@ function renderAbsenChecklist(aktifList, sessionKey = '') {
     if (!tbody) return;
 
     if (!aktifList.length) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Tidak ada anggota aktif di database.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">Tidak ada anggota aktif di database.</td></tr>';
         return;
     }
 
@@ -1735,11 +1793,19 @@ function renderAbsenChecklist(aktifList, sessionKey = '') {
         });
     }
 
+    const statusMeta = {
+        '-': 'st-none',
+        H: 'st-hadir',
+        I: 'st-izin',
+        S: 'st-sakit',
+        A: 'st-alpa'
+    };
+
     tbody.innerHTML = aktifList.map((a, i) => {
         const rec = existingMap.get(a.id);
         const currentCode = rec ? normalizeAbsenCode(rec.status) : '-';
-        const currentKet = rec ? (rec.keterangan || '') : '';
         const recId = rec ? rec.id : '';
+        const cls = statusMeta[currentCode] || 'st-none';
 
         return `
           <tr data-absen-id="${escapeHtml(recId)}" data-anggota-id="${escapeHtml(a.id)}" data-anggota-nama="${escapeHtml(a.nama)}">
@@ -1747,20 +1813,30 @@ function renderAbsenChecklist(aktifList, sessionKey = '') {
             <td><strong>${escapeHtml(a.nama)}</strong></td>
             <td>${escapeHtml(a.kelas || '-')}</td>
             <td>
-              <div class="absen-radio-group">
-                <label><input type="radio" name="abs_${escapeHtml(a.id)}" value="H" ${currentCode === 'H' ? 'checked' : ''}> <span class="lbl-hadir">H</span></label>
-                <label><input type="radio" name="abs_${escapeHtml(a.id)}" value="I" ${currentCode === 'I' ? 'checked' : ''}> <span class="lbl-izin">I</span></label>
-                <label><input type="radio" name="abs_${escapeHtml(a.id)}" value="S" ${currentCode === 'S' ? 'checked' : ''}> <span class="lbl-sakit">S</span></label>
-                <label><input type="radio" name="abs_${escapeHtml(a.id)}" value="A" ${currentCode === 'A' ? 'checked' : ''}> <span class="lbl-alpa">A</span></label>
-              </div>
+              <select class="matrix-select abs-status-select ${cls}" style="width: 115px; padding: 0 22px 0 8px; text-align: left; text-align-last: left;"
+                onchange="updateChecklistSelectColor(this)">
+                <option value="-" ${currentCode === '-' ? 'selected' : ''}>- (Belum)</option>
+                <option value="H" ${currentCode === 'H' ? 'selected' : ''}>H (Hadir)</option>
+                <option value="I" ${currentCode === 'I' ? 'selected' : ''}>I (Izin)</option>
+                <option value="S" ${currentCode === 'S' ? 'selected' : ''}>S (Sakit)</option>
+                <option value="A" ${currentCode === 'A' ? 'selected' : ''}>A (Alpa)</option>
+              </select>
             </td>
-            <td><input type="text" class="form-control abs-ket" value="${escapeHtml(currentKet)}" style="padding: 6px 10px; font-size: 0.82rem;" placeholder="Catatan..."></td>
           </tr>`;
     }).join('');
 }
 
+function updateChecklistSelectColor(selectEl) {
+    const map = { '-': 'st-none', H: 'st-hadir', I: 'st-izin', S: 'st-sakit', A: 'st-alpa' };
+    selectEl.classList.remove('st-none', 'st-hadir', 'st-izin', 'st-sakit', 'st-alpa');
+    selectEl.classList.add(map[selectEl.value] || 'st-none');
+}
+
 function setAllAbsenHadir() {
-    document.querySelectorAll('#absenChecklistBody input[type="radio"][value="H"]').forEach(r => r.checked = true);
+    document.querySelectorAll('#absenChecklistBody select.abs-status-select').forEach(sel => {
+        sel.value = 'H';
+        updateChecklistSelectColor(sel);
+    });
     showToast('Semua anggota ditandai H (Hadir).');
 }
 
@@ -1779,16 +1855,15 @@ function submitAbsensiBatch() {
         const id = tr.getAttribute('data-absen-id') || '';
         const id_anggota = tr.getAttribute('data-anggota-id');
         const nama_anggota = tr.getAttribute('data-anggota-nama');
-        const checkedRadio = tr.querySelector(`input[name="abs_${id_anggota}"]:checked`);
-        const keterangan = tr.querySelector('.abs-ket').value.trim();
-        const code = checkedRadio ? checkedRadio.value : '-';
+        const statusSel = tr.querySelector('select.abs-status-select');
+        const code = statusSel ? statusSel.value : '-';
 
         items.push({
             id,
             id_anggota,
             nama_anggota,
             status: code === '-' ? '-' : absenCodeToFull(code),
-            keterangan
+            keterangan: ''
         });
     });
 
@@ -1824,13 +1899,13 @@ function renderAbsensiMatrix() {
     const statusFilter = document.getElementById('filterStatusAbsensi')?.value || '';
     const bulanFilter = document.getElementById('filterBulanAbsensi')?.value || '';
 
-    // 1. Kumpulkan sesi unik berdasarkan (tanggal, kegiatan)
     const sessionMap = new Map();
     APP_STATE.absensiList.forEach(ab => {
         if (bulanFilter && !(ab.tanggal || '').startsWith(bulanFilter)) return;
-        const key = `${ab.tanggal}__${ab.kegiatan}`;
+        const keg = ab.kegiatan || 'Latihan';
+        const key = `${ab.tanggal}__${keg}`;
         if (!sessionMap.has(key)) {
-            sessionMap.set(key, { key, tanggal: ab.tanggal, kegiatan: ab.kegiatan });
+            sessionMap.set(key, { key, tanggal: ab.tanggal, kegiatan: keg });
         }
     });
 
@@ -1839,15 +1914,14 @@ function renderAbsensiMatrix() {
         return cmpDate !== 0 ? cmpDate : (a.kegiatan || '').localeCompare(b.kegiatan || '', 'id');
     });
 
-    // 2. Bangun lookup (id_anggota + sessionKey -> record)
     const recordMap = new Map();
     APP_STATE.absensiList.forEach(ab => {
-        const sKey = `${ab.tanggal}__${ab.kegiatan}`;
+        const keg = ab.kegiatan || 'Latihan';
+        const sKey = `${ab.tanggal}__${keg}`;
         const rKey = `${ab.id_anggota}__${sKey}`;
-        if (!recordMap.has(rKey)) recordMap.set(rKey, ab);
+        if (!recordMap.has(rKey)) recordMap.set(rKey, { ...ab, kegiatan: keg });
     });
 
-    // 3. Kumpulkan baris anggota dari database anggota
     const memberMap = new Map();
     APP_STATE.anggotaList.forEach(a => {
         if (a.status === 'Aktif') {
@@ -1860,7 +1934,7 @@ function renderAbsensiMatrix() {
 
     APP_STATE.absensiList.forEach(ab => {
         if (bulanFilter && !(ab.tanggal || '').startsWith(bulanFilter)) return;
-        if (!memberMap.has(ab.id_anggota)) {
+        if (ab.id_anggota && !memberMap.has(ab.id_anggota)) {
             memberMap.set(ab.id_anggota, { id: ab.id_anggota, nama: ab.nama_anggota, kelas: '-' });
         }
     });
@@ -1874,14 +1948,13 @@ function renderAbsensiMatrix() {
             if (statusFilter) {
                 return sessions.some(s => {
                     const rec = recordMap.get(`${m.id}__${s.key}`);
-                    return rec && normalizeAbsenCode(rec.status) === statusFilter;
+                    const code = rec ? normalizeAbsenCode(rec.status) : '-';
+                    return code === statusFilter;
                 });
             }
             return true;
-        })
-        .sort((a, b) => (a.nama || '').localeCompare(b.nama || '', 'id'));
+        });
 
-    // 4. Render Header Matriks
     const sessionHeadersHtml = sessions.map(s => `
         <th class="matrix-session-th">
           <div class="matrix-session-head">
@@ -2293,7 +2366,7 @@ function confirmDeleteNotulen(id, agenda) {
     });
 }
 
-// --- 5. PIKET PENGIBARAN / PIKET BENDERA (DISAMAKAN DENGAN ABSENSI LATIHAN, DROPDOWN: -, J, H, I, S, A) ---
+// --- 5. PIKET PENGIBARAN / PIKET BENDERA ---
 function normalizePiketCode(status) {
     const s = (status || '').toString().trim().toUpperCase();
     if (s === '-' || s === 'TIDAK DIJADWALKAN' || s === 'LIBUR' || s === '') return '-';
@@ -2306,28 +2379,88 @@ function normalizePiketCode(status) {
 }
 
 function piketCodeLabel(code) {
-    const map = {
-        '-': 'Tidak Dijadwalkan',
-        'J': 'Dijadwalkan',
-        'H': 'Hadir',
-        'I': 'Izin',
-        'S': 'Sakit',
-        'A': 'Alpa'
-    };
+    const map = { '-': 'Tidak Dijadwalkan', 'J': 'Dijadwalkan', 'H': 'Hadir', 'I': 'Izin', 'S': 'Sakit', 'A': 'Alpa' };
     return map[code] || 'Tidak Dijadwalkan';
 }
 
-function togglePiketInputForm(forceState = null) {
-    const card = document.getElementById('piketInputCard');
-    if (!card) return;
-    const shouldShow = forceState === null ? card.classList.contains('hidden') : Boolean(forceState);
-    card.classList.toggle('hidden', !shouldShow);
-    if (shouldShow) {
-        const tgl = document.getElementById('piketInputTanggal');
-        if (tgl && !tgl.value) tgl.valueAsDate = new Date();
-        const keg = document.getElementById('piketInputKegiatan');
-        if (keg) keg.focus();
+function togglePiketCreateSessionForm(forceState) {
+    const createCard = document.getElementById('piketCreateSessionCard');
+    const inputCard = document.getElementById('piketInputCard');
+    if (!createCard) return;
+
+    const isHidden = createCard.classList.contains('hidden');
+    const show = typeof forceState === 'boolean' ? forceState : isHidden;
+
+    if (show && inputCard) inputCard.classList.add('hidden');
+    createCard.classList.toggle('hidden', !show);
+    if (show) {
+        const tglEl = document.getElementById('piketNewSessionTanggal');
+        const kegEl = document.getElementById('piketNewSessionKegiatan');
+        if (tglEl && !tglEl.value) tglEl.value = new Date().toISOString().split('T')[0];
+        if (kegEl) kegEl.focus();
     }
+}
+
+async function submitPiketCreateSession() {
+    const tanggal = (document.getElementById('piketNewSessionTanggal')?.value || '').trim();
+    const kegiatan = (document.getElementById('piketNewSessionKegiatan')?.value || '').trim();
+
+    if (!tanggal || !kegiatan) {
+        showToast('Tanggal dan jenis upacara/nama sesi wajib diisi.', 'error');
+        return;
+    }
+
+    const anggotaAktif = (APP_STATE.anggotaList || []).filter(a => (a.status || 'Aktif').toLowerCase() === 'aktif');
+    if (anggotaAktif.length === 0) {
+        showToast('Belum ada anggota aktif untuk membuat sesi piket.', 'error');
+        return;
+    }
+
+    const items = anggotaAktif.map(m => ({ id: '', id_anggota: m.id, nama_anggota: m.nama, status: '-', keterangan: '' }));
+    const payload = { tanggal, kegiatan, items };
+    showLoading('Membuat sesi piket baru...');
+    try {
+        const res = await callServer('savePiketBatch', APP_STATE.token, payload);
+        hideLoading();
+        if (res && res.success) {
+            showToast(`Sesi "${kegiatan}" berhasil dibuat.`, 'success');
+            const kegEl = document.getElementById('piketNewSessionKegiatan');
+            if (kegEl) kegEl.value = '';
+            togglePiketCreateSessionForm(false);
+            loadPiketTab();
+        } else {
+            showToast((res && res.message) || 'Gagal membuat sesi piket baru.', 'error');
+        }
+    } catch (err) {
+        hideLoading();
+        showToast('Gagal membuat sesi piket: ' + err.message, 'error');
+    }
+}
+
+function togglePiketInputForm(forceState) {
+    const card = document.getElementById('piketInputCard');
+    const createCard = document.getElementById('piketCreateSessionCard');
+    if (!card) return;
+
+    const isHidden = card.classList.contains('hidden');
+    const show = typeof forceState === 'boolean' ? forceState : isHidden;
+
+    if (show && createCard) createCard.classList.add('hidden');
+    card.classList.toggle('hidden', !show);
+    if (show) {
+        const tglEl = document.getElementById('piketInputTanggal');
+        if (tglEl && !tglEl.value) tglEl.value = new Date().toISOString().split('T')[0];
+        renderPiketChecklist();
+    }
+}
+
+function openPiketNewSession() {
+    const tglEl = document.getElementById('piketInputTanggal');
+    const kegEl = document.getElementById('piketInputKegiatan');
+    if (tglEl) tglEl.value = new Date().toISOString().split('T')[0];
+    if (kegEl) kegEl.value = '';
+    togglePiketInputForm(true);
+    if (kegEl) kegEl.focus();
 }
 
 function loadPiketTab() {
@@ -2348,68 +2481,82 @@ function loadPiketTab() {
     });
 }
 
-function renderPiketChecklist(aktifList) {
+function renderPiketChecklist(listOverride = null) {
     const tbody = document.getElementById('piketChecklistBody');
-    tbody.innerHTML = aktifList.length ? '' : '<tr><td colspan="5" style="text-align:center;">Tidak ada anggota aktif.</td></tr>';
-    aktifList.forEach((a, i) => {
-        tbody.innerHTML += `
-          <tr data-anggota-id="${a.id}" data-anggota-nama="${escapeHtml(a.nama)}">
-            <td>${i + 1}</td>
-            <td><strong>${escapeHtml(a.nama)}</strong></td>
-            <td>${escapeHtml(a.kelas)}</td>
+    if (!tbody) return;
+
+    const anggotaAktif = Array.isArray(listOverride)
+        ? listOverride
+        : (APP_STATE.anggotaList || []).filter(a => (a.status || 'Aktif').toLowerCase() === 'aktif');
+
+    if (anggotaAktif.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">Belum ada anggota aktif.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = anggotaAktif.map((m, idx) => `
+        <tr data-id-anggota="${escapeHtml(m.id)}" data-nama-anggota="${escapeHtml(m.nama)}" data-record-id="">
+            <td>${idx + 1}</td>
+            <td>${escapeHtml(m.nama || '-')}</td>
+            <td>${escapeHtml(m.kelas || '-')}</td>
             <td>
-              <div class="absen-radio-group">
-                <label><input type="radio" name="pkt_${a.id}" value="-" checked> <span class="lbl-none">-</span></label>
-                <label><input type="radio" name="pkt_${a.id}" value="J"> <span class="lbl-jadwal">J</span></label>
-                <label><input type="radio" name="pkt_${a.id}" value="H"> <span class="lbl-hadir">H</span></label>
-                <label><input type="radio" name="pkt_${a.id}" value="I"> <span class="lbl-izin">I</span></label>
-                <label><input type="radio" name="pkt_${a.id}" value="S"> <span class="lbl-sakit">S</span></label>
-                <label><input type="radio" name="pkt_${a.id}" value="A"> <span class="lbl-alpa">A</span></label>
-              </div>
+                <select class="form-control piket-status-input">
+                    <option value="-" selected>- · Tdk Dijadwalkan</option>
+                    <option value="J">J · Dijadwalkan</option>
+                    <option value="H">H · Hadir</option>
+                    <option value="I">I · Izin</option>
+                    <option value="S">S · Sakit</option>
+                    <option value="A">A · Alpa</option>
+                </select>
             </td>
-            <td><input type="text" class="form-control pkt-ket" style="padding: 6px 10px; font-size: 0.82rem;" placeholder="Posisi / keterangan..."></td>
-          </tr>`;
-    });
+        </tr>
+    `).join('');
 }
 
 function setAllPiketDefault() {
-    document.querySelectorAll('#piketChecklistBody input[type="radio"][value="-"]').forEach(r => r.checked = true);
-    showToast('Semua anggota diatur ke status (-).');
+    document.querySelectorAll('#piketChecklistBody .piket-status-input').forEach(sel => { sel.value = '-'; });
 }
 
-function submitPiketBatch() {
-    const tanggal = document.getElementById('piketInputTanggal').value;
-    const kegiatan = document.getElementById('piketInputKegiatan').value.trim();
+async function submitPiketBatch() {
+    const tanggal = (document.getElementById('piketInputTanggal')?.value || '').trim();
+    const kegiatan = (document.getElementById('piketInputKegiatan')?.value || '').trim();
+
     if (!tanggal || !kegiatan) {
-        return showToast('Harap isi tanggal upacara dan jenis upacara terlebih dahulu.', 'error');
+        showToast('Tanggal dan jenis upacara/sesi piket wajib diisi.', 'error');
+        return;
     }
 
+    const rows = document.querySelectorAll('#piketChecklistBody tr[data-id-anggota]');
     const items = [];
-    document.querySelectorAll('#piketChecklistBody tr[data-anggota-id]').forEach(tr => {
-        const id_anggota = tr.getAttribute('data-anggota-id');
-        const nama_anggota = tr.getAttribute('data-anggota-nama');
-        const checkedRadio = tr.querySelector(`input[name="pkt_${id_anggota}"]:checked`);
-        const keterangan = tr.querySelector('.pkt-ket').value.trim();
-        items.push({
-            id_anggota,
-            nama_anggota,
-            status: checkedRadio ? checkedRadio.value : '-',
-            keterangan
-        });
+    rows.forEach(tr => {
+        const id_anggota = tr.getAttribute('data-id-anggota');
+        const nama_anggota = tr.getAttribute('data-nama-anggota') || '';
+        const id = tr.getAttribute('data-record-id') || '';
+        const status = tr.querySelector('.piket-status-input')?.value || '-';
+        items.push({ id, id_anggota, nama_anggota, status, keterangan: '' });
     });
 
-    if (items.length === 0) return showToast('Tidak ada anggota untuk dijadwalkan.', 'error');
+    if (items.length === 0) {
+        showToast('Tidak ada data anggota untuk disimpan.', 'error');
+        return;
+    }
 
-    showLoading('Menyimpan sesi piket bendera...');
-    callServer('savePiketBatch', APP_STATE.token, { tanggal, kegiatan, items }).then(res => {
+    const payload = { tanggal, kegiatan, items };
+    showLoading('Menyimpan sesi piket...');
+    try {
+        const res = await callServer('savePiketBatch', APP_STATE.token, payload);
         hideLoading();
-        if (res.success) {
-            showToast(res.message);
-            document.getElementById('piketInputKegiatan').value = '';
+        if (res && res.success) {
+            showToast(res.message || 'Sesi piket berhasil disimpan.', 'success');
             togglePiketInputForm(false);
             loadPiketTab();
-        } else showToast(res.message, 'error');
-    });
+        } else {
+            showToast((res && res.message) || 'Gagal menyimpan sesi piket.', 'error');
+        }
+    } catch (err) {
+        hideLoading();
+        showToast('Gagal menyimpan sesi piket: ' + err.message, 'error');
+    }
 }
 
 function renderPiketMatrix() {
@@ -2422,15 +2569,12 @@ function renderPiketMatrix() {
     const statusFilter = document.getElementById('filterStatusPiket')?.value || '';
     const bulanFilter = document.getElementById('filterBulanPiket')?.value || '';
 
-    // 1. Kumpulkan sesi unik berdasarkan (tanggal, kegiatan)
     const sessionMap = new Map();
     APP_STATE.piketList.forEach(pk => {
         if (bulanFilter && !(pk.tanggal || '').startsWith(bulanFilter)) return;
         const keg = pk.kegiatan || pk.jenis || 'Upacara Bendera';
         const key = `${pk.tanggal}__${keg}`;
-        if (!sessionMap.has(key)) {
-            sessionMap.set(key, { key, tanggal: pk.tanggal, kegiatan: keg });
-        }
+        if (!sessionMap.has(key)) sessionMap.set(key, { key, tanggal: pk.tanggal, kegiatan: keg });
     });
 
     const sessions = Array.from(sessionMap.values()).sort((a, b) => {
@@ -2438,7 +2582,6 @@ function renderPiketMatrix() {
         return cmpDate !== 0 ? cmpDate : (a.kegiatan || '').localeCompare(b.kegiatan || '', 'id');
     });
 
-    // 2. Bangun lookup (id_anggota + sessionKey -> record)
     const recordMap = new Map();
     APP_STATE.piketList.forEach(pk => {
         const keg = pk.kegiatan || pk.jenis || 'Upacara Bendera';
@@ -2447,42 +2590,30 @@ function renderPiketMatrix() {
         if (!recordMap.has(rKey)) recordMap.set(rKey, { ...pk, kegiatan: keg });
     });
 
-    // 3. Kumpulkan baris anggota
     const memberMap = new Map();
     APP_STATE.anggotaList.forEach(a => {
-        if (a.status === 'Aktif') {
-            memberMap.set(a.id, { id: a.id, nama: a.nama, kelas: a.kelas || '-' });
-        } else {
-            const hasRecord = sessions.some(s => recordMap.has(`${a.id}__${s.key}`));
-            if (hasRecord) memberMap.set(a.id, { id: a.id, nama: a.nama, kelas: a.kelas || '-' });
-        }
+        if (a.status === 'Aktif') memberMap.set(a.id, { id: a.id, nama: a.nama, kelas: a.kelas || '-' });
+        else if (sessions.some(s => recordMap.has(`${a.id}__${s.key}`))) memberMap.set(a.id, { id: a.id, nama: a.nama, kelas: a.kelas || '-' });
     });
 
     APP_STATE.piketList.forEach(pk => {
         if (bulanFilter && !(pk.tanggal || '').startsWith(bulanFilter)) return;
-        if (pk.id_anggota && !memberMap.has(pk.id_anggota)) {
-            memberMap.set(pk.id_anggota, { id: pk.id_anggota, nama: pk.nama_anggota, kelas: '-' });
-        }
+        if (pk.id_anggota && !memberMap.has(pk.id_anggota)) memberMap.set(pk.id_anggota, { id: pk.id_anggota, nama: pk.nama_anggota, kelas: '-' });
     });
 
-    const members = Array.from(memberMap.values())
-        .filter(m => {
-            const matchText = (m.nama || '').toLowerCase().includes(q) || (m.kelas || '').toLowerCase().includes(q);
-            const matchKelas = !kelasFilter || m.kelas === kelasFilter;
-            if (!matchText || !matchKelas) return false;
+    const members = Array.from(memberMap.values()).filter(m => {
+        const matchText = (m.nama || '').toLowerCase().includes(q) || (m.kelas || '').toLowerCase().includes(q);
+        const matchKelas = !kelasFilter || m.kelas === kelasFilter;
+        if (!matchText || !matchKelas) return false;
+        if (statusFilter) {
+            return sessions.some(s => {
+                const rec = recordMap.get(`${m.id}__${s.key}`);
+                return (rec ? normalizePiketCode(rec.status) : '-') === statusFilter;
+            });
+        }
+        return true;
+    });
 
-            if (statusFilter) {
-                return sessions.some(s => {
-                    const rec = recordMap.get(`${m.id}__${s.key}`);
-                    const code = rec ? normalizePiketCode(rec.status) : '-';
-                    return code === statusFilter;
-                });
-            }
-            return true;
-        })
-        .sort((a, b) => (a.nama || '').localeCompare(b.nama || '', 'id'));
-
-    // 4. Render Header Matriks (Sama seperti Absensi Latihan)
     const sessionHeadersHtml = sessions.map(s => `
         <th class="matrix-session-th">
           <div class="matrix-session-head">
@@ -2596,9 +2727,7 @@ function renderPiketMatrix() {
           </tr>`;
     }).join('');
 
-    const footerCells = sessionTotals.map(t =>
-        `<td class="matrix-cell-center" title="Hadir / Total Dijadwalkan">${t.hadir}/${t.aktif}</td>`
-    ).join('');
+    const footerCells = sessionTotals.map(t => `<td class="matrix-cell-center" title="Hadir / Total Dijadwalkan">${t.hadir}/${t.aktif}</td>`).join('');
 
     tfoot.innerHTML = `
         <tr>
@@ -2651,9 +2780,7 @@ function handlePiketSelectChange(selectEl) {
         });
 }
 
-function filterPiketTable() {
-    renderPiketMatrix();
-}
+function filterPiketTable() { renderPiketMatrix(); }
 
 function openEditPiketById(id) {
     const rec = APP_STATE.piketList.find(x => x.id === id);
@@ -2849,26 +2976,202 @@ function confirmDeleteKas(id, ket) {
     });
 }
 
-// --- 2. IURAN PER ANGGOTA (MATRIKS SESI BULANAN BERBASIS KOLOM) ---
-function loadIuranTab() {
-    Promise.all([
+// --- 2. IURAN PER ANGGOTA (OPTIMASI CACHE INSTAN & FIX HAPUS SESI) ---
+function getUniqueIuranSessions() {
+    const sessionMap = new Map();
+    APP_STATE.iuranList.forEach(iu => {
+        const tgl = iu.bulan_tahun || iu.tanggal;
+        if (!tgl) return;
+        const keg = (iu.kegiatan || 'Iuran').trim();
+        const key = `${tgl}__${keg}`;
+        if (!sessionMap.has(key)) {
+            sessionMap.set(key, {
+                key,
+                tanggal: tgl,
+                kegiatan: keg
+            });
+        }
+    });
+    return Array.from(sessionMap.values()).sort((a, b) => {
+        const cmpDate = (b.tanggal || '').localeCompare(a.tanggal || '');
+        return cmpDate !== 0 ? cmpDate : (a.kegiatan || '').localeCompare(b.kegiatan || '', 'id');
+    });
+}
+
+function loadIuranTab(preselectSessionKey = null, openCatatForm = false) {
+    // 1. Render instan dari cache jika data sudah pernah dimuat
+    if (APP_STATE.anggotaList.length > 0 && APP_STATE.iuranList.length > 0) {
+        populateKelasDropdowns();
+        populateIuranYearFilter();
+        renderIuranMatrix();
+        populateIuranSessionDropdown(preselectSessionKey);
+        if (openCatatForm) toggleIuranInputForm(true, preselectSessionKey);
+    }
+
+    // 2. Sinkronisasi background dari server (tanpa memblokir UI jika cache sudah ada)
+    const fetchTasks = [
         callServer('getAnggota', APP_STATE.token),
         callServer('getIuran', APP_STATE.token)
-    ]).then(([resAng, resIur]) => {
+    ];
+
+    Promise.all(fetchTasks).then(([resAng, resIur]) => {
         hideLoading();
-        if (resAng.success) {
+        if (resAng && resAng.success) {
             APP_STATE.anggotaList = resAng.data;
             populateKelasDropdowns();
             const sel = document.getElementById('formIuranAnggota');
-            sel.innerHTML = APP_STATE.anggotaList.map(a =>
-                `<option value="${a.id}" data-nama="${escapeHtml(a.nama)}">${escapeHtml(a.nama)} (${escapeHtml(a.kelas)})</option>`
-            ).join('');
+            if (sel) {
+                sel.innerHTML = APP_STATE.anggotaList.map(a =>
+                    `<option value="${a.id}" data-nama="${escapeHtml(a.nama)}">${escapeHtml(a.nama)} (${escapeHtml(a.kelas)})</option>`
+                ).join('');
+            }
         }
-        if (resIur.success) {
+        if (resIur && resIur.success) {
             APP_STATE.iuranList = resIur.data;
             populateIuranYearFilter();
             renderIuranMatrix();
+            populateIuranSessionDropdown(preselectSessionKey);
         }
+
+        if (openCatatForm) {
+            toggleIuranInputForm(true, preselectSessionKey);
+        } else {
+            const card = document.getElementById('iuranInputCard');
+            if (card && !card.classList.contains('hidden')) {
+                onIuranSessionSelected();
+            }
+        }
+    }).catch(err => {
+        hideLoading();
+        showToast('Gagal memuat data iuran: ' + err.message, 'error');
+    });
+}
+
+function toggleIuranInputForm(forceState = null, preselectSessionKey = null) {
+    const card = document.getElementById('iuranInputCard');
+    if (!card) return;
+    const shouldShow = forceState === null ? card.classList.contains('hidden') : Boolean(forceState);
+
+    if (shouldShow) {
+        const sessions = getUniqueIuranSessions();
+        if (sessions.length === 0) {
+            showToast('Belum ada sesi iuran. Silakan klik "Buat Sesi" terlebih dahulu.', 'error');
+            openGenerateIuranModal();
+            return;
+        }
+        populateIuranSessionDropdown(preselectSessionKey);
+        onIuranSessionSelected();
+    }
+
+    card.classList.toggle('hidden', !shouldShow);
+}
+
+function populateIuranSessionDropdown(preferredKey = null) {
+    const sel = document.getElementById('iuranSelectSession');
+    if (!sel) return;
+    const sessions = getUniqueIuranSessions();
+    const prevValue = preferredKey || sel.value;
+
+    sel.innerHTML = sessions.map(s =>
+        `<option value="${escapeHtml(s.key)}">${escapeHtml(formatShortDate(s.tanggal))} — ${escapeHtml(s.kegiatan)}</option>`
+    ).join('');
+
+    if (prevValue && sessions.some(s => s.key === prevValue)) {
+        sel.value = prevValue;
+    } else if (sessions.length > 0) {
+        sel.value = sessions[0].key;
+    }
+}
+
+function onIuranSessionSelected() {
+    const sel = document.getElementById('iuranSelectSession');
+    const sessionKey = sel ? sel.value : '';
+    const aktifList = APP_STATE.anggotaList.filter(a => a.status === 'Aktif');
+    renderIuranChecklist(aktifList, sessionKey);
+}
+
+function renderIuranChecklist(aktifList, sessionKey = '') {
+    const tbody = document.getElementById('iuranChecklistBody');
+    if (!tbody) return;
+
+    if (!aktifList.length) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">Tidak ada anggota aktif di database.</td></tr>';
+        return;
+    }
+
+    const [tanggalSesi, ...kegParts] = sessionKey.split('__');
+    const kegiatanSesi = kegParts.join('__') || 'Iuran';
+
+    const existingMap = new Map();
+    if (tanggalSesi) {
+        APP_STATE.iuranList.forEach(iu => {
+            const tgl = iu.bulan_tahun || iu.tanggal;
+            const keg = (iu.kegiatan || 'Iuran').trim();
+            if (tgl === tanggalSesi && keg.toLowerCase() === kegiatanSesi.toLowerCase()) {
+                existingMap.set(iu.id_anggota, iu);
+            }
+        });
+    }
+
+    tbody.innerHTML = aktifList.map((a, i) => {
+        const rec = existingMap.get(a.id);
+        const recId = rec ? rec.id : '';
+        const nom = rec && Number(rec.nominal) > 0 ? Number(rec.nominal) : '';
+
+        return `
+          <tr data-iuran-id="${escapeHtml(recId)}" data-anggota-id="${escapeHtml(a.id)}" data-anggota-nama="${escapeHtml(a.nama)}">
+            <td>${i + 1}</td>
+            <td><strong>${escapeHtml(a.nama)}</strong></td>
+            <td>${escapeHtml(a.kelas || '-')}</td>
+            <td>
+              <input type="number" class="form-control iuran-nominal-input" style="height: 34px; font-size: 0.88rem;" placeholder="0" value="${nom}" min="0" step="500">
+            </td>
+          </tr>`;
+    }).join('');
+}
+
+function submitIuranBatch() {
+    const sel = document.getElementById('iuranSelectSession');
+    const sessionKey = sel ? sel.value : '';
+    if (!sessionKey) {
+        return showToast('Pilih sesi iuran terlebih dahulu atau klik "Buat Sesi".', 'error');
+    }
+
+    const [bulan_tahun, ...kegParts] = sessionKey.split('__');
+    const kegiatan = kegParts.join('__') || 'Iuran';
+
+    const items = [];
+    document.querySelectorAll('#iuranChecklistBody tr[data-anggota-id]').forEach(tr => {
+        const id = tr.getAttribute('data-iuran-id') || '';
+        const id_anggota = tr.getAttribute('data-anggota-id');
+        const nama_anggota = tr.getAttribute('data-anggota-nama');
+        const nomInp = tr.querySelector('input.iuran-nominal-input');
+        const nominal = Number(nomInp && nomInp.value !== '' ? nomInp.value : 0);
+
+        items.push({
+            id,
+            id_anggota,
+            nama_anggota,
+            nominal,
+            status: nominal > 0 ? 'Lunas' : 'Belum'
+        });
+    });
+
+    if (items.length === 0) return showToast('Tidak ada anggota untuk dicatat.', 'error');
+
+    showLoading('Menyimpan nominal iuran sesi...');
+    callServer('saveIuranBatch', APP_STATE.token, { bulan_tahun, kegiatan, items }).then(res => {
+        hideLoading();
+        if (res.success) {
+            showToast(res.message);
+            toggleIuranInputForm(false);
+            loadIuranTab(sessionKey, false);
+        } else {
+            showToast(res.message, 'error');
+        }
+    }).catch(err => {
+        hideLoading();
+        showToast('Gagal menyimpan iuran sesi: ' + err.message, 'error');
     });
 }
 
@@ -2878,21 +3181,13 @@ function populateIuranYearFilter() {
     const current = sel.value;
     const years = [...new Set(
         APP_STATE.iuranList
-            .map(iu => (iu.bulan_tahun || '').slice(0, 4))
+            .map(iu => (iu.bulan_tahun || iu.tanggal || '').slice(0, 4))
             .filter(y => /^\d{4}$/.test(y))
     )].sort((a, b) => a.localeCompare(b));
 
     sel.innerHTML = '<option value="">Semua Tahun</option>' +
         years.map(y => `<option value="${y}">Tahun ${y}</option>`).join('');
     if (years.includes(current)) sel.value = current;
-}
-
-function formatShortMonth(ym) {
-    if (!ym || !ym.includes('-')) return ym || '-';
-    const [y, m] = ym.split('-');
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-    const idx = parseInt(m, 10) - 1;
-    return `${months[idx] || m} ${y.slice(2)}`;
 }
 
 function renderIuranMatrix() {
@@ -2903,164 +3198,107 @@ function renderIuranMatrix() {
     const q = (document.getElementById('searchIuran')?.value || '').toLowerCase();
     const kelasFilter = document.getElementById('filterKelasIuran')?.value || '';
     const tahunFilter = document.getElementById('filterTahunIuran')?.value || '';
-    const statusFilter = document.getElementById('filterStatusIuran')?.value || '';
 
-    const monthSet = new Set();
+    const sessionMap = new Map();
     APP_STATE.iuranList.forEach(iu => {
-        if (!iu.bulan_tahun) return;
-        if (tahunFilter && !iu.bulan_tahun.startsWith(tahunFilter)) return;
-        monthSet.add(iu.bulan_tahun);
+        const tgl = iu.bulan_tahun || iu.tanggal;
+        if (!tgl) return;
+        if (tahunFilter && !tgl.startsWith(tahunFilter)) return;
+        const keg = (iu.kegiatan || 'Iuran').trim();
+        const key = `${tgl}__${keg}`;
+        if (!sessionMap.has(key)) sessionMap.set(key, { key, tanggal: tgl, kegiatan: keg });
     });
-    const months = Array.from(monthSet).sort((a, b) => a.localeCompare(b));
+
+    const sessions = Array.from(sessionMap.values()).sort((a, b) => {
+        const cmpDate = (a.tanggal || '').localeCompare(b.tanggal || '');
+        return cmpDate !== 0 ? cmpDate : (a.kegiatan || '').localeCompare(b.kegiatan || '', 'id');
+    });
 
     const recordMap = new Map();
-    const defaultNominalByMonth = new Map();
     APP_STATE.iuranList.forEach(iu => {
-        if (!iu.bulan_tahun) return;
-        const key = `${iu.id_anggota}__${iu.bulan_tahun}`;
-        if (!recordMap.has(key)) recordMap.set(key, iu);
-        if (!defaultNominalByMonth.has(iu.bulan_tahun) && Number(iu.nominal) > 0) {
-            defaultNominalByMonth.set(iu.bulan_tahun, Number(iu.nominal));
-        }
+        const tgl = iu.bulan_tahun || iu.tanggal;
+        if (!tgl) return;
+        const keg = (iu.kegiatan || 'Iuran').trim();
+        const key = `${iu.id_anggota}__${tgl}__${keg}`;
+        if (!recordMap.has(key)) recordMap.set(key, { ...iu, kegiatan: keg });
     });
 
+    // Mengikuti urutan asli database spreadsheet (tanpa sort A-Z)
     const memberMap = new Map();
     APP_STATE.anggotaList.forEach(a => {
-        if (a.status === 'Aktif') {
-            memberMap.set(a.id, { id: a.id, nama: a.nama, kelas: a.kelas || '-' });
-        } else {
-            const hasRec = months.some(m => recordMap.has(`${a.id}__${m}`));
-            if (hasRec) memberMap.set(a.id, { id: a.id, nama: a.nama, kelas: a.kelas || '-' });
-        }
+        if (a.status === 'Aktif') memberMap.set(a.id, { id: a.id, nama: a.nama, kelas: a.kelas || '-' });
+        else if (sessions.some(s => recordMap.has(`${a.id}__${s.key}`))) memberMap.set(a.id, { id: a.id, nama: a.nama, kelas: a.kelas || '-' });
     });
 
     APP_STATE.iuranList.forEach(iu => {
-        if (tahunFilter && !(iu.bulan_tahun || '').startsWith(tahunFilter)) return;
+        const tgl = iu.bulan_tahun || iu.tanggal || '';
+        if (tahunFilter && !tgl.startsWith(tahunFilter)) return;
         if (iu.id_anggota && !memberMap.has(iu.id_anggota)) {
             memberMap.set(iu.id_anggota, { id: iu.id_anggota, nama: iu.nama_anggota, kelas: '-' });
         }
     });
 
-    const members = Array.from(memberMap.values())
-        .filter(m => {
-            const matchText = (m.nama || '').toLowerCase().includes(q) || (m.kelas || '').toLowerCase().includes(q);
-            const matchKelas = !kelasFilter || m.kelas === kelasFilter;
-            if (!matchText || !matchKelas) return false;
+    const members = Array.from(memberMap.values()).filter(m => {
+        const matchText = (m.nama || '').toLowerCase().includes(q) || (m.kelas || '').toLowerCase().includes(q);
+        const matchKelas = !kelasFilter || m.kelas === kelasFilter;
+        return matchText && matchKelas;
+    });
 
-            if (statusFilter) {
-                let lunas = 0, belum = 0;
-                months.forEach(bln => {
-                    const rec = recordMap.get(`${m.id}__${bln}`);
-                    if (rec) {
-                        if (rec.status === 'Lunas') lunas++;
-                        else belum++;
-                    }
-                });
-                if (statusFilter === 'Ada Tunggakan') return belum > 0;
-                if (statusFilter === 'Lunas Semua') return belum === 0 && lunas > 0;
-            }
-            return true;
-        })
-        .sort((a, b) => (a.nama || '').localeCompare(b.nama || '', 'id'));
-
-    const monthHeadersHtml = months.map(bln => {
-        const nom = defaultNominalByMonth.get(bln);
-        const subText = nom ? formatRupiah(nom) : 'Iuran';
-        return `
-          <th class="matrix-session-th">
-            <div class="matrix-session-head">
-              <div class="matrix-session-top">
-                <span>${escapeHtml(formatShortMonth(bln))}</span>
-                <button type="button" class="session-del-btn no-export"
-                  data-bulan="${escapeHtml(bln)}"
-                  title="Hapus seluruh tagihan bulan ${escapeHtml(bln)}"
-                  onclick="confirmDeleteIuranSession(this.dataset.bulan)">
-                  <i class="ri-delete-bin-line"></i>
-                </button>
-              </div>
-              <span class="matrix-session-title">${escapeHtml(subText)}</span>
-            </div>
-          </th>`;
-    }).join('');
+    const sessionHeadersHtml = sessions.map(s => `
+      <th class="matrix-session-th">
+        <div class="matrix-session-head">
+          <div class="matrix-session-top">
+            <span>${escapeHtml(formatShortDate(s.tanggal))}</span>
+            <button type="button" class="session-del-btn no-export"
+              data-bulan="${escapeHtml(s.tanggal)}"
+              data-kegiatan="${escapeHtml(s.kegiatan)}"
+              title="Hapus seluruh sesi ${escapeHtml(s.kegiatan)} (${escapeHtml(s.tanggal)})"
+              onclick="confirmDeleteIuranSession(this.dataset.bulan, this.dataset.kegiatan)">
+              <i class="ri-delete-bin-line"></i>
+            </button>
+          </div>
+          <span class="matrix-session-title" title="${escapeHtml(s.kegiatan)}">${escapeHtml(s.kegiatan)}</span>
+        </div>
+      </th>`).join('');
 
     thead.innerHTML = `
-        <tr>
-          <th class="matrix-col-sticky-no">No</th>
-          <th class="matrix-col-sticky-nama">Nama Anggota</th>
-          <th class="matrix-col-sticky-kelas">Kelas</th>
-          ${monthHeadersHtml}
-          <th class="matrix-stat-th matrix-stat-divider" title="Bulan Lunas">Lunas</th>
-          <th class="matrix-stat-th" title="Bulan Belum Dibayar">Belum</th>
-          <th class="matrix-stat-th" style="min-width: 105px;">Total Terbayar</th>
-        </tr>`;
+      <tr>
+        <th class="matrix-col-sticky-no">No</th>
+        <th class="matrix-col-sticky-nama">Nama Anggota</th>
+        <th class="matrix-col-sticky-kelas">Kelas</th>
+        ${sessionHeadersHtml}
+        <th class="matrix-stat-th matrix-stat-divider" style="min-width: 115px;">Total Terbayar</th>
+      </tr>`;
 
-    const totalCols = 6 + months.length;
-    if (members.length === 0 || months.length === 0) {
-        const emptyMsg = months.length === 0
-            ? 'Belum ada tagihan iuran tercatat. Klik "Buat Tagihan Bulanan" atau "Tambah Iuran".'
+    const totalCols = 4 + sessions.length;
+    if (members.length === 0 || sessions.length === 0) {
+        const emptyMsg = sessions.length === 0
+            ? 'Belum ada sesi iuran tercatat. Klik "Buat Sesi" untuk menambahkan sesi baru.'
             : 'Tidak ada anggota yang sesuai dengan filter.';
         tbody.innerHTML = `<tr><td colspan="${totalCols}" style="text-align:center; padding: 26px; color: var(--text-muted);">${emptyMsg}</td></tr>`;
         tfoot.innerHTML = '';
         return;
     }
 
-    const monthTotals = months.map(() => ({ lunas: 0, billed: 0 }));
+    const sessionTotals = sessions.map(() => 0);
     let grandTotalBayar = 0;
 
     tbody.innerHTML = members.map((m, idx) => {
-        let lunasCount = 0, belumCount = 0, totalTerbayar = 0;
+        let totalTerbayar = 0;
 
-        const cellsHtml = months.map((bln, mIdx) => {
-            const rec = recordMap.get(`${m.id}__${bln}`);
-            const defNom = defaultNominalByMonth.get(bln) || 10000;
-
-            if (!rec) {
-                return `
-              <td class="matrix-cell-center">
-                <select class="matrix-iuran-select st-empty"
-                  aria-label="Status iuran ${escapeHtml(m.nama)} bulan ${escapeHtml(bln)}"
-                  title="Belum ditagihkan (pilih Lunas atau Belum untuk mencatat)"
-                  data-iuran-id=""
-                  data-anggota-id="${escapeHtml(m.id)}"
-                  data-anggota-nama="${escapeHtml(m.nama)}"
-                  data-bulan="${escapeHtml(bln)}"
-                  data-nominal="${defNom}"
-                  onchange="handleIuranSelectChange(this)">
-                  <option value="-" selected>-</option>
-                  <option value="Lunas">Lunas</option>
-                  <option value="Belum">Belum</option>
-                </select>
-              </td>`;
+        const cellsHtml = sessions.map((s, sIdx) => {
+            const rec = recordMap.get(`${m.id}__${s.key}`);
+            const nom = rec && Number(rec.nominal) > 0 ? Number(rec.nominal) : 0;
+            if (nom > 0) {
+                totalTerbayar += nom;
+                sessionTotals[sIdx] += nom;
             }
-
-            monthTotals[mIdx].billed++;
-            const isLunas = rec.status === 'Lunas';
-            if (isLunas) {
-                lunasCount++;
-                monthTotals[mIdx].lunas++;
-                totalTerbayar += Number(rec.nominal || 0);
-            } else {
-                belumCount++;
-            }
-
-            const cls = isLunas ? 'st-lunas' : 'st-belum';
-            const label = isLunas ? 'Lunas' : 'Belum';
-            const tip = `${label} · ${formatRupiah(rec.nominal)}${rec.tanggal_bayar ? ' (Bayar: ' + rec.tanggal_bayar + ')' : ''}`;
 
             return `
-            <td class="matrix-cell-center">
-              <select class="matrix-iuran-select ${cls}"
-                aria-label="Status iuran ${escapeHtml(m.nama)} bulan ${escapeHtml(bln)}"
-                title="${escapeHtml(tip)}"
-                data-iuran-id="${escapeHtml(rec.id)}"
-                data-anggota-id="${escapeHtml(m.id)}"
-                data-anggota-nama="${escapeHtml(m.nama)}"
-                data-bulan="${escapeHtml(bln)}"
-                data-nominal="${Number(rec.nominal || defNom)}"
-                onchange="handleIuranSelectChange(this)">
-                <option value="Lunas" ${isLunas ? 'selected' : ''}>Lunas</option>
-                <option value="Belum" ${!isLunas ? 'selected' : ''}>Belum</option>
-              </select>
+            <td class="matrix-cell-center" style="min-width: 110px;">
+              <span style="font-size: 0.84rem; font-weight: ${nom > 0 ? '600' : '400'}; color: ${nom > 0 ? 'inherit' : 'var(--text-muted)'};">
+                ${nom > 0 ? formatRupiah(nom) : '-'}
+              </span>
             </td>`;
         }).join('');
 
@@ -3072,98 +3310,41 @@ function renderIuranMatrix() {
             <td class="matrix-col-sticky-nama"><strong>${escapeHtml(m.nama)}</strong></td>
             <td class="matrix-col-sticky-kelas">${escapeHtml(m.kelas)}</td>
             ${cellsHtml}
-            <td class="matrix-stat-td matrix-stat-divider"><strong>${lunasCount}</strong></td>
-            <td class="matrix-stat-td">${belumCount > 0 ? `<span style="color:var(--danger);font-weight:700;">${belumCount}</span>` : '0'}</td>
-            <td class="matrix-stat-td"><strong>${formatRupiah(totalTerbayar)}</strong></td>
+            <td class="matrix-stat-td matrix-stat-divider"><strong>${formatRupiah(totalTerbayar)}</strong></td>
           </tr>`;
     }).join('');
 
-    const footerCells = monthTotals.map(t =>
-        `<td class="matrix-cell-center" title="Lunas / Total Tagihan">${t.lunas}/${t.billed}</td>`
-    ).join('');
+    const footerCells = sessionTotals.map(sum => `<td class="matrix-cell-center"><strong>${formatRupiah(sum)}</strong></td>`).join('');
 
     tfoot.innerHTML = `
-        <tr>
-          <td class="matrix-col-sticky-no"></td>
-          <td class="matrix-col-sticky-nama">Lunas / Bulan</td>
-          <td class="matrix-col-sticky-kelas">${members.length} Org</td>
-          ${footerCells}
-          <td class="matrix-stat-td matrix-stat-divider" colspan="3">${formatRupiah(grandTotalBayar)}</td>
-        </tr>`;
+      <tr>
+        <td class="matrix-col-sticky-no"></td>
+        <td class="matrix-col-sticky-nama">Total per Sesi</td>
+        <td class="matrix-col-sticky-kelas">${members.length} Org</td>
+        ${footerCells}
+        <td class="matrix-stat-td matrix-stat-divider"><strong>${formatRupiah(grandTotalBayar)}</strong></td>
+      </tr>`;
 }
 
 function filterIuranTable() {
     renderIuranMatrix();
 }
 
-function handleIuranSelectChange(selectEl) {
-    const status = selectEl.value;
-    if (status === '-') return;
-
-    const id = selectEl.dataset.iuranId || '';
-    const existing = id ? APP_STATE.iuranList.find(x => x.id === id) : null;
-    const today = new Date().toISOString().slice(0, 10);
-
-    const payload = {
-        id,
-        id_anggota: selectEl.dataset.anggotaId,
-        nama_anggota: selectEl.dataset.anggotaNama,
-        bulan_tahun: selectEl.dataset.bulan,
-        nominal: existing ? Number(existing.nominal) : Number(selectEl.dataset.nominal || 10000),
-        status,
-        tanggal_bayar: status === 'Lunas' ? (existing?.tanggal_bayar || today) : '',
-        link_bukti: existing?.link_bukti || ''
-    };
-
-    selectEl.disabled = true;
-    callServer('saveIuran', APP_STATE.token, payload)
-        .then(res => {
-            selectEl.disabled = false;
-            if (res.success) {
-                showToast(`${payload.nama_anggota} (${formatShortMonth(payload.bulan_tahun)}): ${status}`);
-                loadIuranTab();
-            } else {
-                showToast(res.message, 'error');
-                renderIuranMatrix();
-            }
-        })
-        .catch(err => {
-            selectEl.disabled = false;
-            showToast('Gagal memperbarui status iuran: ' + err.message, 'error');
-            renderIuranMatrix();
-        });
-}
-
-function openEditIuranById(id) {
-    const rec = APP_STATE.iuranList.find(x => x.id === id);
-    if (rec) openIuranModal(rec);
-}
-
-function openCreateIuranCell(anggotaId, bulanTahun, defaultNominal) {
-    openIuranModal(null);
-    document.getElementById('formIuranAnggota').value = anggotaId;
-    document.getElementById('formIuranBulan').value = bulanTahun;
-    document.getElementById('formIuranNominal').value = defaultNominal || 10000;
-}
-
 function openIuranModal(data = null) {
     document.getElementById('iuranForm').reset();
     const delBtn = document.getElementById('btnDeleteIuranModal');
     if (data) {
-        document.getElementById('iuranModalTitle').textContent = 'Update Pembayaran Iuran';
+        document.getElementById('iuranModalTitle').textContent = 'Edit Nominal Iuran';
         document.getElementById('formIuranId').value = data.id;
         document.getElementById('formIuranAnggota').value = data.id_anggota;
         document.getElementById('formIuranBulan').value = data.bulan_tahun;
         document.getElementById('formIuranNominal').value = data.nominal;
-        document.getElementById('formIuranStatus').value = data.status;
-        document.getElementById('formIuranTglBayar').value = data.tanggal_bayar || '';
         document.getElementById('formIuranBukti').value = data.link_bukti || '';
         if (delBtn) delBtn.classList.remove('hidden');
     } else {
-        document.getElementById('iuranModalTitle').textContent = 'Tambah Tagihan / Pembayaran Iuran';
+        document.getElementById('iuranModalTitle').textContent = 'Catat Iuran Anggota';
         document.getElementById('formIuranId').value = '';
-        document.getElementById('formIuranBulan').value = new Date().toISOString().slice(0, 7);
-        document.getElementById('formIuranTglBayar').valueAsDate = new Date();
+        document.getElementById('formIuranBulan').valueAsDate = new Date();
         if (delBtn) delBtn.classList.add('hidden');
     }
     document.getElementById('iuranModal').classList.remove('hidden');
@@ -3172,15 +3353,18 @@ function openIuranModal(data = null) {
 function submitIuranForm(e) {
     e.preventDefault();
     const selAng = document.getElementById('formIuranAnggota');
-    const nama_anggota = selAng.options[selAng.selectedIndex]?.getAttribute('data-nama') || '';
+    const namaAnggota = selAng.options[selAng.selectedIndex]?.getAttribute('data-nama') || '';
+    const nom = Number(document.getElementById('formIuranNominal').value || 0);
+    const tgl = document.getElementById('formIuranBulan').value;
     const payload = {
         id: document.getElementById('formIuranId').value,
         id_anggota: selAng.value,
-        nama_anggota,
-        bulan_tahun: document.getElementById('formIuranBulan').value,
-        nominal: document.getElementById('formIuranNominal').value,
-        status: document.getElementById('formIuranStatus').value,
-        tanggal_bayar: document.getElementById('formIuranTglBayar').value,
+        nama_anggota: namaAnggota,
+        bulan_tahun: tgl,
+        kegiatan: 'Iuran',
+        nominal: nom,
+        status: nom > 0 ? 'Lunas' : 'Belum',
+        tanggal_bayar: nom > 0 ? tgl : '',
         link_bukti: document.getElementById('formIuranBukti').value
     };
     showLoading('Menyimpan data iuran...');
@@ -3191,48 +3375,92 @@ function submitIuranForm(e) {
     });
 }
 
-function openGenerateIuranModal() {
-    document.getElementById('genIuranBulan').value = new Date().toISOString().slice(0, 7);
-    document.getElementById('genIuranModal').classList.remove('hidden');
-}
-
-function submitGenerateIuran(e) {
-    e.preventDefault();
-    const bln = document.getElementById('genIuranBulan').value;
-    const nom = document.getElementById('genIuranNominal').value;
-    showLoading('Membuat tagihan bulanan...');
-    callServer('generateIuranBulanan', APP_STATE.token, bln, nom).then(res => {
-        hideLoading();
-        if (res.success) { closeModal('genIuranModal'); showToast(res.message); loadIuranTab(); }
-        else showToast(res.message, 'error');
-    });
-}
-
 function confirmDeleteIuranFromModal() {
     const id = document.getElementById('formIuranId').value;
     const selAng = document.getElementById('formIuranAnggota');
     const nama = selAng.options[selAng.selectedIndex]?.getAttribute('data-nama') || 'anggota ini';
-    const bln = document.getElementById('formIuranBulan').value;
     if (!id) return;
     closeModal('iuranModal');
-    confirmDeleteIuran(id, `${nama} (${bln})`);
+    confirmDeleteIuran(id, nama);
+}
+
+/**
+ * FIX: Hapus Sesi Iuran dengan Optimistic UI Update (langsung hilang dari tabel seketika)
+ * dan sinkronisasi penghapusan ke Google Sheets.
+ */
+function confirmDeleteIuranSession(tgl, kegiatan = 'Iuran') {
+    const targetKeg = (kegiatan || 'Iuran').trim();
+    openConfirmDelete(`Hapus seluruh data iuran untuk sesi "${targetKeg}" (${formatShortDate(tgl)})?`, () => {
+        showLoading('Menghapus sesi iuran...');
+        const backupIuran = [...APP_STATE.iuranList];
+
+        // Optimistic update: langsung hapus dari UI agar terasa instan
+        APP_STATE.iuranList = APP_STATE.iuranList.filter(x => {
+            const rowTgl = String(x.bulan_tahun || x.tanggal || '').trim();
+            const rowKeg = String(x.kegiatan || 'Iuran').trim().toLowerCase();
+            return !(rowTgl === String(tgl).trim() && rowKeg === targetKeg.toLowerCase());
+        });
+        renderIuranMatrix();
+        populateIuranSessionDropdown();
+
+        callServer('deleteIuranSession', APP_STATE.token, tgl, targetKeg)
+            .then(res => {
+                hideLoading();
+                if (res && res.success) {
+                    showToast(res.message, 'success');
+                } else {
+                    // Rollback jika gagal di server
+                    APP_STATE.iuranList = backupIuran;
+                    renderIuranMatrix();
+                    showToast((res && res.message) || 'Gagal menghapus sesi iuran.', 'error');
+                }
+            })
+            .catch(err => {
+                hideLoading();
+                APP_STATE.iuranList = backupIuran;
+                renderIuranMatrix();
+                showToast('Gagal menghapus sesi: ' + err.message, 'error');
+            });
+    });
+}
+
+function openGenerateIuranModal() {
+    const tglInput = document.getElementById('genIuranTanggal');
+    const kegInput = document.getElementById('genIuranKegiatan');
+    if (tglInput) tglInput.valueAsDate = new Date();
+    if (kegInput) kegInput.value = '';
+    document.getElementById('genIuranModal').classList.remove('hidden');
+    setTimeout(() => {
+        if (kegInput) kegInput.focus();
+    }, 60);
+}
+
+function submitGenerateIuran(e) {
+    e.preventDefault();
+    const tgl = document.getElementById('genIuranTanggal').value;
+    const keg = (document.getElementById('genIuranKegiatan')?.value || '').trim();
+    if (!tgl || !keg) return showToast('Tanggal dan nama kegiatan sesi iuran wajib diisi.', 'error');
+
+    showLoading('Membuat sesi iuran baru...');
+    callServer('generateIuranBulanan', APP_STATE.token, tgl, 0, keg).then(res => {
+        hideLoading();
+        if (res.success) {
+            closeModal('genIuranModal');
+            showToast(res.message);
+            loadIuranTab(`${tgl}__${keg}`, false);
+        } else {
+            showToast(res.message, 'error');
+        }
+    }).catch(err => {
+        hideLoading();
+        showToast('Gagal membuat sesi iuran: ' + err.message, 'error');
+    });
 }
 
 function confirmDeleteIuran(id, nama) {
     openConfirmDelete(`Hapus catatan iuran untuk "${nama}"?`, () => {
-        showLoading('Menghapus data iuran...');
+        showLoading('Menghapus...');
         callServer('deleteIuran', APP_STATE.token, id).then(res => {
-            hideLoading();
-            if (res.success) { showToast(res.message); loadIuranTab(); }
-            else showToast(res.message, 'error');
-        });
-    });
-}
-
-function confirmDeleteIuranSession(bulanTahun) {
-    openConfirmDelete(`Hapus seluruh tagihan iuran pada bulan "${bulanTahun}"?`, () => {
-        showLoading('Menghapus tagihan bulan...');
-        callServer('deleteIuranSession', APP_STATE.token, bulanTahun).then(res => {
             hideLoading();
             if (res.success) { showToast(res.message); loadIuranTab(); }
             else showToast(res.message, 'error');
@@ -3242,35 +3470,38 @@ function confirmDeleteIuranSession(bulanTahun) {
 
 // --- 3. LAPORAN KEUANGAN BULANAN ---
 function renderLaporanBulanan() {
-    const bln = document.getElementById('laporanBulanInput').value;
-    const filtered = APP_STATE.kasList.filter(k => k.tanggal.startsWith(bln));
-
+    const bulan = document.getElementById('laporanBulanInput').value;
+    const filtered = APP_STATE.kasList.filter(k => (k.tanggal || '').startsWith(bulan));
     let masuk = 0, keluar = 0;
     const tbody = document.getElementById('laporanBulananBody');
     tbody.innerHTML = filtered.length ? '' : '<tr><td colspan="6" style="text-align:center;">Tidak ada transaksi pada bulan ini.</td></tr>';
 
     filtered.forEach((k, i) => {
-        if (k.jenis === 'Pemasukan') masuk += Number(k.nominal);
-        else keluar += Number(k.nominal);
+        const nom = Number(k.nominal);
+        if (k.jenis === 'Pemasukan') masuk += nom; else keluar += nom;
+        const badge = k.jenis === 'Pemasukan' ? 'badge-success' : 'badge-danger';
         tbody.innerHTML += `
           <tr>
             <td>${i + 1}</td>
             <td>${escapeHtml(k.tanggal)}</td>
-            <td>${escapeHtml(k.jenis)}</td>
+            <td><span class="badge ${badge}">${escapeHtml(k.jenis)}</span></td>
             <td>${escapeHtml(k.kategori)}</td>
             <td>${escapeHtml(k.keterangan)}</td>
-            <td><strong>${formatRupiah(k.nominal)}</strong></td>
+            <td><strong>${formatRupiah(nom)}</strong></td>
           </tr>`;
     });
 
     document.getElementById('lapBulanMasuk').textContent = formatRupiah(masuk);
     document.getElementById('lapBulanKeluar').textContent = formatRupiah(keluar);
-    document.getElementById('lapBulanSelisih').textContent = formatRupiah(masuk - keluar);
+    const selisih = masuk - keluar;
+    const elSel = document.getElementById('lapBulanSelisih');
+    elSel.textContent = formatRupiah(selisih);
+    elSel.style.color = selisih >= 0 ? 'var(--navy-primary)' : 'var(--danger)';
 }
 
 function exportLaporanBulananPDF() {
-    const bln = document.getElementById('laporanBulanInput').value;
-    exportTablePDF('laporanBulananTable', `Laporan Keuangan Bulanan Paskibra (Periode: ${bln})`);
+    const bulan = document.getElementById('laporanBulanInput').value || 'Semua';
+    exportTablePDF('laporanBulananTable', `Laporan Keuangan Bulanan Paskibra (Periode: ${bulan})`);
 }
 
 // ============================================================================
@@ -3305,17 +3536,16 @@ function loadInventaris() {
 
 function renderInvTable(list) {
     const tbody = document.getElementById('invTableBody');
-    tbody.innerHTML = list.length ? '' : '<tr><td colspan="9" style="text-align:center;">Belum ada barang inventaris.</td></tr>';
+    tbody.innerHTML = list.length ? '' : '<tr><td colspan="8" style="text-align:center;">Belum ada barang inventaris.</td></tr>';
     list.forEach((b, i) => {
         const badge = b.kondisi === 'Baik' ? 'badge-success' : (b.kondisi === 'Rusak Ringan' ? 'badge-warning' : 'badge-danger');
         tbody.innerHTML += `
           <tr>
             <td>${i + 1}</td>
-            <td><strong>${escapeHtml(b.kode)}</strong></td>
-            <td>${escapeHtml(b.nama)}</td>
+            <td><strong>${escapeHtml(b.nama)}</strong></td>
             <td>${escapeHtml(b.kategori)}</td>
-            <td>${escapeHtml(b.total)}</td>
-            <td><strong>${escapeHtml(b.tersedia)}</strong></td>
+            <td>${b.total}</td>
+            <td><strong>${b.tersedia}</strong></td>
             <td><span class="badge ${badge}">${escapeHtml(b.kondisi)}</span></td>
             <td>${escapeHtml(b.lokasi)}</td>
             <td class="no-export">
@@ -3328,10 +3558,10 @@ function renderInvTable(list) {
 
 function filterInvTable() {
     const q = document.getElementById('searchInv').value.toLowerCase();
-    const kd = document.getElementById('filterKondisiInv').value;
+    const knd = document.getElementById('filterKondisiInv').value;
     renderInvTable(APP_STATE.inventarisList.filter(b => {
-        const matchText = b.nama.toLowerCase().includes(q) || b.kode.toLowerCase().includes(q) || b.lokasi.toLowerCase().includes(q);
-        const matchKondisi = !kd || b.kondisi === kd;
+        const matchText = b.nama.toLowerCase().includes(q) || b.lokasi.toLowerCase().includes(q);
+        const matchKondisi = !knd || b.kondisi === knd;
         return matchText && matchKondisi;
     }));
 }
@@ -3341,7 +3571,6 @@ function openInvModal(data = null) {
     if (data) {
         document.getElementById('invModalTitle').textContent = 'Edit Barang Inventaris';
         document.getElementById('formInvId').value = data.id;
-        document.getElementById('formInvKode').value = data.kode;
         document.getElementById('formInvKategori').value = data.kategori;
         document.getElementById('formInvNama').value = data.nama;
         document.getElementById('formInvTotal').value = data.total;
@@ -3359,7 +3588,6 @@ function submitInvForm(e) {
     e.preventDefault();
     const payload = {
         id: document.getElementById('formInvId').value,
-        kode: document.getElementById('formInvKode').value,
         kategori: document.getElementById('formInvKategori').value,
         nama: document.getElementById('formInvNama').value,
         total: document.getElementById('formInvTotal').value,
@@ -3413,21 +3641,19 @@ function renderPinjamTable(list) {
     list.forEach((p, i) => {
         const isDipinjam = p.status === 'Dipinjam';
         const badge = isDipinjam ? 'badge-warning' : 'badge-success';
-        const btnKembali = isDipinjam
-            ? `<button class="btn btn-success btn-sm" onclick="prosesKembalikan('${p.id}', '${escapeHtml(p.nama_barang)}')"><i class="ri-check-line"></i> Kembalikan</button>`
-            : '';
+        const returnBtn = isDipinjam ? `<button class="btn btn-success btn-sm" onclick="handleKembalikan('${p.id}', '${escapeHtml(p.nama_barang)}')"><i class="ri-arrow-go-back-line"></i> Kembalikan</button>` : '';
         tbody.innerHTML += `
           <tr>
             <td>${i + 1}</td>
             <td><strong>${escapeHtml(p.nama_barang)}</strong></td>
-            <td>${escapeHtml(p.jumlah)} Unit</td>
+            <td>${p.jumlah} Unit</td>
             <td>${escapeHtml(p.peminjam)}</td>
             <td>${escapeHtml(p.keperluan)}</td>
             <td>${escapeHtml(p.tgl_pinjam)}</td>
             <td>${escapeHtml(p.tgl_kembali || '-')}</td>
             <td><span class="badge ${badge}">${escapeHtml(p.status)}</span></td>
             <td class="no-export">
-              ${btnKembali}
+              ${returnBtn}
               <button class="btn btn-danger btn-sm" onclick="confirmDeletePinjam('${p.id}', '${escapeHtml(p.nama_barang)}')"><i class="ri-delete-bin-line"></i></button>
             </td>
           </tr>`;
@@ -3453,10 +3679,10 @@ function openPinjamModal() {
 function submitPinjamForm(e) {
     e.preventDefault();
     const sel = document.getElementById('formPinjamBarang');
-    const nama_barang = sel.options[sel.selectedIndex]?.getAttribute('data-nama') || '';
+    const namaBarang = sel.options[sel.selectedIndex]?.getAttribute('data-nama') || '';
     const payload = {
         id_barang: sel.value,
-        nama_barang,
+        nama_barang: namaBarang,
         jumlah: document.getElementById('formPinjamJumlah').value,
         tgl_pinjam: document.getElementById('formPinjamTanggal').value,
         peminjam: document.getElementById('formPinjamPeminjam').value,
@@ -3470,7 +3696,7 @@ function submitPinjamForm(e) {
     });
 }
 
-function prosesKembalikan(id, namaBarang) {
+function handleKembalikan(id, nama) {
     showLoading('Memproses pengembalian...');
     callServer('kembalikanBarang', APP_STATE.token, id).then(res => {
         hideLoading();
@@ -3481,7 +3707,7 @@ function prosesKembalikan(id, namaBarang) {
 
 function confirmDeletePinjam(id, nama) {
     openConfirmDelete(`Hapus riwayat peminjaman "${nama}"?`, () => {
-        showLoading('Menghapus data...');
+        showLoading('Menghapus...');
         callServer('deletePeminjaman', APP_STATE.token, id).then(res => {
             hideLoading();
             if (res.success) { showToast(res.message); loadPeminjamanTab(); }
@@ -3501,7 +3727,7 @@ function loadKerusakanTab() {
             APP_STATE.inventarisList = resInv.data;
             const sel = document.getElementById('formRusakBarang');
             sel.innerHTML = APP_STATE.inventarisList.map(b =>
-                `<option value="${b.id}" data-nama="${escapeHtml(b.nama)}">${escapeHtml(b.nama)} (${escapeHtml(b.kode)})</option>`
+                `<option value="${b.id}" data-nama="${escapeHtml(b.nama)}">${escapeHtml(b.nama)}</option>`
             ).join('');
         }
         if (resRsk.success) {
@@ -3521,7 +3747,7 @@ function renderRusakTable(list) {
             <td>${i + 1}</td>
             <td>${escapeHtml(r.tanggal)}</td>
             <td><strong>${escapeHtml(r.nama_barang)}</strong></td>
-            <td>${escapeHtml(r.jumlah)} Unit</td>
+            <td>${r.jumlah} Unit</td>
             <td>${escapeHtml(r.deskripsi)}</td>
             <td><span class="badge ${badge}">${escapeHtml(r.tindak_lanjut)}</span></td>
             <td class="no-export">
@@ -3545,7 +3771,7 @@ function filterRusakTable() {
 function openRusakModal(data = null) {
     document.getElementById('rusakForm').reset();
     if (data) {
-        document.getElementById('rusakModalTitle').textContent = 'Edit Laporan Kerusakan';
+        document.getElementById('rusakModalTitle').textContent = 'Update Laporan Kerusakan';
         document.getElementById('formRusakId').value = data.id;
         document.getElementById('formRusakBarang').value = data.id_barang;
         document.getElementById('formRusakTanggal').value = data.tanggal;
@@ -3563,11 +3789,11 @@ function openRusakModal(data = null) {
 function submitRusakForm(e) {
     e.preventDefault();
     const sel = document.getElementById('formRusakBarang');
-    const nama_barang = sel.options[sel.selectedIndex]?.getAttribute('data-nama') || '';
+    const namaBarang = sel.options[sel.selectedIndex]?.getAttribute('data-nama') || '';
     const payload = {
         id: document.getElementById('formRusakId').value,
         id_barang: sel.value,
-        nama_barang,
+        nama_barang: namaBarang,
         tanggal: document.getElementById('formRusakTanggal').value,
         jumlah: document.getElementById('formRusakJumlah').value,
         deskripsi: document.getElementById('formRusakDeskripsi').value,
@@ -3582,8 +3808,8 @@ function submitRusakForm(e) {
 }
 
 function confirmDeleteRusak(id, nama) {
-    openConfirmDelete(`Hapus laporan kerusakan "${nama}"?`, () => {
-        showLoading('Menghapus laporan...');
+    openConfirmDelete(`Hapus laporan kerusakan untuk "${nama}"?`, () => {
+        showLoading('Menghapus...');
         callServer('deleteKerusakan', APP_STATE.token, id).then(res => {
             hideLoading();
             if (res.success) { showToast(res.message); loadKerusakanTab(); }
