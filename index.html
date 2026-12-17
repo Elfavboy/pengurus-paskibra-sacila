@@ -350,6 +350,41 @@
 
           <!-- 2. SUB-TAB ABSENSI LATIHAN -->
           <div id="sekre-tab-absensi" class="sekre-tab-content hidden">
+            <!-- Card Catat Sesi (Isi Kehadiran H, I, S, A dengan Dropdown) -->
+            <div id="absensiInputCard" class="card hidden">
+              <div class="card-header">
+                <h3 class="card-title"><i class="ri-checkbox-multiple-line"></i> Catat Kehadiran Sesi Latihan</h3>
+                <div class="toolbar">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="setAllAbsenHadir()">
+                    <i class="ri-check-double-line"></i> Semua Hadir (H)
+                  </button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="toggleAbsensiInputForm(false)">
+                    Tutup
+                  </button>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="submitAbsensiBatch()">
+                    <i class="ri-save-3-line"></i> Simpan Kehadiran
+                  </button>
+                </div>
+              </div>
+              <div class="form-group" style="max-width: 420px; margin-bottom: 16px;">
+                <label for="absenSelectSession">Pilih Sesi Latihan</label>
+                <select id="absenSelectSession" class="form-control" onchange="onAbsenSessionSelected()"></select>
+              </div>
+              <div class="table-responsive">
+                <table>
+                  <thead>
+                    <tr>
+                      <th style="width: 50px;">No</th>
+                      <th>Nama Anggota</th>
+                      <th>Kelas</th>
+                      <th style="width: 150px;">Kehadiran</th>
+                    </tr>
+                  </thead>
+                  <tbody id="absenChecklistBody"></tbody>
+                </table>
+              </div>
+            </div>
+
             <!-- Card Utama Matriks Absensi -->
             <div class="card">
               <div class="card-header">
@@ -373,8 +408,11 @@
                   <button class="btn btn-dark btn-sm" onclick="exportTablePDF('absensiTable', 'Matriks Rekapitulasi Absensi Latihan Paskibra')">
                     <i class="ri-file-pdf-line"></i> PDF
                   </button>
-                  <button type="button" class="btn btn-primary btn-sm" onclick="openCreateSessionModal()">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="openCreateSessionModal()">
                     <i class="ri-calendar-event-line"></i> Buat Sesi
+                  </button>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="toggleAbsensiInputForm()">
+                    <i class="ri-edit-box-line"></i> Catat Sesi
                   </button>
                 </div>
               </div>
@@ -386,7 +424,7 @@
                   <span class="matrix-legend-item"><span class="matrix-pill st-alpa">A</span> Alpa</span>
                   <span class="matrix-legend-item"><span class="matrix-pill st-none">-</span> Belum Diisi</span>
                 </div>
-                <span>Gunakan <strong>Buat Sesi</strong> untuk menambah sesi latihan, dan dropdown sel untuk mengisi H, I, S, A</span>
+                <span>Gunakan <strong>Buat Sesi</strong> untuk menambah kolom sesi, dan <strong>Catat Sesi</strong> atau dropdown sel untuk mengisi H, I, S, A</span>
               </div>
               <div class="table-responsive">
                 <table id="absensiTable" class="matrix-table">
@@ -480,9 +518,38 @@
 
           <!-- 5. SUB-TAB PIKET BENDERA / PENGIBARAN -->
           <div id="sekre-tab-piket" class="sekre-tab-content hidden">
+            <!-- Card 1: Buat Sesi Baru (Hanya membuat sesi/tanggal upacara saja) -->
+            <div id="piketCreateSessionCard" class="card hidden">
+              <div class="card-header">
+                <h3 class="card-title"><i class="ri-calendar-event-line"></i> Buat Sesi Piket Baru</h3>
+                <div class="toolbar">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="togglePiketCreateSessionForm(false)">
+                    Tutup
+                  </button>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="submitPiketCreateSession()">
+                    <i class="ri-add-circle-line"></i> Simpan Sesi Baru
+                  </button>
+                </div>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
+                Fitur ini hanya membuat kolom jadwal/sesi upacara baru dengan status awal <strong>- (Tdk Dijadwalkan)</strong> untuk seluruh anggota aktif. Untuk mencatat kehadiran piket, gunakan tombol <strong>Catat Sesi</strong>.
+              </p>
+              <div class="grid-2">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label>Tanggal Upacara / Piket Bendera</label>
+                  <input type="date" id="piketNewSessionTanggal" class="form-control">
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label>Jenis Upacara / Nama Sesi</label>
+                  <input type="text" id="piketNewSessionKegiatan" class="form-control" placeholder="Contoh: Upacara Bendera Senin">
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Catat Sesi (Pencatatan kehadiran piket per anggota) -->
             <div id="piketInputCard" class="card hidden">
               <div class="card-header">
-                <h3 class="card-title"><i class="ri-flag-2-line"></i> Catat Sesi Piket Bendera Baru</h3>
+                <h3 class="card-title"><i class="ri-flag-2-line"></i> Catat Kehadiran Piket Bendera</h3>
                 <div class="toolbar">
                   <button type="button" class="btn btn-outline btn-sm" onclick="setAllPiketDefault()">
                     <i class="ri-refresh-line"></i> Reset Semua (-)
@@ -491,7 +558,7 @@
                     Tutup
                   </button>
                   <button type="button" class="btn btn-primary btn-sm" onclick="submitPiketBatch()">
-                    <i class="ri-save-3-line"></i> Simpan Sesi
+                    <i class="ri-save-3-line"></i> Simpan Kehadiran
                   </button>
                 </div>
               </div>
@@ -512,8 +579,7 @@
                       <th style="width: 50px;">No</th>
                       <th>Nama Anggota Aktif</th>
                       <th>Kelas</th>
-                      <th>Status Piket (-, J, H, I, S, A)</th>
-                      <th>Keterangan</th>
+                      <th style="width: 170px;">Status Piket</th>
                     </tr>
                   </thead>
                   <tbody id="piketChecklistBody"></tbody>
@@ -521,29 +587,32 @@
               </div>
             </div>
 
+            <!-- Card Utama Matriks Piket Bendera / Pengibaran -->
             <div class="card">
               <div class="card-header">
-                <h3 class="card-title"><i class="ri-flag-line"></i> Matriks Absensi &amp; Jadwal Piket Bendera</h3>
+                <h3 class="card-title"><i class="ri-flag-line"></i> Matriks Piket Pengibaran Bendera</h3>
                 <div class="toolbar">
                   <input type="text" id="searchPiket" class="form-control" style="width: 170px;" placeholder="Cari nama anggota..." onkeyup="filterPiketTable()">
                   <select id="filterKelasPiket" class="form-control" style="width: 140px;" onchange="filterPiketTable()">
                     <option value="">Semua Kelas</option>
                   </select>
-                  <select id="filterStatusPiket" class="form-control" style="width: 165px;" onchange="filterPiketTable()" title="Filter status piket bendera">
+                  <select id="filterStatusPiket" class="form-control" style="width: 165px;" onchange="filterPiketTable()" title="Filter status piket">
                     <option value="">Semua Status</option>
-                    <option value="-">- · Tidak Dijadwalkan</option>
                     <option value="J">J · Dijadwalkan</option>
                     <option value="H">H · Hadir</option>
                     <option value="I">I · Izin</option>
                     <option value="S">S · Sakit</option>
                     <option value="A">A · Alpa</option>
                   </select>
-                  <input type="month" id="filterBulanPiket" class="form-control" style="width: 150px;" title="Filter bulan upacara" onchange="filterPiketTable()">
-                  <button class="btn btn-outline btn-sm" onclick="exportTableExcel('piketTable', 'Matriks_Piket_Bendera')">
+                  <input type="month" id="filterBulanPiket" class="form-control" style="width: 150px;" title="Filter bulan sesi" onchange="filterPiketTable()">
+                  <button class="btn btn-outline btn-sm" onclick="exportTableExcel('piketTable', 'Matriks_Piket_Paskibra')">
                     <i class="ri-file-excel-2-line"></i> Excel
                   </button>
-                  <button class="btn btn-dark btn-sm" onclick="exportTablePDF('piketTable', 'Matriks Absensi & Jadwal Piket Bendera SMAN 1 Cilamaya')">
+                  <button class="btn btn-dark btn-sm" onclick="exportTablePDF('piketTable', 'Matriks Piket Pengibaran Bendera Paskibra')">
                     <i class="ri-file-pdf-line"></i> PDF
+                  </button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="togglePiketCreateSessionForm()">
+                    <i class="ri-calendar-event-line"></i> Buat Sesi
                   </button>
                   <button type="button" class="btn btn-primary btn-sm" onclick="togglePiketInputForm()">
                     <i class="ri-add-line"></i> Catat Sesi
@@ -552,14 +621,14 @@
               </div>
               <div class="matrix-legend">
                 <div class="matrix-legend-items">
-                  <span class="matrix-legend-item"><span class="matrix-pill st-none">-</span> Tidak Dijadwalkan</span>
                   <span class="matrix-legend-item"><span class="matrix-pill st-jadwal">J</span> Dijadwalkan</span>
                   <span class="matrix-legend-item"><span class="matrix-pill st-hadir">H</span> Hadir</span>
                   <span class="matrix-legend-item"><span class="matrix-pill st-izin">I</span> Izin</span>
                   <span class="matrix-legend-item"><span class="matrix-pill st-sakit">S</span> Sakit</span>
                   <span class="matrix-legend-item"><span class="matrix-pill st-alpa">A</span> Alpa</span>
+                  <span class="matrix-legend-item"><span class="matrix-pill st-none">-</span> Tdk Dijadwalkan</span>
                 </div>
-                <span>Pilih dropdown pada setiap sel untuk mengubah status (-, J, H, I, S, A) secara langsung</span>
+                <span>Gunakan <strong>Buat Sesi</strong> untuk membuat jadwal sesi baru, atau <strong>Catat Sesi</strong> untuk mencatat kehadiran piket anggota</span>
               </div>
               <div class="table-responsive">
                 <table id="piketTable" class="matrix-table">
@@ -658,21 +727,49 @@
 
           <!-- 2. SUB-TAB IURAN PER ANGGOTA -->
           <div id="bendahara-tab-iuran" class="bendahara-tab-content hidden">
+            <!-- Card Catat Sesi Iuran (Pengisian & Edit Nominal per Anggota) -->
+            <div id="iuranInputCard" class="card hidden">
+              <div class="card-header">
+                <h3 class="card-title"><i class="ri-edit-box-line"></i> Catat Nominal Iuran Sesi</h3>
+                <div class="toolbar">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="toggleIuranInputForm(false)">
+                    Tutup
+                  </button>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="submitIuranBatch()">
+                    <i class="ri-save-3-line"></i> Simpan Iuran Sesi
+                  </button>
+                </div>
+              </div>
+              <div class="form-group" style="max-width: 420px; margin-bottom: 16px;">
+                <label for="iuranSelectSession">Pilih Sesi Iuran</label>
+                <select id="iuranSelectSession" class="form-control" onchange="onIuranSessionSelected()"></select>
+              </div>
+              <div class="table-responsive">
+                <table>
+                  <thead>
+                    <tr>
+                      <th style="width: 50px;">No</th>
+                      <th>Nama Anggota</th>
+                      <th>Kelas</th>
+                      <th style="width: 200px;">Nominal Dibayar (Rp)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="iuranChecklistBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Card Utama Matriks Iuran (Read-Only) -->
             <div class="card">
               <div class="card-header">
-                <h3 class="card-title"><i class="ri-user-received-2-line"></i> Matriks Iuran Bulanan per Anggota</h3>
+                <h3 class="card-title"><i class="ri-user-received-2-line"></i> Matriks Iuran per Anggota</h3>
                 <div class="toolbar">
-                  <input type="text" id="searchIuran" class="form-control" style="width: 165px;" placeholder="Cari nama anggota..." onkeyup="filterIuranTable()">
-                  <select id="filterKelasIuran" class="form-control" style="width: 135px;" onchange="filterIuranTable()">
+                  <input type="text" id="searchIuran" class="form-control" style="width: 170px;" placeholder="Cari nama anggota..." onkeyup="filterIuranTable()">
+                  <select id="filterKelasIuran" class="form-control" style="width: 140px;" onchange="filterIuranTable()">
                     <option value="">Semua Kelas</option>
                   </select>
-                  <select id="filterTahunIuran" class="form-control" style="width: 125px;" onchange="filterIuranTable()">
+                  <select id="filterTahunIuran" class="form-control" style="width: 130px;" onchange="filterIuranTable()">
                     <option value="">Semua Tahun</option>
-                  </select>
-                  <select id="filterStatusIuran" class="form-control" style="width: 145px;" onchange="filterIuranTable()">
-                    <option value="">Semua Status</option>
-                    <option value="Ada Tunggakan">Ada Tunggakan</option>
-                    <option value="Lunas Semua">Lunas Semua</option>
                   </select>
                   <button class="btn btn-outline btn-sm" onclick="exportTableExcel('iuranTable', 'Matriks_Iuran_Anggota_Paskibra')">
                     <i class="ri-file-excel-2-line"></i> Excel
@@ -680,21 +777,19 @@
                   <button class="btn btn-dark btn-sm" onclick="exportTablePDF('iuranTable', 'Matriks Pembayaran Iuran Anggota Paskibra')">
                     <i class="ri-file-pdf-line"></i> PDF
                   </button>
-                  <button class="btn btn-outline btn-sm" onclick="openGenerateIuranModal()">
-                    <i class="ri-refresh-line"></i> Buat Tagihan Bulanan
+                  <button type="button" class="btn btn-outline btn-sm" onclick="openGenerateIuranModal()">
+                    <i class="ri-calendar-event-line"></i> Buat Sesi
                   </button>
-                  <button class="btn btn-primary btn-sm" onclick="openIuranModal()">
-                    <i class="ri-add-line"></i> Tambah Iuran
+                  <button type="button" class="btn btn-primary btn-sm" onclick="toggleIuranInputForm()">
+                    <i class="ri-edit-box-line"></i> Catat Sesi
                   </button>
                 </div>
               </div>
               <div class="matrix-legend">
                 <div class="matrix-legend-items">
-                  <span class="matrix-legend-item"><span class="matrix-iuran-pill st-lunas" style="cursor:default;">Lunas</span> Sudah dibayar</span>
-                  <span class="matrix-legend-item"><span class="matrix-iuran-pill st-belum" style="cursor:default;">Belum</span> Belum dibayar</span>
-                  <span class="matrix-legend-item"><span class="matrix-iuran-pill st-empty" style="cursor:default;">-</span> Belum ditagihkan</span>
+                  <span class="matrix-legend-item"><i class="ri-lock-line"></i> Tampilan awal hanya-baca (<em>read-only</em>). Klik <strong>Catat Sesi</strong> untuk mengisi atau mengedit nominal iuran anggota.</span>
                 </div>
-                <span>Pilih dropdown pada setiap sel bulan untuk mengubah status (Lunas / Belum) secara langsung</span>
+                <span>Urutan anggota sesuai <strong>database spreadsheet</strong></span>
               </div>
               <div class="table-responsive">
                 <table id="iuranTable" class="matrix-table">
@@ -786,7 +881,7 @@
               <div class="card-header">
                 <h3 class="card-title">Daftar Inventaris Perlengkapan Paskibra</h3>
                 <div class="toolbar">
-                  <input type="text" id="searchInv" class="form-control" style="width: 175px;" placeholder="Cari nama/kode/lokasi..." onkeyup="filterInvTable()">
+                  <input type="text" id="searchInv" class="form-control" style="width: 175px;" placeholder="Cari nama/lokasi..." onkeyup="filterInvTable()">
                   <select id="filterKondisiInv" class="form-control" style="width: 145px;" onchange="filterInvTable()">
                     <option value="">Semua Kondisi</option>
                     <option value="Baik">Baik</option>
@@ -809,7 +904,6 @@
                   <thead>
                     <tr>
                       <th>No</th>
-                      <th>Kode</th>
                       <th>Nama Barang</th>
                       <th>Kategori</th>
                       <th>Total</th>
@@ -1425,25 +1519,12 @@
           </div>
           <div class="grid-2">
             <div class="form-group">
-              <label>Bulan &amp; Tahun</label>
-              <input type="month" id="formIuranBulan" class="form-control" required>
+              <label>Tanggal Sesi</label>
+              <input type="date" id="formIuranBulan" class="form-control" required>
             </div>
             <div class="form-group">
               <label>Nominal Iuran (Rp)</label>
-              <input type="number" id="formIuranNominal" class="form-control" value="10000" min="1" required>
-            </div>
-          </div>
-          <div class="grid-2">
-            <div class="form-group">
-              <label>Status Pembayaran</label>
-              <select id="formIuranStatus" class="form-control" required>
-                <option value="Lunas">Lunas</option>
-                <option value="Belum">Belum</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>Tanggal Bayar</label>
-              <input type="date" id="formIuranTglBayar" class="form-control">
+              <input type="number" id="formIuranNominal" class="form-control" value="0" min="0" required>
             </div>
           </div>
           <div class="form-group">
@@ -1464,29 +1545,30 @@
     </div>
   </div>
 
+  <!-- MODAL BUAT SESI IURAN (TANGGAL & NAMA KEGIATAN) -->
   <div id="genIuranModal" class="modal-backdrop hidden">
-    <div class="modal-box" style="max-width: 420px;">
+    <div class="modal-box" style="max-width: 440px;">
       <div class="modal-header">
-        <h3>Buat Tagihan Iuran Bulanan</h3>
+        <h3><i class="ri-calendar-event-line"></i> Buat Sesi Iuran Baru</h3>
         <button class="modal-close" onclick="closeModal('genIuranModal')">&times;</button>
       </div>
       <form onsubmit="submitGenerateIuran(event)">
         <div class="modal-body">
           <p style="font-size: 0.86rem; color: var(--gray-text); margin-bottom: 14px;">
-            Sistem akan otomatis membuat daftar tagihan iuran berstatus <strong>Belum</strong> untuk seluruh anggota aktif pada bulan yang dipilih.
+            Membuat kolom sesi iuran baru untuk seluruh anggota aktif. Nominal pembayaran hanya dapat diisi atau diedit melalui tombol <strong>Catat Sesi</strong>.
           </p>
           <div class="form-group">
-            <label>Bulan &amp; Tahun Tagihan</label>
-            <input type="month" id="genIuranBulan" class="form-control" required>
+            <label for="genIuranTanggal">Tanggal Sesi Iuran</label>
+            <input type="date" id="genIuranTanggal" class="form-control" required>
           </div>
-          <div class="form-group">
-            <label>Nominal Iuran per Anggota (Rp)</label>
-            <input type="number" id="genIuranNominal" class="form-control" value="10000" min="1000" required>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="genIuranKegiatan">Nama Kegiatan</label>
+            <input type="text" id="genIuranKegiatan" class="form-control" placeholder="Contoh: Iuran Kas Mingguan / Latihan PBB" required>
           </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline" onclick="closeModal('genIuranModal')">Batal</button>
-          <button type="submit" class="btn btn-primary">Generate Sekarang</button>
+          <button type="submit" class="btn btn-primary"><i class="ri-add-line"></i> Buat Sesi</button>
         </div>
       </form>
     </div>
@@ -1504,19 +1586,13 @@
       <form id="invForm" onsubmit="submitInvForm(event)">
         <div class="modal-body">
           <input type="hidden" id="formInvId">
-          <div class="grid-2">
-            <div class="form-group">
-              <label>Kode Barang</label>
-              <input type="text" id="formInvKode" class="form-control" placeholder="INV-001" required>
-            </div>
-            <div class="form-group">
-              <label>Kategori</label>
-              <input type="text" id="formInvKategori" class="form-control" placeholder="Seragam / Atribut / Latihan" required>
-            </div>
-          </div>
           <div class="form-group">
             <label>Nama Barang</label>
             <input type="text" id="formInvNama" class="form-control" placeholder="Contoh: Bendera Latihan Merah Putih" required>
+          </div>
+          <div class="form-group">
+            <label>Kategori</label>
+            <input type="text" id="formInvKategori" class="form-control" placeholder="Seragam / Atribut / Latihan" required>
           </div>
           <div class="grid-2">
             <div class="form-group">
